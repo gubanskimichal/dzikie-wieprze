@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b2a20">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dzikie Wieprze">
+<script src="config.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzikie Wieprze – sezon</title>
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klubowe narzędzie robocze – rzeczowe, szybkie, z charakterem szosy i szlaku
+   IDEA: cuesheet i znaki szlaku – oznakowanie trasy, tabliczki kilometrowe, numer startowy
+   PICTURE: pasek całego sezonu (12 miesięcy) z wyjazdami jak odcinki szlaku, pod nim siatka miesiąca
+   COLOUR and TYPE: biel / ciemny brąz dzika jako pas nagłówka / pomarańcz sygnałowy; Barlow Condensed + Barlow
+   LAYOUT: nagłówek-pas z nawigacją, pod nim widok roboczy; tabele edycyjne jak arkusz, na telefonie w kolumnie */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1915,#efe8e1);--mut:light-dark(#6b625a,#a89d92);
+--band:light-dark(#33251b,#0c0907);--bandInk:#f4ede6;--acc:#ff5a1f;--acc2:light-dark(#c73d0c,#ff7a45);
+--line:light-dark(#e6e0da,#332b25);--soft:light-dark(#f6f2ee,#1f1915);--hol:light-dark(#ffe9e1,#3a1d13);--we:light-dark(#faf7f4,#1a1512);--ok:#2f8f4e;--may:#c9940a;--no:#b8342a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:30px;margin-bottom:12px}h3{font-size:21px;margin:18px 0 8px}
+a{color:var(--acc2)}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:0}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+.hd small{display:block;color:#cdbfb2;font-size:15px}
+.me{display:flex;gap:8px;align-items:center;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:4px;max-width:1240px;margin:14px auto 0}
+nav a{color:var(--bandInk);text-decoration:none;padding:10px 16px;font-weight:600;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto}
+.mut{color:var(--mut)}.r{text-align:right;white-space:nowrap}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:8px 14px;min-height:44px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:40px;width:100%}
+textarea{min-height:90px;resize:vertical}
+header select{background:#4a382b;color:#fff;border-color:#6b5443;width:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:8px 0 14px}
+.legend label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.legend input{width:auto;min-height:0}
+/* pasek sezonu */
+.season{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+.season .sm{border-left:1px solid var(--line);padding:6px 5px 10px;min-height:120px;display:flex;flex-direction:column;gap:4px}
+.season .sm:first-child{border-left:0}.season .sm.cur{background:var(--hol)}.season .sm.sel{box-shadow:inset 0 3px 0 var(--ink)}
+.season .mh{background:none;border:0;min-height:30px;padding:0 2px;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;text-align:left}
+.season .t{border:0;border-left:4px solid var(--c);background:var(--bg);border-radius:4px;padding:3px 5px;font-size:12.5px;line-height:1.25;text-align:left;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.season .t b{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.season{grid-template-columns:repeat(6,minmax(0,1fr))}.season .sm:nth-child(7){border-left:0}.season .sm:nth-child(n+7){border-top:1px solid var(--line)}}
+@media(max-width:560px){.season{grid-template-columns:repeat(3,minmax(0,1fr))}.season .sm:nth-child(3n+1){border-left:0}.season .sm:nth-child(n+4){border-top:1px solid var(--line)}}
+/* siatka miesiąca */
+.months{display:flex;gap:4px;overflow-x:auto;margin:16px 0 8px}
+.months button{min-height:40px;padding:6px 12px;flex:none}
+.months button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px;padding:4px;font-size:13px}
+.grid .dn{font-weight:600;background:var(--soft);min-height:0;text-align:center}
+.grid .we{background:var(--we)}.grid .hol{background:var(--hol)}.grid .out{opacity:.35}
+.grid .d{font-weight:600;font-size:14px}.grid .hn{color:var(--acc2);font-size:12px;line-height:1.2}
+.grid .c{display:block;width:100%;margin-top:3px;border-radius:4px;padding:1px 5px;color:#fff;font-size:12px;font-weight:600;border:0;min-height:0;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* tabele */
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;white-space:nowrap}
+table.ed td{padding:3px 4px}
+table.ed input,table.ed select,table.ed textarea{min-height:36px;padding:4px 6px}
+table.ed textarea{min-height:36px;height:36px}
+button.x{min-height:36px;padding:2px 10px;background:none;border-color:transparent;color:var(--mut);font-size:20px}
+button.add{margin-top:8px}
+.list td{vertical-align:middle}
+.list .tt{font-weight:600;cursor:pointer;background:none;border:0;padding:0;min-height:0;text-align:left;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.rs{display:inline-flex;gap:3px}
+.rs button{min-height:36px;min-width:40px;padding:2px 8px;font-weight:700}
+.rs button.on[data-v=yes]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rs button.on[data-v=maybe]{background:var(--may);color:#fff;border-color:var(--may)}
+.rs button.on[data-v=no]{background:var(--no);color:#fff;border-color:var(--no)}
+.cnt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);margin:18px 0 14px}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:0;flex:none;min-height:42px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.form label{font-size:14px;color:var(--mut);display:block}
+.form .wide{grid-column:1/-1}
+.sched .day{margin:14px 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;border-bottom:2px solid var(--acc);display:inline-block}
+.sched .it{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.sched .tm{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .b{display:grid;grid-template-columns:140px minmax(0,1fr) 110px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.bars .tr{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--acc)}
+.kpi{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0 14px}
+.kpi div{font-size:14px;color:var(--mut)}.kpi b{display:block;font-size:26px;color:var(--ink);font-family:"Barlow Condensed",sans-serif;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.who span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:14px}
+.who .yes{border-color:var(--ok);color:var(--ok)}.who .maybe{border-color:var(--may);color:var(--may)}.who .no{border-color:var(--no);color:var(--no);text-decoration:line-through}
+#note{max-width:1240px;margin:12px auto 0;padding:0 max(4vw,14px)}
+#note div{background:var(--hol);border-radius:8px;padding:10px 14px;margin-bottom:6px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg .card{max-width:420px;width:100%}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:8;overflow:auto}
+.ov>.card{max-width:760px;width:100%;margin:auto 0}
+.ov dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}
+.ov dt{color:var(--mut,#666)}.ov dd{margin:0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button.iname{background:none;border:0;padding:0;font:inherit;font-weight:600;text-align:left;color:inherit;cursor:pointer;text-decoration:underline dotted}
+
+header button.hb{background:#4a382b;color:#fff;border-color:#6b5443;min-height:40px}
+footer{color:var(--mut);font-size:14px}
+pre,.scroll{overflow-x:auto}
+.off{opacity:.6;text-decoration:line-through}
+@media(min-width:601px){table.ideas{table-layout:fixed;min-width:1120px}table.ideas th{white-space:normal}table.ideas input,table.ideas select{width:100%}table.ideas td:last-child button[data-plan]{font-size:14px;padding:6px 8px}table.ideas tr>:nth-child(1){width:20%}table.ideas tr>:nth-child(2){width:8%}table.ideas tr>:nth-child(3){width:9%}table.ideas tr>:nth-child(4){width:7%}table.ideas tr>:nth-child(5){width:8%}table.ideas tr>:nth-child(6){width:9%}table.ideas tr>:nth-child(7){width:5%}table.ideas tr>:nth-child(8){width:8%}table.ideas tr>:nth-child(9){width:6%}table.ideas tr>:nth-child(10){width:6%}table.ideas tr>:nth-child(11){width:14%}}
+.note{min-width:160px;max-width:280px;overflow-wrap:anywhere;white-space:normal}
+button.lnk{background:none;border:0;color:var(--acc2);padding:0;min-height:0;text-decoration:underline;cursor:pointer;font:inherit;display:inline}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}
+.grid>div{min-height:64px;padding:2px}.grid .c{font-size:11px;padding:0 3px}.grid .hn{display:none}
+.sched .it{grid-template-columns:88px minmax(0,1fr)}.sched .tm{font-size:17px}.bars .b{grid-template-columns:96px minmax(0,1fr) 90px}}
+@media(prefers-reduced-motion:no-preference){.season .t{transition:transform .15s}.season .t:hover{transform:translateX(2px)}}
+.vgrid{border-collapse:collapse;min-width:100%}.vgrid th,.vgrid td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}.vgrid th[scope=row]{text-align:start;font-weight:500;white-space:nowrap;background:var(--soft)}.vgrid td{text-align:center;min-width:170px}.vgrid tr.num td{text-align:end;font-variant-numeric:tabular-nums}.vgrid tr.vhead td{background:var(--soft)}.vgrid tr.vsec th{text-align:start;background:var(--band);color:#fff;font-weight:600}.vgrid tr.hl td{background:#fff3b0;color:#222}
+.story{border-inline-start:3px solid var(--line);margin-inline-start:6px;padding-inline-start:18px;display:grid;gap:14px}.st{position:relative;background:var(--soft);border-radius:10px;padding:10px 14px}.st::before{content:'';position:absolute;inset-inline-start:-27px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:8px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:var(--line)}.sty{margin-top:22px}
+/* telefon: niski nagłówek, menu przewijane w poziomie, etykiety w tabelach, warianty jako karty */
+.vcards{display:none}
+.dlg .card.wide{max-width:640px;width:calc(100vw - 24px);max-height:86vh;overflow:auto}.lk{display:grid;grid-template-columns:7em 1fr auto;gap:6px;align-items:center;margin:4px 0}.lk input{font-size:12px;min-width:0}.msec{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}#more{font-size:18px;padding:4px 10px}
+@media(max-width:600px){
+header.band{padding:10px 12px 0}.hd{gap:6px 10px;align-items:center}.hd h1{font-size:24px;line-height:1.1}.hd small{display:none}
+.me{font-size:14px;gap:6px}.me select{min-height:36px;padding:4px 6px;max-width:44vw}.me button{min-height:36px;padding:4px 10px;font-size:14px}
+nav{flex-wrap:nowrap;overflow-x:auto;margin-top:8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{padding:8px 12px;min-height:40px;white-space:nowrap;flex:none}
+main.band{padding:14px 12px}h2{font-size:24px}h3{font-size:19px}
+table.stack td,table.ed.stack td{padding:3px 0 3px 8em}table.stack td::before{color:var(--mut);font-size:12px;padding-top:2px}
+table.stack tr{border-bottom:1px solid var(--line)}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;white-space:nowrap}
+.vwide{display:none}.vcards{display:grid;gap:12px}
+.vcard{border:1px solid var(--line);border-radius:10px;overflow:hidden}.vct{background:var(--soft);font-weight:700;padding:8px 12px}
+.vcard dl{margin:0}.vcard dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 12px;border-top:1px solid var(--line)}
+.vcard dt{color:var(--mut);font-size:14px}.vcard dd{margin:0;text-align:end}.vcard dt.vsec{background:var(--band);color:#fff;font-weight:600;padding:5px 12px;font-size:13px}
+.vcard div.hl{background:#fff3b0;color:#222}.vcard div.hl dt{color:#555}
+}
+/* mapa i pliki */
+#map .ptip{font:600 12px/1.2 Inter,sans-serif;padding:2px 6px}
+#map{position:relative;overflow:hidden;height:min(60vh,520px);border:1px solid var(--line);border-radius:10px;margin:8px 0;z-index:0}
+.emb{width:100%;height:min(70vh,600px);border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.docs td{vertical-align:middle}.docs .k{font-size:13px;border-radius:99px;padding:1px 8px;border:1px solid var(--line);white-space:nowrap}
+.trk{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+tr.base td{font-weight:700;background:var(--soft)}
+.upl{border:2px dashed var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.upl input[type=file]{border:0;padding:0;min-height:0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+  <div class="hd">
+    <div><h1>Dzikie Wieprze – sezon</h1><small>Kalendarz wyjazdów, bank pomysłów i planer wyjazdu</small></div>
+    <div class="me"><label for="me">Jestem:</label><select id="me"><option value="">– wybierz –</option></select><button id="edit" class="hb">Tryb edycji</button><button id="more" class="hb" title="Linki, apka, powiadomienia" aria-label="Więcej">☰</button></div>
+  </div>
+  <nav id="nav">
+    <a href="#" data-v="kalendarz">Kalendarz</a>
+    <a href="#" data-v="pomysly">Bank pomysłów</a>
+    <a href="#" data-v="ekipa">Ekipa i zbiórki</a>
+    <a href="#" data-v="story">Route Story</a>
+  </nav>
+</header>
+<div id="note"></div>
+<main class="band" id="app"><p class="mut">Wczytywanie danych…</p></main>
+<footer class="band"><div style="max-width:1240px;margin:auto">Dane są zapisywane w Arkuszu Google od razu po zmianie pola; zmiany innych osób pojawiają się po odświeżeniu lub automatycznie co minutę. Deklaracje „jadę / może / nie” i ekwipunek może zmieniać każdy, wyjazdy i pomysły tylko osoba z kodem edytora. Plik .ics można zaimportować do Kalendarza Google (Ustawienia → Importuj i eksportuj). Automatyczna synchronizacja z Kalendarzem Google to etap 2.</div></footer>
+<div id="dlgC" class="dlg" role="dialog" aria-modal="true"><form class="card" id="codeF"><p><b>Tryb edycji</b><br><span class="mut">Wpisz kod edytora. Kody są w arkuszu, w zakładce „Edytorzy”.</span></p><input id="code" type="password" autocomplete="off" aria-label="Kod edytora"><p id="codeErr" class="mut"></p><div class="row"><span class="sp"></span><button type="button" id="codeN">Anuluj</button><button class="pri" type="submit">Wejdź</button></div></form></div>
+<div id="dlgM" class="dlg" role="dialog" aria-modal="true"><div class="card wide" id="moreC"></div></div>
+<div id="dlg" class="dlg" role="dialog" aria-modal="true"><div class="card"><p id="dlgT"></p><div class="row"><span class="sp"></span><button id="dlgN">Anuluj</button><button class="pri" id="dlgY">Tak</button></div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:[/][/]/i.test(String(u||''))?String(u):'';
+const num=v=>{if(v===null||v===undefined||v==='')return null;const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n};
+const zl=n=>(n||0).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0zł';
+const km=n=>n==null?'':(+n).toLocaleString('pl-PL',{maximumFractionDigits:1})+'\u00a0km';
+const TYPES={r1:['Rower – 1 dzień','#e4572e'],rk:['Rower – kilkudniowy','#9c2f1a'],gory:['Góry','#2f6f95'],piesza:['Pieszo','#7a5a2a'],city:['City break / inne','#8a4f9e'],event:['Event zewnętrzny','#b8860b'],spot:['Spotkanie','#5d6470']};
+const STATUS=['pomysł','planowany','potwierdzony','odbyty','nie odbył się','odwołany'];
+/* wyjazdy, które się nie odbyły – szare i przekreślone w kalendarzu */
+const OFF_COL='#9aa0a6',isOff=t=>t.status==='nie odbył się'||t.status==='odwołany';
+const MON=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const DN=['Pn','Wt','Śr','Cz','Pt','So','Nd'];
+const IDEA_CAT=['1 dzień','Kilkudniowa','Góry','Wyzwanie','Pieszo','Inny'];
+const IDEA_ST=['Pomysł','Do potwierdzenia','Zaplanowane','Zaplanowana trasa','Przejechane'];
+const COST_CAT=['Nocleg','Transport','Wyżywienie','Paliwo','Bilety / atrakcje','Inne'];
+const POI=['sklep','kawiarnia','restauracja','woda','nocleg','atrakcja','dworzec','prom','serwis','punkt decyzji','inne'];
+const PLACE=['plecak','pas','na sobie','sakwy','rower'];
+const GEAR_CAT=['Apteczka','Elektronika','Jedzenie','Komunikacja','Kosmetyki','Narzędzia','Nawigacja','Oświetlenie','Sprzęt do gotowania','Sprzęt do biwakowania','Sprzęt dodatkowy','Sprzęt transportowy','Ubranie','Woda','Zasilanie'];
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+
+const S={col:{trips:{},rsvp:{},ideas:{},gear:{},config:{}},view:'kalendarz',tab:'plan',year:new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear(),month:new Date().getMonth()>=9?2:new Date().getMonth(),me:lsGet('dw-me')||'',hide:{other:true},editor:false,editorName:'',code:lsGet('dw-code')||'',pend:0,ideaF:{cat:'',st:'',q:''},gearList:lsGet('dw-gl')||''};
+let connected=false;
+const W=()=>S.editor&&connected;
+const CAN=p=>connected&&(S.editor||/^gear[/]/.test(p||''));
+const DIS=p=>CAN(p)?'':' disabled';
+
+/* ---------- daty ---------- */
+const D=s=>new Date(s+'T00:00:00Z');
+const iso=d=>d.toISOString().slice(0,10);
+const addD=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const fmtD=s=>{if(!s)return '';const d=D(s);return d.getUTCDate()+' '+MS[d.getUTCMonth()]};
+const range=t=>!t.start?'bez terminu':(t.end&&t.end!==t.start?fmtD(t.start)+' – '+fmtD(t.end):DN[(D(t.start).getUTCDay()+6)%7]+' '+fmtD(t.start));
+const days=t=>t.start?Math.round((D(t.end||t.start)-D(t.start))/864e5)+1:0;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return `${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`}
+const holCache={};
+function holidays(y){if(holCache[y])return holCache[y];const e=easter(y),p=s=>y+'-'+s;const h={[p('01-01')]:'Nowy Rok',[p('01-06')]:'Trzech Króli',[e]:'Wielkanoc',[addD(e,1)]:'Poniedziałek Wielkanocny',[p('05-01')]:'Święto Pracy',[p('05-03')]:'Święto Konstytucji 3 Maja',[addD(e,49)]:'Zielone Świątki',[addD(e,60)]:'Boże Ciało',[p('08-15')]:'Wniebowzięcie NMP',[p('11-01')]:'Wszystkich Świętych',[p('11-11')]:'Święto Niepodległości',[p('12-25')]:'Boże Narodzenie',[p('12-26')]:'Boże Narodzenie (2. dzień)'};if(y>=2025)h[p('12-24')]='Wigilia';return holCache[y]=h}
+const hm=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const fHM=m=>{m=Math.round(m);const d=Math.floor(m/1440);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(d>0?' (+'+d+' d)':'')};
+const dur=m=>{m=Math.round(m);return Math.floor(m/60)+'\u00a0h '+String(m%60).padStart(2,'0')+'\u00a0min'};
+
+/* ---------- dane ---------- */
+const people=()=>((S.col.config.people||{}).list||[]).map(p=>p.name).filter(Boolean);
+const meets=()=>((S.col.config.meet||{}).list||[]);
+const homes=()=>[...new Set(((S.col.config.dist||{}).list||[]).map(x=>x.home).filter(Boolean))];
+/* współrzędne miejsca: pole „Współrzędne” (np. 52.40123, 16.92345) albo odczyt z linku Google Maps (@lat,lon lub q=lat,lon) */
+function geoOf(o){const t=String((o&&o.geo)||'');let m=t.match(/(-?\d{1,2}\.\d+)\s*[,; ]\s*(-?\d{1,3}\.\d+)/);
+  if(!m)m=String((o&&o.url)||'').match(/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/)||String((o&&o.url)||'').match(/[?&](?:q|query|ll|center)=(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+  return m?[+m[1],+m[2]]:null}
+const gmaps=g=>'https:\/\/www.google.com/maps?q='+g[0].toFixed(5)+','+g[1].toFixed(5);
+const homeGeo=()=>((S.col.config.homegeo||{}).list||[]);
+function places(){const ps=((S.col.config.people||{}).list)||[];
+  return [...meets().map(m=>({kind:'meet',name:m.name,g:geoOf(m),note:m.note||''})),
+    ...homes().map(h=>({kind:'home',name:h,g:geoOf(homeGeo().find(x=>x.name===h)),note:ps.filter(p=>p.home===h).map(p=>p.name).join(', ')}))]}
+const homeOf=n=>(((S.col.config.people||{}).list||[]).find(p=>p.name===n)||{}).home||'';
+const BIKES=['MTB','Szosa'],ROAD_PLUS=5;
+const bikeOf=t=>t.bike==='Szosa'?'Szosa':'MTB';
+/* czas dojazdu: MTB wprost z tabeli Dojazdy, szosa = ta sama trasa z prędkością większą o 5 km/h */
+const roadMin=(k,m)=>{k=num(k);m=num(m);if(k==null||m==null||!m)return null;const v=k/m*60;return k/(v+ROAD_PLUS)*60};
+const trips=()=>Object.entries(S.col.trips).map(([id,t])=>({id,...t}));
+const getDoc=p=>{const [c,id]=p.split('/');return (S.col[c]||{})[id]};
+function setLocal(p,data){const [c,id]=p.split('/');(S.col[c]=S.col[c]||{});S.col[c][id]={...(S.col[c][id]||{}),...data};rerender()}
+const queue={};
+function note(msg,key){const n=$('#note');const id='n-'+(key||'x');let el=document.getElementById(id);if(!msg){el&&el.remove();return}if(!el){el=document.createElement('div');el.id=id;n.appendChild(el)}el.textContent=msg}
+function fail(e){const m=String(e&&e.message||e||'');if(/BRAK_UPRAWNIEN/.test(m)){S.editor=false;note('Zapis odrzucony – kod edytora jest nieprawidłowy lub został usunięty. Wejdź ponownie w „Tryb edycji”.','w');render();return}note('Nie udało się zapisać zmian ('+m+'). Odśwież stronę i spróbuj ponownie.','u')}
+const GAS=!!(window.google&&google.script&&google.script.run);
+const run=(fn,...a)=>GAS?new Promise((res,rej)=>{google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a)}):(window.DW_API?fetch(DW_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j.ok)throw new Error(j.e||'błąd serwera');return j.r}):Promise.reject(new Error('brak połączenia z Google')));
+function save(p,data,send){if(!(CAN(p)||(connected&&p.startsWith('rsvp/'))))return;setLocal(p,data);S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_save',p,JSON.stringify(send||data),S.code)).catch(fail).finally(()=>{S.pend--})}
+function del(p){if(!(CAN(p)||(W()&&p.startsWith('rsvp/'))))return;const [c,id]=p.split('/');if(S.col[c])delete S.col[c][id];rerender();S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_delete',p,S.code)).catch(fail).finally(()=>{S.pend--})}
+function newId(c){return c[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+
+/* ---------- okno potwierdzenia ---------- */
+function ask(msg){return new Promise(res=>{const d=$('#dlg');$('#dlgT').textContent=msg;d.style.display='flex';const done=v=>{d.style.display='none';$('#dlgY').onclick=$('#dlgN').onclick=null;res(v)};$('#dlgY').onclick=()=>done(true);$('#dlgN').onclick=()=>done(false);$('#dlgY').focus()})}
+
+/* ---------- edytor tabel ---------- */
+function opts(list,v){const has=list.includes(v);return '<option value=""></option>'+(v&&!has?`<option selected>${esc(v)}</option>`:'')+list.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}
+function cell(path,field,c,r,i){
+  const v=r[c.k];
+  if(c.t==='calc')return esc(c.f(r,i));
+  if(c.t==='raw')return c.f(r,i);
+  if(!CAN(path)){if(c.t==='url'){const u=url(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">otwórz</a>`+(embedOf(u)&&S.view.startsWith('w-')?` <button data-tomap="${esc(u)}" style="min-height:0;padding:2px 10px;font-size:14px">mapa</button>`:''):esc(v)}if(c.t==='chk')return v?'✔':'';return esc(v)}
+  const a=`data-p="${esc(path)}" data-f="${esc(field)}" data-i="${i}" data-k="${esc(c.k)}" data-t="${c.t}" aria-label="${esc(c.l)}"`;
+  if(c.t==='sel')return `<select ${a}>${opts(typeof c.o==='function'?c.o():c.o,v)}</select>`;
+  if(c.t==='area')return `<textarea ${a}>${esc(v)}</textarea>`;
+  if(c.t==='chk')return `<input type="checkbox" style="width:24px;min-height:24px" ${a}${v?' checked':''}>`;
+  const ty=c.t==='date'?'date':c.t==='time'?'time':c.t==='url'?'url':'text';
+  return `<input type="${ty}" ${c.t==='num'?'inputmode="decimal" style="text-align:right"':''} ${a} value="${esc(v)}"${c.ph?` placeholder="${esc(c.ph(r))}"`:''}${c.w?` style="width:${c.w}"`:''}>`;
+}
+function ed(path,field,cols,rows,extra){
+  rows=rows||[];const R=c=>c.t==='num'||c.t==='calc'?' class="r"':'';
+  const head='<tr>'+cols.map(c=>`<th${R(c)}>${esc(c.l)}</th>`).join('')+(CAN(path)?'<th></th>':'')+'</tr>';
+  const body=rows.map((r,i)=>'<tr>'+cols.map(c=>`<td${R(c)}>${cell(path,field,c,r,i)}</td>`).join('')+(CAN(path)?`<td><button class="x" data-del="${esc(field)}" data-p="${esc(path)}" data-i="${i}" aria-label="Usuń wiersz">×</button></td>`:'')+'</tr>').join('');
+  return `<div class="scroll"><table class="ed stack"><thead>${head}</thead><tbody>${body||`<tr><td colspan="${cols.length+1}" class="mut">Brak pozycji.</td></tr>`}</tbody></table></div>`+(CAN(path)?`<div class="row"><button class="add" data-add="${esc(field)}" data-p="${esc(path)}">+ Dodaj wiersz</button>${extra||''}</div>`:'');
+}
+function fld(path,k,l,v,t,o,wide){
+  const a=`data-p="${esc(path)}" data-k="${esc(k)}" data-t="${t||'text'}" id="f-${esc(k)}"${DIS(path)}`;
+  let inp;
+  if(t==='sel')inp=`<select ${a}>${(o||[]).map(x=>Array.isArray(x)?`<option value="${esc(x[0])}"${x[0]===v?' selected':''}>${esc(x[1])}</option>`:`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  else if(t==='area')inp=`<textarea ${a}>${esc(v)}</textarea>`;
+  else inp=`<input type="${t==='date'?'date':t==='time'?'time':'text'}" ${t==='num'?'inputmode="decimal"':''} ${a} value="${esc(v)}">`;
+  return `<div${wide?' class="wide"':''}><label for="f-${esc(k)}">${esc(l)}</label>${inp}</div>`;
+}
+
+/* ---------- widok: kalendarz ---------- */
+const vis=t=>!S.hide[t.type]&&!(S.hide.other&&t.dw==='nie');
+const tcol=t=>isOff(t)?OFF_COL:(TYPES[t.type]||TYPES.city)[1];
+const tname=t=>(TYPES[t.type]||['Inne'])[0];
+function votes(id){return (S.col.rsvp[id]||{}).v||{}}
+function counts(id){const v=votes(id);let y=0,m=0;for(const k in v){if(v[k]==='yes')y++;else if(v[k]==='maybe')m++}return {y,m}}
+function rsvpBtns(id){const my=votes(id)[S.me]||'';if(!S.me)return '<span class="mut">wybierz „Jestem”</span>';return `<span class="rs">${[['yes','✔','Jadę'],['maybe','?','Może'],['no','✖','Nie mogę']].map(([v,s,l])=>`<button data-rsvp="${esc(id)}" data-v="${v}" class="${my===v?'on':''}" title="${l}" aria-label="${l}"${connected?'':' disabled'}>${s}</button>`).join('')}</span>`}
+function yearTrips(){const y=String(S.year);return trips().filter(t=>t.start?t.start.slice(0,4)===y||(t.end||'').slice(0,4)===y:false)}
+function viewCal(){
+  const y=S.year,H=holidays(y),all=yearTrips().filter(vis).sort((a,b)=>a.start.localeCompare(b.start));
+  const byM=MON.map(()=>[]);all.forEach(t=>{const mo=+t.start.slice(5,7)-1;if(t.start.slice(0,4)===String(y))byM[mo].push(t);else byM[0].push(t)});
+  const cm=new Date().getFullYear()===y?new Date().getMonth():-1;
+  const strip=`<div class="season" aria-label="Sezon ${y} w skrócie">`+MON.map((n,i)=>`<div class="sm${i===cm?' cur':''}${i===S.month?' sel':''}"><button class="mh" data-month="${i}">${n}</button>${byM[i].map(t=>`<button class="t${isOff(t)?' off':''}" data-open="${esc(t.id)}" style="--c:${tcol(t)}" title="${esc(t.title+' · '+range(t))}"><b>${esc(t.start.slice(8,10).replace(/^0/,''))}${t.end&&t.end!==t.start?'–'+esc((t.end.slice(5,7)===t.start.slice(5,7)?'':'')+t.end.slice(8,10).replace(/^0/,'')):''}</b> ${esc(t.title)}</button>`).join('')||'<span class="mut" style="font-size:13px">–</span>'}</div>`).join('')+'</div>';
+  const legend='<div class="legend">'+Object.entries(TYPES).map(([k,[l,c]])=>`<label><input type="checkbox" data-hide="${k}"${S.hide[k]?'':' checked'}><span class="dot" style="background:${c}"></span>${l}</label>`).join('')+'<label><span class="dot" style="background:var(--hol);border:1px solid var(--acc)"></span>święto / dzień wolny (w siatce)</label><label><span class="dot" style="background:'+OFF_COL+'"></span><s>nie odbył się / odwołany</s></label><label><input type="checkbox" data-hide="other"'+(S.hide.other?'':' checked')+'>pokaż wyjazdy spoza Dzikich Wieprzy</label></div>';
+  const m=S.month,first=D(`${y}-${String(m+1).padStart(2,'0')}-01`),off=(first.getUTCDay()+6)%7;
+  let cells=DN.map(d=>`<div class="dn">${d}</div>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(first);d.setUTCDate(1-off+i);const s=iso(d);if(i>=35&&d.getUTCMonth()!==m)break;const dow=(d.getUTCDay()+6)%7;const hh=holidays(d.getUTCFullYear())[s];
+    const ts=trips().filter(t=>t.start&&vis(t)&&t.start<=s&&(t.end||t.start)>=s);
+    cells+=`<div class="${d.getUTCMonth()!==m?'out ':''}${hh?'hol':dow>4?'we':''}"><div class="d">${d.getUTCDate()}</div>${hh?`<div class="hn">${esc(hh)}</div>`:''}${ts.map(t=>`<button class="c${isOff(t)?' off':''}" data-open="${esc(t.id)}" style="background:${tcol(t)}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('')}</div>`}
+  const list=yearTrips().filter(vis).sort((a,b)=>a.start.localeCompare(b.start));
+  const nodate=trips().filter(t=>!t.start&&vis(t));
+  const row=t=>{const c=counts(t.id);return `<tr><td class="r">${esc(range(t))}</td><td><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span></td><td><button class="tt${isOff(t)?' off':''}" data-open="${esc(t.id)}">${esc(t.title||'bez nazwy')}</button>${t.variant?` <span class="mut">wariant ${esc(t.variant)}</span>`:''}${t.dw==='nie'?' <span class="mut">· poza DW</span>':''}</td><td class="r">${esc(t.km||'')}${t.km&&!/km/.test(t.km)?' km':''}</td><td>${esc(t.status||'')}</td><td class="cnt" title="jadę / może">✔ ${c.y} · ? ${c.m}</td><td>${rsvpBtns(t.id)}</td></tr>`};
+  return `<div class="row"><button data-year="-1" aria-label="Poprzedni rok">‹</button><h2 style="margin:0">Sezon ${y}</h2><button data-year="1" aria-label="Następny rok">›</button><span class="sp"></span>${connected?`<button data-ics="year">Pobierz rok .ics</button>`:''}${W()?'<button class="pri" data-new="1">+ Nowy wyjazd</button>':''}</div>
+  ${legend}${strip}
+  <div class="months" role="tablist">${MON.map((n,i)=>`<button data-month="${i}" class="${i===m?'on':''}">${n}</button>`).join('')}</div>
+  <div class="grid">${cells}</div>
+  <h3>Wyjazdy ${y} (${list.length})</h3>
+  ${list.length?`<div class="scroll"><table class="list stack"><thead><tr><th class="r">Termin</th><th>Typ</th><th>Wyjazd</th><th class="r">Dystans</th><th>Status</th><th>Chętni</th><th>Moja deklaracja</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:'<p class="mut">Brak wyjazdów w tym roku. Dodaj pierwszy przyciskiem „Nowy wyjazd” albo zaplanuj coś z Banku pomysłów.</p>'}
+  ${nodate.length?`<h3>Bez terminu (${nodate.length})</h3><div class="scroll"><table class="list stack"><thead><tr><th class="r">Termin</th><th>Typ</th><th>Wyjazd</th><th class="r">Dystans</th><th>Status</th><th>Chętni</th><th>Moja deklaracja</th></tr></thead><tbody>${nodate.map(row).join('')}</tbody></table></div>`:''}`;
+}
+
+/* ---------- widok: wyjazd ---------- */
+const TABS=[['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['mapa','Mapa i pliki'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki']];
+function viewTrip(id){
+  const t=S.col.trips[id];if(!t)return '<p>Nie znaleziono wyjazdu. Mógł zostać usunięty.</p><p><a href="#" data-go="kalendarz">← Wróć do kalendarza</a></p>';
+  const p='trips/'+id,v=votes(id),c=counts(id);
+  const who=people().map(n=>`<span class="${v[n]||''}">${esc(n)}${v[n]==='yes'?' ✔':v[n]==='maybe'?' ?':''}</span>`).join('');
+  return `<p><a href="#" data-go="kalendarz">← Kalendarz</a></p>
+  <div class="row"><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span><span class="mut">${esc(range(t))}${days(t)>1?' · '+days(t)+' dni':''}${t.status?' · '+esc(t.status):''}${t.dw==='nie'?' · wyjazd spoza Dzikich Wieprzy':''}</span></div>
+  <div class="row" style="margin-top:6px"><h2 style="margin:0">${esc(t.title||'Nowy wyjazd')}</h2><span class="sp"></span>${rsvpBtns(id)}<span class="cnt">✔ ${c.y} · ? ${c.m}</span></div>
+  <div class="who">${who||'<span class="mut">Dodaj ekipę w zakładce „Ekipa i zbiórki”.</span>'}</div>
+  <div class="row"><button data-ics="${esc(id)}">Pobierz .ics</button>${W()?`<button data-copy="${esc(id)}">Kopiuj jako nowy wyjazd</button><button data-deltrip="${esc(id)}">Usuń wyjazd</button>`:''}</div>
+  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" role="tab">${l}</button>`).join('')}</div>
+  ${({plan:tPlan,war:tVars,trasy:tRoutes,mapa:tMapa,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks}[S.tab]||tPlan)(t,p,id)}`;
+}
+function tPlan(t,p){
+  const sch=(t.schedule||[]);const g={};sch.forEach(r=>{(g[r.date||'']=g[r.date||'']||[]).push(r)});
+  const read=Object.keys(g).sort().map(d=>`<div class="day">${d?esc(DN[(D(d).getUTCDay()+6)%7]+' '+fmtD(d)):'Bez daty'}</div>`+g[d].map(r=>`<div class="it"><div class="tm">${esc(r.from||'')}${r.to?'–'+esc(r.to):''}</div><div>${esc(r.what||'')}${r.note?`<div class="mut">${esc(r.note)}</div>`:''}</div></div>`).join('')).join('');
+  const facts=[['Zbiórka',t.meet?t.meet+(t.startTime?', '+t.startTime:''):''],['Start',!t.meet&&t.startTime?t.startTime:''],['Dystans',t.km?t.km+(/km/.test(t.km)?'':' km'):''],['Rower',/^(r1|rk)$/.test(t.type||'')||t.bike?bikeOf(t):''],['Organizator',t.org],['Wariant terminu',t.variant]].filter(x=>x[1]);
+  if(!W())return `<div class="cols"><div class="card"><h3 style="margin-top:0">O wyjeździe</h3>${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')}${t.desc?`<p style="white-space:pre-line">${esc(t.desc)}</p>`:''}</div><div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jeszcze pusta.</p>'}</div></div></div>`;
+  return `<div class="cols"><div class="card"><h3 style="margin-top:0">Podstawy</h3><div class="form">
+   ${fld(p,'title','Nazwa',t.title)}${fld(p,'type','Typ',t.type,'sel',Object.entries(TYPES).map(([k,[l]])=>[k,l]))}
+   ${fld(p,'status','Status',t.status,'sel',STATUS)}${fld(p,'variant','Wariant terminu (A/B)',t.variant)}
+   ${fld(p,'start','Od',t.start,'date')}${fld(p,'end','Do',t.end,'date')}
+   ${fld(p,'startTime','Start (godz.)',t.startTime,'time')}${fld(p,'meet','Miejsce zbiórki',t.meet,'sel',['',...meets().map(m=>m.name)])}
+   ${fld(p,'dw','Wyjazd Dzikich Wieprzy',t.dw||'tak','sel',[['tak','Tak'],['nie','Nie – inny wyjazd']])}${fld(p,'bike','Rower',bikeOf(t),'sel',BIKES)}${fld(p,'km','Szac. dystans [km]',t.km)}${fld(p,'org','Organizator',t.org,'sel',['',...people()])}
+   ${fld(p,'desc','Opis',t.desc,'area',null,1)}</div></div>
+   <div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jest pusta. Dodaj punkty poniżej.</p>'}</div></div></div>
+   <details${sch.length?'':' open'} style="margin-top:16px"><summary><b>Edytuj rozpiskę godzinową</b></summary>
+   ${ed(p,'schedule',[{k:'date',l:'Dzień',t:'date'},{k:'from',l:'Od',t:'time'},{k:'to',l:'Do',t:'time'},{k:'what',l:'Co',t:'text'},{k:'note',l:'Uwagi',t:'text'}],sch,'<button data-sort="schedule">Sortuj wg czasu</button>')}</details>`;
+}
+/* porównanie wariantów (jak arkusz Michała): kolumny = warianty, osobno droga TAM i Z POWROTEM.
+   Przyjazd „normalnie” = Vśr normalna + suma postojów; „szybko” i „wolno” = sama jazda bez postojów (tak liczy arkusz). Czasy obcinane do pełnej minuty. */
+const VDEF={vN:22,vF:26,vS:16,vStop:20};
+function tVars(t,p,id){
+  const own=t.vars||[],der=(t.routes||[]).filter(r=>r.name||r.km).map(r=>({dir:'tam',name:r.name,meet:t.meet,desc:r.note||'',km:r.km,stops:r.stops,url:r.url}));
+  const vs=own.length?own:der;const V=k=>num(t[k])!=null?num(t[k]):VDEF[k];
+  const bk=bikeOf(t),dist=(S.col.config.dist||{}).list||[];
+  const trip=(h,m)=>{const x=dist.find(d=>d.home===h&&d.meet===m);if(!x)return null;const mtb=num(x.min);const mi=bk==='Szosa'?roadMin(x.km,x.min):mtb;return mi==null?null:{km:num(x.km),mi}};
+  const fl=m=>fHM(Math.floor(m));const mm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+'\u00a0min'};
+  const lnk=(u,l)=>{u=url(u);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:''};
+  const grid=(dir,title)=>{
+    const cs=vs.map((v,i)=>({...v,i})).filter(v=>(v.dir||'tam')===dir);if(!cs.length)return `<h3>${title}</h3><p class="mut">Brak wariantów z kierunkiem „${dir}”. Dodaj je w tabeli poniżej.</p>`;
+    const hs=[...new Set(cs.flatMap(v=>dist.filter(d=>d.meet===v.meet).map(d=>d.home)))].filter(Boolean);
+    const st=v=>hm(v.start)!=null?hm(v.start):dir==='tam'?hm(t.startTime):null;
+    const K=v=>num(v.km),stp=v=>num(v.stops)!=null?num(v.stops):V('vStop');
+    const arr=(v,sp,withStops)=>{const s=st(v),k=K(v);return s!=null&&k?s+k/sp*60+(withStops?stp(v):0):null};
+    const D=[];const row=(lab,f,cls)=>{D.push({lab,f,cls});return `<tr${cls?` class="${cls}"`:''}><th scope="row">${lab}</th>${cs.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`};
+    const sec=l=>{D.push({sec:l});return `<tr class="vsec"><th colspan="${cs.length+1}">${l}</th></tr>`};
+    let h=row('',v=>`<b>${esc(v.name||'Wariant '+(v.i+1))}</b>`,'vhead')
+      +row(dir==='tam'?'Miejsce zbiórki':'Koniec trasy (rozjazd)',v=>{const m=meets().find(x=>x.name===v.meet);return v.meet?(m&&url(m.url)?lnk(m.url,v.meet):esc(v.meet)):'<span class="mut">–</span>'})
+      +row('Opis / przebieg',v=>esc(v.desc||''))
+      +row('Linki',v=>[lnk(v.url,'Mapa'),lnk(v.url2,v.lab2||'link')].filter(Boolean).join('<br>'));
+    if(dir==='tam'&&hs.length){
+      h+=sec(`Odległość i czas dojazdu z domu na zbiórkę (${bk}${bk==='Szosa'?', +'+ROAD_PLUS+' km/h':', ok. 20 km/h'})`);
+      hs.forEach(d=>{h+=row(esc(d),v=>{const x=trip(d,v.meet);return x?`${km(x.km)} / ${mm(x.mi)}`:'<span class="mut">brak w tabeli Dojazdy</span>'})});
+      h+=sec('Z domu najlepiej wyruszyć o');
+      hs.forEach(d=>{h+=row(esc(d),v=>{const x=trip(d,v.meet),s=st(v);return x&&s!=null?fl(s-x.mi):''},'num')});
+    }
+    h+=row(dir==='tam'?'Start z miejsca zbiórki':'Start w drogę powrotną',v=>st(v)!=null?`<b>${fHM(st(v))}</b>`:'<span class="mut">ustaw godzinę</span>','hl num')
+      +row('Suma postojów po drodze',v=>stp(v)+'\u00a0min','num')
+      +row(`Przewidywany przyjazd (${V('vN')}\u00a0km/h + postoje)`,v=>{const a=arr(v,V('vN'),1);return a!=null?`<b>${fl(a)}</b>`:''},'num')
+      +row(`Przyjazd szybko (${V('vF')}\u00a0km/h)`,v=>{const a=arr(v,V('vF'));return a!=null?fl(a):''},'num')
+      +row(`Przyjazd wolno (${V('vS')}\u00a0km/h)`,v=>{const a=arr(v,V('vS'));return a!=null?fl(a):''},'num')
+      +row('Odległość',v=>K(v)?`<b>${km(K(v))}</b>`:'','hl num');
+    if(dir==='powrót'&&hs.length){
+      h+=sec(`Powrót do domu z miejsca końca trasy (${bk})`);
+      hs.forEach(d=>{h+=row(esc(d),v=>{const x=trip(d,v.meet),a=arr(v,V('vN'),1);return x?`${km(x.km)} / ${mm(x.mi)}`+(a!=null?` → w domu ok. <b>${fl(a+x.mi)}</b>`:''):'<span class="mut">brak w tabeli Dojazdy</span>'},'num')});
+    }
+    const cards=cs.map(v=>`<div class="vcard"><div class="vct">${esc(v.name||'Wariant '+(v.i+1))}</div><dl>${D.slice(1).map(d=>d.sec?`<dt class="vsec">${d.sec}</dt>`:`<div${d.cls?` class="${d.cls}"`:''}><dt>${d.lab}</dt><dd>${d.f(v)||'<span class="mut">–</span>'}</dd></div>`).join('')}</dl></div>`).join('');
+    return `<h3>${title}</h3><div class="scroll vwide"><table class="vgrid">${h}</table></div><div class="vcards">${cards}</div>`};
+  const sp=W()?`<div class="form" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${fld(p,'vN','Vśr normalnie [km/h]',t.vN??'','num')}${fld(p,'vF','Vśr szybko [km/h]',t.vF??'','num')}${fld(p,'vS','Vśr wolno [km/h]',t.vS??'','num')}${fld(p,'vStop','Postoje domyślnie [min]',t.vStop??'','num')}</div>`:'';
+  return `<p class="mut">Porównanie wariantów trasy obok siebie: kolumny to warianty, osobno droga tam i z powrotem. Dojazdy z domów pochodzą z tabeli Dojazdy (Ekipa i zbiórki) dla miejsca zbiórki danego wariantu i roweru z zakładki Plan (${bk}). Prędkości: normalnie ${V('vN')} km/h plus postoje, szybko ${V('vF')} km/h, wolno ${V('vS')} km/h (szybko i wolno bez postojów). Puste pole = wartość domyślna. Start drogi tam bez wpisanej godziny = godzina startu z Planu (${t.startTime?esc(t.startTime):'nie ustawiona'}).</p>
+  ${sp}
+  ${grid('tam','Droga TAM')}
+  ${grid('powrót','Droga Z POWROTEM')}
+  ${!own.length&&der.length?`<p class="mut">Na razie pokazuję warianty z zakładki „Trasy i czas” (zbiórka i start z Planu).${W()?' Żeby dopisać opis, linki, inne miejsce zbiórki albo drogę powrotną, skopiuj je do edycji:':''}</p>${W()?'<div class="row"><button data-varsfrom="1">Skopiuj warianty z „Trasy i czas” do edycji</button></div>':''}`:''}
+  <details${own.length?'':' open'} style="margin-top:16px"><summary><b>Edytuj warianty</b></summary>
+  ${ed(p,'vars',[{k:'dir',l:'Kierunek',t:'sel',o:['tam','powrót']},{k:'name',l:'Nazwa',t:'text'},{k:'meet',l:'Zbiórka / koniec',t:'sel',o:()=>meets().map(m=>m.name)},{k:'desc',l:'Opis / przebieg',t:'text'},{k:'km',l:'km',t:'num'},{k:'stops',l:'Postoje min',t:'num'},{k:'start',l:'Start',t:'time'},{k:'url',l:'Mapa (link)',t:'url'},{k:'lab2',l:'Link 2 – opis',t:'text'},{k:'url2',l:'Link 2',t:'url'}],own)}</details>`;
+}
+function tRoutes(t,p,id){
+  const rs=t.routes||[];const walk=t.type==='piesza'||t.type==='gory';
+  const sel=Math.min(+(S.route||0),Math.max(0,rs.length-1));const r=rs[sel]||{};
+  const K=num(r.km),st=num(r.stops)||0,start=hm(t.startTime);
+  const bk=bikeOf(t),base=walk?null:bk==='Szosa'?20+ROAD_PLUS:20;const sp=walk?[2.5,3,3.5,4,4.5,5]:[base-4,base-2,base,base+2,base+4,base+6];
+  const calc=K?`<div class="scroll"><table class="stack"><thead><tr><th class="r">Vśr [km/h]</th><th class="r">Tempo</th><th class="r">Czas ${walk?'marszu':'jazdy'}</th><th class="r">Z postojami</th><th class="r">Na miejscu</th></tr></thead><tbody>${sp.map(v=>{const m=K/v*60;const pace=60/v;return `<tr${v===base?' class="base"':''}><td class="r">${String(v).replace('.',',')}${v===base?' ◄':''}</td><td class="r">${Math.floor(pace)}:${String(Math.round(pace%1*60)).padStart(2,'0')}\u00a0min/km</td><td class="r">${dur(m)}</td><td class="r">${dur(m+st)}</td><td class="r">${start!=null?fHM(start+m+st):'–'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Wpisz dystans wariantu, żeby policzyć czasy.</p>';
+  const paved=num(r.paved),unp=num(r.unpaved);
+  const bsel=walk?'':`<div class="row" style="margin-bottom:6px"><label for="f-bike2"><b>Rower:</b></label>${W()?`<select id="f-bike2" data-p="${esc(p)}" data-k="bike" data-t="sel" style="width:auto">${BIKES.map(b=>`<option${b===bk?' selected':''}>${b}</option>`).join('')}</select>`:`<b>${bk}</b>`}<span class="mut">Prędkość bazowa: ${base}\u00a0km/h (MTB 20 km/h jak w tabeli dojazdów, szosa o ${ROAD_PLUS}\u00a0km/h szybciej). Wiersz bazowy oznaczony ◄.</span></div>`;
+  return `${bsel}<p class="mut">Vśr – średnia prędkość. Czas „na miejscu” liczy się od godziny startu z zakładki Plan (${t.startTime?esc(t.startTime):'nie ustawiona'}) plus czas ${walk?'marszu':'jazdy'} i suma postojów.${walk?' Dla wyjść pieszych prędkość nie uwzględnia przewyższeń – dolicz czas na podejścia.':''}</p>
+  ${ed(p,'routes',[{k:'name',l:'Wariant / odcinek',t:'text'},{k:'km',l:'km',t:'num'},{k:'paved',l:'Utwardzona km',t:'num'},{k:'unpaved',l:'Nieutwardzona km',t:'num'},{k:'up',l:'W górę m',t:'num'},{k:'down',l:'W dół m',t:'num'},{k:'stops',l:'Postoje min',t:'num'},{k:'url',l:'Mapa (link)',t:'url'}],rs)}
+  <h3>Kalkulator czasu</h3>
+  ${rs.length>1?`<div class="row" style="margin-bottom:8px"><label for="rsel">Wariant:</label><select id="rsel" data-route="1" style="width:auto">${rs.map((x,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(x.name||'wariant '+(i+1))}</option>`).join('')}</select></div>`:''}
+  <div class="kpi"><div>Dystans<b>${K?km(K):'–'}</b></div><div>Utwardzona<b>${paved!=null&&K?Math.round(paved/K*100)+'%':'–'}</b></div><div>Nieutwardzona<b>${unp!=null&&K?Math.round(unp/K*100)+'%':'–'}</b></div><div>W górę<b>${r.up?esc(r.up)+'\u00a0m':'–'}</b></div><div>Postoje<b>${st?dur(st):'–'}</b></div></div>${calc}`;
+}
+function homeTable(t){
+  const ds=((S.col.config.dist||{}).list||[]).filter(x=>x.meet===t.meet);if(!ds.length)return '';
+  const st=hm(t.startTime),bk=bikeOf(t),v=votes(t.id||S.view.slice(2)),crew=t.crew||[];
+  const ppl=h=>((S.col.config.people||{}).list||[]).filter(p=>p.home===h&&p.name).map(p=>{const n=p.name,on=v[n]==='yes'||crew.includes(n);return on?`<b>${esc(n)}${v[n]==='yes'?' ✔':''}</b>`:esc(n)}).join(', ');
+  const rows=ds.map(x=>{const mtb=num(x.min),rd=roadMin(x.km,x.min),use=bk==='Szosa'?rd:mtb;return `<tr><td>${esc(x.home)}</td><td>${ppl(x.home)||'<span class="mut">–</span>'}</td><td class="r">${esc(String(x.km).replace('.',','))}</td><td class="r"${bk==='MTB'?' style="font-weight:700"':''}>${mtb!=null?dur(mtb):''}</td><td class="r"${bk==='Szosa'?' style="font-weight:700"':''}>${rd!=null?dur(rd):''}</td><td class="r">${st!=null&&use!=null?fHM(st-use):'ustaw godzinę startu'}</td></tr>`}).join('');
+  return `<h3>Dojazd z domów na zbiórkę – rower: ${bk}</h3><p class="mut">Czasy MTB z tabeli Dojazdy (ok. 20 km/h), szosa o ${ROAD_PLUS} km/h szybciej. „Wyjazd z domu najpóźniej” liczony dla roweru wybranego w wyjeździe (pogrubiona kolumna). Pogrubione osoby jadą (✔) albo są w ekipie wyjazdu.</p><div class="scroll"><table class="stack"><thead><tr><th>Dom</th><th>Kto</th><th class="r">km</th><th class="r">MTB</th><th class="r">Szosa</th><th class="r">Wyjazd z domu najpóźniej</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function tLog(t,p){
+  const m=meets().find(x=>x.name===t.meet);
+  const stays=t.stays||[];const tot=stays.reduce((a,s)=>a+(num(s.price)||0),0);
+  return `<div class="card"><b>Miejsce zbiórki:</b> ${t.meet?esc(t.meet):'<span class="mut">nie wybrano (zakładka Plan)</span>'}${m&&url(m.url)?` · <a href="${esc(url(m.url))}" target="_blank" rel="noopener">mapa</a>`:''}${m&&m.note?` · <span class="mut">${esc(m.note)}</span>`:''}${t.startTime?` · start <b>${esc(t.startTime)}</b>`:''}</div>
+  ${homeTable(t)}
+  ${(()=>{const gl=Object.entries(S.col.gear).filter(([gid,g])=>g.trip===S.view.slice(2));return gl.length?`<h3>Ekwipunek tego wyjazdu</h3><div class="row">${gl.map(([gid,g])=>`<button data-gearopen="${esc(gid)}">${esc((g.owner?g.owner+' – ':'')+(g.name||'lista'))}</button>`).join('')}</div>`:''})()}
+  <h3>Dojazd, powrót, przejazdy</h3>
+  ${ed(p,'transport',[{k:'dir',l:'Kierunek',t:'sel',o:['tam','powrót','na miejscu','opcja']},{k:'date',l:'Dzień',t:'date'},{k:'dep',l:'Odjazd',t:'time'},{k:'arr',l:'Przyjazd',t:'time'},{k:'from',l:'Skąd',t:'text'},{k:'to',l:'Dokąd',t:'text'},{k:'what',l:'Środek / nr pociągu',t:'text'},{k:'price',l:'Cena / os. zł',t:'num'},{k:'url',l:'Bilety / link',t:'url'},{k:'note',l:'Uwagi',t:'text'}],t.transport)}
+  <h3>Noclegi</h3>
+  ${ed(p,'stays',[{k:'date',l:'Noc z dnia',t:'date'},{k:'name',l:'Miejsce',t:'text'},{k:'price',l:'Cena całk. zł',t:'num'},{k:'ppl',l:'Osób',t:'num'},{k:'pp',l:'Na osobę',t:'calc',f:s=>{const a=num(s.price),b=num(s.ppl);return a&&b?zl(a/b):''}},{k:'status',l:'Status',t:'sel',o:['opcja','do rezerwacji','zarezerwowane','opłacone','odrzucone']},{k:'url',l:'Link',t:'url'},{k:'note',l:'Uwagi',t:'text'}],stays)}
+  ${tot?`<p>Suma noclegów (wszystkie wiersze, łącznie z opcjami): <b>${zl(tot)}</b></p>`:''}`;
+}
+function tPoi(t,p){
+  const ps=t.pois||[];
+  return `<p class="mut">Cuesheet – punkty na trasie w kolejności. Kolumna „Odstęp” liczy kilometry od poprzedniego wiersza.</p>
+  ${ed(p,'pois',[{k:'day',l:'Dzień',t:'date'},{k:'km',l:'km od startu',t:'num'},{k:'gap',l:'Odstęp',t:'calc',f:(r,i)=>{const a=num(r.km),b=i>0?num(ps[i-1].km):0;return a!=null&&b!=null&&(i===0||ps[i-1].day===r.day)?km(a-b):''}},{k:'name',l:'Nazwa',t:'text'},{k:'kind',l:'Rodzaj',t:'sel',o:POI},{k:'hours',l:'Godziny otwarcia',t:'text'},{k:'url',l:'Link',t:'url'},{k:'note',l:'Uwagi',t:'text'}],ps,'<button data-sort="pois">Sortuj wg dnia i km</button>')}`;
+}
+function costRows(t){const fx=num(t.fx)||0;return (t.budget||[]).map(b=>{const pl=num(b.pln)!=null?num(b.pln):(num(b.eur)||0)*fx;return {...b,v:pl}})}
+function bars(obj,div){const ks=Object.keys(obj).filter(k=>obj[k]);const mx=Math.max(1,...ks.map(k=>obj[k]));return '<div class="bars">'+ks.map(k=>`<div class="b"><span>${esc(k)}</span><span class="tr"><i style="width:${obj[k]/mx*100}%"></i></span><span class="r">${zl(obj[k]/(div||1))}</span></div>`).join('')+'</div>'}
+function tCost(t,p){
+  const rows=costRows(t),tot=rows.reduce((a,b)=>a+b.v,0),n=num(t.costPpl)||0;const byC={},byD={};rows.forEach(r=>{byC[r.cat||'Inne']=(byC[r.cat||'Inne']||0)+r.v;byD[r.day||'–']=(byD[r.day||'–']||0)+r.v});
+  return `<p class="mut">Kosztorys – planowane wydatki. Kwoty w euro przeliczają się po kursie, jeśli kolumna PLN jest pusta.</p>
+  <div class="form" style="max-width:520px">${fld(p,'fx','Kurs EUR → PLN',t.fx,'num')}${fld(p,'costPpl','Liczba osób do podziału',t.costPpl,'num')}</div>
+  <div class="kpi"><div>Razem<b>${zl(tot)}</b></div><div>Na osobę<b>${n?zl(tot/n):'podaj liczbę osób'}</b></div></div>
+  ${ed(p,'budget',[{k:'day',l:'Dzień',t:'text'},{k:'name',l:'Pozycja',t:'text'},{k:'eur',l:'EUR',t:'num'},{k:'pln',l:'PLN',t:'num',ph:r=>num(r.eur)&&num(t.fx)?String(Math.round(num(r.eur)*num(t.fx))):''},{k:'cat',l:'Kategoria',t:'sel',o:COST_CAT},{k:'pp',l:'Na osobę',t:'calc',f:r=>{const v=num(r.pln)!=null?num(r.pln):(num(r.eur)||0)*(num(t.fx)||0);return n&&v?zl(v/n):''}}],t.budget)}
+  ${tot?`<div class="cols" style="margin-top:12px"><div><h3>Na osobę wg kategorii</h3>${bars(byC,n||1)}</div><div><h3>Na osobę wg dni</h3>${bars(byD,n||1)}</div></div>${n?'':'<p class="mut">Słupki pokazują kwoty całkowite, dopóki nie podasz liczby osób.</p>'}`:''}`;
+}
+function settle(t){
+  const crew=t.crew||[],fx=num(t.fx)||0,B={};crew.forEach(c=>B[c]={paid:0,owe:0});
+  (t.expenses||[]).forEach(e=>{const k=e.cur==='EUR'?fx:1;const a=(num(e.amount)||0)*k;if(!a)return;if(B[e.payer])B[e.payer].paid+=a;
+    const parts=crew.map(c=>num(e['p_'+c]));const sum=parts.reduce((x,y)=>x+(y||0),0);
+    crew.forEach((c,i)=>{B[c].owe+=sum>0?(parts[i]||0)/sum*a:a/(crew.length||1)})});
+  const bal=crew.map(c=>({c,b:B[c].paid-B[c].owe}));const dr=bal.filter(x=>x.b<-0.005).map(x=>({...x})),cr=bal.filter(x=>x.b>0.005).map(x=>({...x}));const tr=[];
+  dr.sort((a,b)=>a.b-b.b);cr.sort((a,b)=>b.b-a.b);let i=0,j=0;while(i<dr.length&&j<cr.length){const v=Math.min(-dr[i].b,cr[j].b);tr.push([dr[i].c,cr[j].c,v]);dr[i].b+=v;cr[j].b-=v;if(-dr[i].b<0.005)i++;if(cr[j].b<0.005)j++}
+  return {B,tr};
+}
+function tSettle(t,p,id){
+  const crew=t.crew||[];const v=votes(id);
+  const pick=people().map(n=>`<label style="display:inline-flex;gap:6px;align-items:center;margin-right:12px"><input type="checkbox" style="width:22px;min-height:22px" data-crew="${esc(n)}"${crew.includes(n)?' checked':''}${DIS(p)}>${esc(n)}${v[n]==='yes'?' ✔':''}</label>`).join('');
+  const cols=[{k:'name',l:'Co',t:'text'},{k:'cat',l:'Kategoria',t:'sel',o:COST_CAT},{k:'payer',l:'Kto płacił',t:'sel',o:()=>crew},{k:'amount',l:'Kwota',t:'num'},{k:'cur',l:'Waluta',t:'sel',o:['PLN','EUR']},...crew.map(c=>({k:'p_'+c,l:'udział '+c,t:'num'})),{k:'chk',l:'Różnica',t:'calc',f:r=>{const ps=crew.map(c=>num(r['p_'+c]));if(!ps.some(x=>x!=null))return 'po równo';const s=ps.reduce((a,b)=>a+(b||0),0);const d=(num(r.amount)||0)-s;return Math.abs(d)<0.005?'0':(d>0?'+':'')+d.toFixed(2)+' (rozdz. proporcj.)'}}];
+  const {B,tr}=settle(t);
+  return `<p class="mut">Rozliczenie – rzeczywiste wydatki. Zostaw kolumny „udział” puste, żeby podzielić kwotę po równo. Wpisz kwoty w udziałach, gdy każdy płaci za swoje (np. obiad); napiwek lub różnicę strona rozdzieli proporcjonalnie. Euro liczy się po kursie z Kosztorysu (${t.fx?esc(t.fx):'brak kursu'}).</p>
+  <div class="card"><b>Kto się rozlicza:</b><div style="margin-top:6px">${pick||'<span class="mut">Brak ekipy.</span>'}</div></div>
+  ${crew.length?ed(p,'expenses',cols,t.expenses):''}
+  ${crew.length?`<div class="cols" style="margin-top:14px"><div><h3>Bilans</h3><table class="stack"><thead><tr><th>Osoba</th><th class="r">Zapłacił</th><th class="r">Koszt</th><th class="r">Bilans</th></tr></thead><tbody>${crew.map(c=>`<tr><td>${esc(c)}</td><td class="r">${zl(B[c].paid)}</td><td class="r">${zl(B[c].owe)}</td><td class="r" style="color:${B[c].paid-B[c].owe<0?'var(--no)':'var(--ok)'}">${zl(B[c].paid-B[c].owe)}</td></tr>`).join('')}</tbody></table></div>
+  <div><h3>Przelewy do zrobienia</h3>${tr.length?'<table><tbody>'+tr.map(([a,b,v])=>`<tr><td><b>${esc(a)}</b> → <b>${esc(b)}</b></td><td class="r">${zl(v)}</td></tr>`).join('')+'</tbody></table>':'<p class="mut">Wszystko rozliczone.</p>'}</div></div>`:''}`;
+}
+/* ---------- widok: mapa i pliki ---------- */
+const DOC_K={opis:'Opis trasy',gpx:'Ślad GPX',foto:'Zdjęcie',inne:'Inny dokument'};
+const thumb=id=>'https:\/\/drive.google.com/thumbnail?sz=w600&id='+encodeURIComponent(id);
+const isPhoto=d=>d.kind==='foto'||/^image[/]/.test(d.mime||'');
+const dUrl={prev:id=>'https:\/\/drive.google.com/file/d/'+encodeURIComponent(id)+'/preview',view:id=>'https:\/\/drive.google.com/file/d/'+encodeURIComponent(id)+'/view',dl:id=>'https:\/\/drive.google.com/uc?export=download&id='+encodeURIComponent(id)};
+const fsize=b=>b==null?'':b<1024*1024?Math.max(1,Math.round(b/1024))+'\u00a0kB':(b/1048576).toLocaleString('pl-PL',{maximumFractionDigits:1})+'\u00a0MB';
+/* link do komoot / Ride with GPS → adres wbudowanego podglądu (działa tylko dla tras publicznych) */
+function embedOf(u){u=url(u);if(!u)return null;let m;
+  if(m=u.match(/komoot\.[a-z]+\/(?:[a-z-]+\/)?(tour|smarttour)\/([\w-]+)/i)){const tok=(u.match(/[?&]share_token=([\w-]+)/)||[])[1];return {src:'https:\/\/www.komoot.com/'+m[1].toLowerCase()+'/'+m[2]+'/embed?profile=1'+(tok?'&share_token='+tok:''),site:'komoot'}}
+  if(m=u.match(/ridewithgps\.com\/(routes|trips)\/(\d+)/i))return {src:'https:\/\/ridewithgps.com/embeds?type='+(m[1].toLowerCase()==='trips'?'trip':'route')+'&id='+m[2]+'&sampleGraph=true',site:'Ride with GPS'};
+  return null}
+function routeLinks(t){const out=[],seen={};const add=(label,u)=>{const e=embedOf(u);if(e&&!seen[u]){seen[u]=1;out.push({label,u,...e})}};
+  (t.routes||[]).forEach((r,i)=>add(r.name||'Wariant '+(i+1),r.url));(t.links||[]).forEach(l=>add(l.label||l.url,l.url));return out}
+const GPX={};const TRKC=['#ff5a1f','#2f6f95','#2f8f4e','#8a4f9e','#c9940a','#b8342a'];
+function parseGpx(txt){const x=new DOMParser().parseFromString(txt,'application/xml');if(x.getElementsByTagName('parsererror').length)throw new Error('to nie jest poprawny plik GPX');
+  let n=[...x.getElementsByTagName('trkpt')];if(!n.length)n=[...x.getElementsByTagName('rtept')];if(!n.length)throw new Error('brak punktów śladu w pliku');
+  const pts=n.map(e=>{const el=e.getElementsByTagName('ele')[0];return [+e.getAttribute('lat'),+e.getAttribute('lon'),el?parseFloat(el.textContent):null]}).filter(p=>isFinite(p[0])&&isFinite(p[1]));
+  const R=6371.0088,rad=Math.PI/180;let d=0,up=0,dn=0,ref=null;
+  for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i];const h=Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((e-b)*rad/2)**2;d+=2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
+  /* przewyższenia z progiem 5 m – odfiltrowuje szum wysokości z GPS */
+  for(const p of pts){if(p[2]==null||isNaN(p[2]))continue;if(ref==null){ref=p[2];continue}const df=p[2]-ref;if(df>=5){up+=df;ref=p[2]}else if(df<=-5){dn-=df;ref=p[2]}}
+  const step=Math.max(1,Math.ceil(pts.length/4000));const ll=pts.filter((p,i)=>i%step===0||i===pts.length-1).map(p=>[p[0],p[1]]);
+  return {ll,km:d,up:Math.round(up),down:Math.round(dn),hasEle:ref!=null}}
+function loadGpx(fid){if(GPX[fid])return;GPX[fid]={busy:1};run('api_gpx',fid).then(t=>{try{GPX[fid]=parseGpx(t)}catch(e){GPX[fid]={err:e.message}}}).catch(e=>{GPX[fid]={err:String(e&&e.message||e)}}).finally(()=>rerender())}
+function tMapa(t,p,id){
+  const docs=t.docs||[],gpx=docs.filter(d=>d.kind==='gpx'),ed=W();
+  const off=S.mapOff||{};gpx.forEach(d=>loadGpx(d.id));
+  const stat=gpx.map((d,i)=>{const g=GPX[d.id]||{};const c=TRKC[i%TRKC.length];return `<tr><td><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:22px;min-height:22px" data-trk="${esc(d.id)}"${off[d.id]?'':' checked'}><span class="trk" style="background:${c}"></span>${esc(d.name)}</label></td><td class="r">${g.km?km(Math.round(g.km*10)/10):g.err?'<span class="mut">błąd</span>':'…'}</td><td class="r">${g.hasEle?g.up+'\u00a0m':'–'}</td><td class="r">${g.hasEle?g.down+'\u00a0m':'–'}</td><td>${g.err?`<span class="mut">${esc(g.err)}</span>`:ed&&g.km?`<button data-gpx2route="${esc(d.id)}">Wpisz do wariantów trasy</button>`:''}</td></tr>`}).join('');
+  const rl=routeLinks(t),cur=rl.find(r=>r.u===S.emb)||(!gpx.length&&S.emb!=='-'?rl[0]:null);
+  const upl=ed?`<div class="upl"><b>Dodaj pliki</b> <span class="mut">(opis trasy .docx/.pdf, ślad .gpx, bilety, rezerwacje, zdjęcia – do 100\u00a0MB na plik)</span>
+   <div class="row" style="margin-top:6px"><input type="file" id="upf" multiple style="width:auto;flex:1"><select id="upk" style="width:auto"><option value="">rodzaj: wykryj sam</option>${Object.entries(DOC_K).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><button class="pri" data-upload="${esc(id)}">Wgraj</button></div>
+   <div class="mut" style="font-size:14px">Pliki trafiają do folderu „Dzikie Wieprze – pliki” na Dysku Google właściciela i są widoczne dla każdego, kto ma link do kalendarza.</div></div>`:'';
+  const list=docs.length?`<div class="scroll"><table class="docs stack"><thead><tr><th>Plik</th><th>Rodzaj</th><th class="r">Rozmiar</th><th>Dodany</th><th></th></tr></thead><tbody>${docs.map((d,i)=>`<tr><td><b>${esc(d.name)}</b>${d.note?`<div class="mut">${esc(d.note)}</div>`:''}</td><td>${ed?`<select data-p="${esc(p)}" data-f="docs" data-i="${i}" data-k="kind" data-t="sel" style="width:auto">${Object.entries(DOC_K).map(([k,l])=>`<option value="${k}"${k===d.kind?' selected':''}>${l}</option>`).join('')}</select>`:`<span class="k">${esc(DOC_K[d.kind]||d.kind||'')}</span>`}</td><td class="r">${fsize(d.size)}</td><td>${esc(d.added||'')}${d.by?' · '+esc(d.by):''}</td><td><div class="row" style="flex-wrap:nowrap">${d.kind!=='gpx'?`<button data-prev="${esc(d.id)}">${S.prev===d.id?'Zamknij podgląd':'Podgląd'}</button>`:''}<a href="${dUrl.view(d.id)}" target="_blank" rel="noopener">otwórz</a>&nbsp;<a href="${dUrl.dl(d.id)}" target="_blank" rel="noopener">pobierz</a>${ed?`<button class="x" data-deldoc="${i}" aria-label="Usuń plik">×</button>`:''}</div></td></tr>${S.prev===d.id?`<tr><td colspan="5"><iframe class="emb" src="${dUrl.prev(d.id)}" title="Podgląd: ${esc(d.name)}"></iframe></td></tr>`:''}`).join('')}</tbody></table></div>`:'<p class="mut">Brak plików przy tym wyjeździe.</p>';
+  return `<div class="cols" style="grid-template-columns:minmax(0,1fr)"><div>
+  <h3 style="margin-top:0">Mapa śladów GPX</h3>
+  ${gpx.length?`<div id="mapSlot"></div><div class="scroll"><table class="stack"><thead><tr><th>Ślad</th><th class="r">Dystans</th><th class="r">W górę</th><th class="r">W dół</th><th></th></tr></thead><tbody>${stat}</tbody></table></div><p class="mut" style="font-size:14px">Dystans i przewyższenia policzone z pliku GPX (wysokości z progiem 5 m). Mogą się różnić o kilka procent od komoot czy Karoo, które wygładzają ślad inaczej.</p>`:`<p class="mut">Wgraj ślad .gpx (eksport z komoot, Ride with GPS, Stravy albo Karoo), a trasa pokaże się tutaj na mapie.</p>`}
+  ${rl.length?`<h3>Podgląd tras z komoot / Ride with GPS</h3><p class="mut" style="font-size:14px">Kliknij trasę, żeby zobaczyć ją na mapie. Działa tylko dla tras publicznych (albo linków z „share_token” z komoot). Prywatna trasa pokaże komunikat o braku dostępu.</p><div class="row">${rl.map(r=>`<button data-emb="${esc(r.u)}" class="${cur===r?'pri':''}">${esc(r.label)} · ${esc(r.site)}</button>`).join('')}</div>${cur?`<iframe class="emb" style="margin-top:8px" src="${esc(cur.src)}" title="Podgląd trasy" allowfullscreen></iframe><div><a href="${esc(cur.u)}" target="_blank" rel="noopener">otwórz w serwisie</a></div>`:''}`:''}
+  <h3>Pliki wyjazdu</h3>${upl}${list}</div></div>`;
+}
+/* Mapa Leaflet żyje poza #app, żeby odświeżanie danych jej nie kasowało */
+let LMAP=null,LLAY=null,LKEY='',mapEl=null,leafP=null;
+function leaflet(){if(window.L)return Promise.resolve();if(leafP)return leafP;leafP=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https:\/\/unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https:\/\/unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;s.onerror=()=>{leafP=null;rej(new Error('nie udało się pobrać biblioteki mapy'))};document.head.appendChild(s)});return leafP}
+function mountMap(){
+  const slot=document.getElementById('mapSlot');if(!slot)return;
+  if(!mapEl){mapEl=document.createElement('div');mapEl.id='map';mapEl.innerHTML='<p class="mut" style="padding:12px">Wczytywanie mapy…</p>'}
+  slot.appendChild(mapEl);
+  leaflet().then(()=>{
+    if(!LMAP){mapEl.innerHTML='';LMAP=L.map(mapEl,{scrollWheelZoom:false});
+      const osm=L.tileLayer('https:\/\/tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+      const cyc=L.tileLayer('https:\/\/{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',{maxZoom:19,attribution:'CyclOSM · © OpenStreetMap'});
+      const topo=L.tileLayer('https:\/\/{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'OpenTopoMap · © OpenStreetMap'});
+      osm.addTo(LMAP);L.control.layers({'Mapa (OSM)':osm,'Rowerowa (CyclOSM)':cyc,'Topograficzna':topo}).addTo(LMAP);LLAY=L.featureGroup().addTo(LMAP);LMAP.setView([52.4,16.9],9)}
+    LMAP.invalidateSize();
+    if(!LMAP._pinOn){LMAP._pinOn=1;LMAP.on('click',e=>{if(S.view!=='ekipa'||!S.pin||!CAN('config/meet'))return;const g=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5);setGeo(S.pin,g)})}
+    if(S.view==='ekipa'){const pl=places();const key='ekipa|'+JSON.stringify(pl.map(x=>[x.name,x.g,x.note]))+'|'+(S.pin||'');if(key===LKEY)return;LKEY=key;LLAY.clearLayers();
+      pl.forEach(x=>{if(!x.g)return;const c=x.kind==='meet'?'#e4572e':'#2f6f95';
+        L.circleMarker(x.g,{radius:x.kind==='meet'?8:7,color:'#fff',weight:2,fillColor:c,fillOpacity:1}).bindPopup('<b>'+esc((x.kind==='meet'?'Zbiórka: ':'Dom: ')+x.name)+'</b>'+(x.note?'<br>'+esc(x.note):'')+'<br><a href="'+esc(gmaps(x.g))+'" target="_blank" rel="noopener">Google Maps</a>').bindTooltip(esc(x.name),{permanent:true,direction:'top',offset:[0,-8],className:'ptip'}).addTo(LLAY)});
+      if(S.pin&&LMAP._placed)return;LMAP._placed=1;if(LLAY.getLayers().length)LMAP.fitBounds(LLAY.getBounds(),{padding:[30,30],maxZoom:14});else LMAP.setView([52.33,16.9],10);return}
+    const t=S.col.trips[S.view.slice(2)]||{};const gpx=(t.docs||[]).filter(d=>d.kind==='gpx');const off=S.mapOff||{};
+    const key=S.view+'|'+gpx.map(d=>d.id+(off[d.id]?0:1)+(GPX[d.id]&&GPX[d.id].ll?'y':'n')).join(',');
+    if(key===LKEY)return;LKEY=key;LLAY.clearLayers();
+    gpx.forEach((d,i)=>{const g=GPX[d.id];if(off[d.id]||!g||!g.ll)return;const c=TRKC[i%TRKC.length];
+      L.polyline(g.ll,{color:c,weight:4,opacity:.9}).bindTooltip(d.name+(g.km?' · '+km(Math.round(g.km*10)/10):''),{sticky:true}).addTo(LLAY);
+      L.circleMarker(g.ll[0],{radius:6,color:'#fff',weight:2,fillColor:'#2f8f4e',fillOpacity:1}).bindTooltip('Start').addTo(LLAY);
+      L.circleMarker(g.ll[g.ll.length-1],{radius:6,color:'#fff',weight:2,fillColor:'#b8342a',fillOpacity:1}).bindTooltip('Meta').addTo(LLAY)});
+    if(LLAY.getLayers().length)LMAP.fitBounds(LLAY.getBounds(),{padding:[20,20]});
+  }).catch(e=>{mapEl.innerHTML='<p class="mut" style="padding:12px">'+esc(e.message)+'</p>'});
+}
+function setGeo(pin,g){const i=pin.indexOf(':'),kind=pin.slice(0,i),name=pin.slice(i+1);
+  if(kind==='meet'){const l=clone(meets());const r=l.find(x=>x.name===name);if(!r)return;r.geo=g;save('config/meet',{list:l})}
+  else{const l=clone(homeGeo());const r=l.find(x=>x.name===name);if(r)r.geo=g;else l.push({name,geo:g});save('config/homegeo',{list:l.filter(x=>x.geo)})}
+  note(g?'Zapisano pozycję: '+name:'Usunięto pozycję: '+name,'t')}
+/* zdjęcia: zmniejszenie do 2560 px (JPEG) przed wysłaniem – szybciej i mniej miejsca na Dysku */
+async function shrink(f){if(!/^image[/](jpeg|png|webp)$/.test(f.type)||f.size<1.5*1048576||!window.createImageBitmap)return f;
+  try{const bm=await createImageBitmap(f);const k=Math.min(1,2560/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));return b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f}catch(e){return f}}
+async function upload(id,inSel,kFix){
+  const inp=$(inSel||'#upf');const fs=[...(inp&&inp.files||[])];if(!fs.length){note('Wybierz plik do wgrania.','up');return}
+  const kSel=kFix||($('#upk')?$('#upk').value:'');const big=fs.find(f=>f.size>100*1048576);if(big){note('Plik „'+big.name+'” ma ponad 100 MB – zmniejsz go albo wrzuć link w „Linki i notatki”.','up');return}
+  const CH=8*1048576;/* 8 MB – wielokrotność 256 kB, wymaganej przez Dysk Google */
+  for(let i=0;i<fs.length;i++){let f=fs[i];
+    try{const kind=kSel||(/\.gpx$/i.test(f.name)?'gpx':/\.(docx?|pdf|odt)$/i.test(f.name)?'opis':/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)?'foto':'inne');if(kind==='foto')f=await shrink(f);
+      const mime=f.type||(kind==='gpx'?'application/gpx+xml':'application/octet-stream');
+      const uid=await run('api_upStart',id,f.name,mime,f.size,S.code);let res=null;
+      for(let off=0;off<f.size;off+=CH){note('Wgrywam '+(i+1)+'/'+fs.length+': '+f.name+' – '+Math.round(off/f.size*100)+'%…','up');
+        const b64=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(r.error);r.readAsDataURL(f.slice(off,off+CH))});
+        res=await run('api_upChunk',uid,b64,off,S.code)}
+      if(!res||!res.done)throw new Error('Dysk nie potwierdził zapisu');
+      const t=S.col.trips[id]||{};save('trips/'+id,{docs:[...clone(t.docs||[]),{...res.file,kind}]})}
+    catch(e){fail(e);note('Nie wgrano „'+f.name+'”: '+(e&&e.message||e),'up');return}}
+  note('Wgrano '+fs.length+(fs.length===1?' plik.':' pliki.'),'up');setTimeout(()=>note('','up'),5000);
+}
+
+function tLinks(t,p){
+  return `${ed(p,'links',[{k:'label',l:'Opis',t:'text'},{k:'url',l:'Adres (https:\/\/…)',t:'url'}],t.links)}
+  ${(t.links||[]).filter(l=>url(l.url)).length?'<h3>Szybkie linki</h3><ul>'+(t.links||[]).filter(l=>url(l.url)).map(l=>`<li><a href="${esc(url(l.url))}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a></li>`).join('')+'</ul>':''}
+  <div class="form" style="margin-top:14px">${fld(p,'notes','Notatki (regulaminy, ustalenia, do sprawdzenia)',t.notes,'area',null,1)}</div>`;
+}
+
+/* ---------- widok: bank pomysłów ---------- */
+/* długie uwagi: skrót z „więcej”, pełny tekst po kliknięciu */
+const NOTE_MAX=140;
+function noteCell(v,id){const s=String(v||'');if(s.length<=NOTE_MAX)return `<div class="note">${esc(s)}</div>`;const open=(S.more||{})[id];
+  return `<div class="note">${open?esc(s):esc(s.slice(0,NOTE_MAX).replace(/\s+\S*$/,''))+'…'} <button class="lnk" data-more="${esc(id)}">${open?'zwiń':'więcej'}</button></div>`}
+function viewIdeas(){
+  const F=S.ideaF;let ids=Object.entries(S.col.ideas).map(([id,x])=>({id,...x}));
+  ids=ids.filter(x=>(!F.cat||x.cat===F.cat)&&(!F.st||x.status===F.st)&&(!F.q||JSON.stringify(x).toLowerCase().includes(F.q.toLowerCase()))).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||(a.name||'').localeCompare(b.name||''));
+  const cols=[['name','Cel / nazwa','text'],['cat','Kategoria','sel',IDEA_CAT],['status','Status','sel',IDEA_ST],['by','Proponował','text'],['from','Skąd','text'],['to','Dokąd','text'],['km','Dystans km','text'],['back','Powrót / dojazd','text'],['url','Trasa (link)','url'],['note','Uwagi','text']];
+  const c=(x,[k,l,t,o])=>{const v=x[k];if(!W()){if(t==='url'){const u=url(v);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">trasa</a>`:''}if(k==='note')return noteCell(v,x.id);if(k==='name')return `<button class="iname" data-idea="${esc(x.id)}">${esc(v||'(bez nazwy)')}</button>`;return esc(v)}const a=`data-p="ideas/${esc(x.id)}" data-k="${k}" data-t="${t}" aria-label="${esc(l)}"`;return t==='sel'?`<select ${a}>${opts(o,v)}</select>`:`<input type="text" ${a} value="${esc(v)}">`};
+  return `<div class="row"><h2 style="margin:0">Bank pomysłów</h2><span class="sp"></span>${W()?'<button class="pri" data-newidea="1">+ Nowy pomysł</button>':''}</div>
+  <p class="mut">Jedna lista pomysłów, przechodzi z roku na rok. „Do kalendarza” tworzy wyjazd bez terminu – datę ustawiasz w zakładce Plan.</p>
+  <div class="row" style="margin-bottom:10px"><select data-if="cat" style="width:auto" aria-label="Kategoria"><option value="">Wszystkie kategorie</option>${IDEA_CAT.map(o=>`<option${o===F.cat?' selected':''}>${o}</option>`).join('')}</select><select data-if="st" style="width:auto" aria-label="Status"><option value="">Wszystkie statusy</option>${IDEA_ST.map(o=>`<option${o===F.st?' selected':''}>${o}</option>`).join('')}</select><input data-if="q" type="search" placeholder="Szukaj…" value="${esc(F.q)}" style="width:220px" aria-label="Szukaj"><span class="mut">${ids.length} poz.</span></div>
+  <div class="scroll"><table class="ed stack${W()?' ideas':''}"><thead><tr>${cols.map(x=>`<th>${x[1]}</th>`).join('')}${W()?'<th></th>':''}</tr></thead><tbody>${ids.map(x=>`<tr>${cols.map(k=>`<td>${c(x,k)}</td>`).join('')}${W()?`<td style="white-space:nowrap"><button data-idea="${esc(x.id)}">Szczegóły</button><button data-plan="${esc(x.id)}">Do kalendarza</button><button class="x" data-delidea="${esc(x.id)}" aria-label="Usuń">×</button></td>`:''}</tr>`).join('')||`<tr><td colspan="11" class="mut">Brak pomysłów dla tego filtra.</td></tr>`}</tbody></table></div>${ideaModal()}`;
+}
+/* okno szczegółów pomysłu: przegląd = odczyt, tryb edycji = formularz */
+function ideaLinks(v){return String(v||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf('|');const lab=i>=0?l.slice(0,i).trim():'',u=url((i>=0?l.slice(i+1):l).trim());return u?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(lab||u)}</a></li>`:`<li>${esc(l)}</li>`}).join('')}
+function ideaModal(){const id=S.ideaOpen,x=id&&S.col.ideas[id];if(!x)return '';
+  const e=embedOf(x.url),head=`<div class="row"><h2 style="margin:0">${esc(x.name||'(bez nazwy)')}</h2><span class="sp"></span><button data-ideaclose="1" aria-label="Zamknij">Zamknij ×</button></div>`;
+  const prev=e?`<iframe class="emb" style="margin-top:8px" src="${esc(e.src)}" title="Podgląd trasy" allowfullscreen></iframe>`:'';
+  let body;
+  if(W()){const p='ideas/'+id;body=`<div class="form" style="margin-top:10px">${fld(p,'name','Cel / nazwa',x.name,'text',null,1)}${fld(p,'cat','Kategoria',x.cat,'sel',IDEA_CAT)}${fld(p,'status','Status',x.status,'sel',IDEA_ST)}${fld(p,'year','Rok',x.year)}${fld(p,'by','Proponował',x.by)}${fld(p,'from','Skąd',x.from)}${fld(p,'to','Dokąd',x.to)}${fld(p,'km','Dystans km',x.km)}${fld(p,'back','Powrót / dojazd',x.back)}${fld(p,'url','Link do trasy (komoot / Ride with GPS)',x.url,'text',null,1)}${fld(p,'note','Uwagi',x.note,'area',null,1)}${fld(p,'info','Dodatkowe informacje (atrakcje, noclegi, jedzenie, uwagi o drodze…)',x.info,'area',null,1)}${fld(p,'links','Linki – każdy w osobnej linii: opis | adres',x.links,'area',null,1)}</div>${prev}`}
+  else{const row=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';const u=url(x.url),li=ideaLinks(x.links);
+    body=`<p class="mut" style="margin:4px 0">${[x.cat,x.status,x.year].filter(Boolean).map(esc).join(' · ')}</p><dl>${row('Proponował',x.by)}${row('Trasa',[x.from,x.to].filter(Boolean).join(' → '))}${row('Dystans',x.km?x.km+' km':'')}${row('Powrót / dojazd',x.back)}</dl>${x.note?`<h3>Uwagi</h3><div class="pre">${esc(x.note)}</div>`:''}${x.info?`<h3>Dodatkowe informacje</h3><div class="pre">${esc(x.info)}</div>`:''}${li?`<h3>Linki</h3><ul>${li}</ul>`:''}${u?`<h3>Trasa</h3><a href="${esc(u)}" target="_blank" rel="noopener">otwórz trasę w serwisie</a>`:''}${prev}${!x.note&&!x.info&&!li&&!u?'<p class="mut">Brak dodatkowych informacji. Edytor może je dopisać w trybie edycji (przycisk „Szczegóły”).</p>':''}`}
+  return `<div class="ov" data-ideabg="1" role="dialog" aria-modal="true" aria-label="Szczegóły pomysłu"><div class="card">${head}${body}</div></div>`}
+
+/* ---------- widok: ekwipunek ---------- */
+/* ekwipunek jest częścią wyjazdu: zakładka „Ekwipunek” w karcie wyjazdu.
+   Listy innych wyjazdów służą jako szablony (kopiowane przy tworzeniu nowej listy). */
+function gearLabel(g){const tr=S.col.trips[g.trip];return (g.owner?g.owner+' – ':'')+(g.name||'lista')+(tr?' ('+(tr.start||'').slice(0,4)+' '+(tr.title||'')+')':'')}
+function tEq(t,p,id){
+  const cat=(S.col.config.gearcat||{}).items||[];
+  const all=Object.entries(S.col.gear).map(([gid,g])=>({id:gid,...g}));
+  const lists=all.filter(g=>g.trip===id).sort((a,b)=>(a.owner||'').localeCompare(b.owner||'')||(a.name||'').localeCompare(b.name||''));
+  const ty=g=>(S.col.trips[g.trip]||{}).type||'';
+  const tpl=all.filter(g=>g.trip!==id).sort((a,b)=>(ty(b)===t.type)-(ty(a)===t.type)||((S.col.trips[b.trip]||{}).start||'').localeCompare((S.col.trips[a.trip]||{}).start||''));
+  const newSel=CAN('gear/')?`<select data-newfrom="${esc(id)}" style="width:auto;max-width:420px" aria-label="Nowa lista"><option value="">+ Nowa lista…</option><option value="-">pusta lista</option>${tpl.length?`<optgroup label="Kopia listy z innego wyjazdu (szablon)">${tpl.map(g=>`<option value="${esc(g.id)}">${esc(gearLabel(g))}</option>`).join('')}</optgroup>`:''}</select>`:'';
+  let cur=lists.find(l=>l.id===S.gearList)||lists.find(l=>l.owner===S.me)||lists[0];
+  let body='';
+  if(cur){const it=cur.items||[];const tot=it.reduce((a,x)=>a+(num(x.qty)??1)*(num(x.w)||0),0);const byP={},byC={};it.forEach(x=>{const w=(num(x.qty)??1)*(num(x.w)||0);byP[x.place||'–']=(byP[x.place||'–']||0)+w;byC[x.cat||'–']=(byC[x.cat||'–']||0)+w});const packed=it.filter(x=>x.ok).length;
+    const kg=g=>(g/1000).toLocaleString('pl-PL',{maximumFractionDigits:2})+'\u00a0kg';
+    const gb=o=>{const ks=Object.keys(o).filter(k=>o[k]).sort((a,b)=>o[b]-o[a]);const mx=Math.max(1,...ks.map(k=>o[k]));return '<div class="bars">'+ks.map(k=>`<div class="b"><span>${esc(k)}</span><span class="tr"><i style="width:${o[k]/mx*100}%"></i></span><span class="r">${kg(o[k])}</span></div>`).join('')+'</div>'};
+    const p='gear/'+cur.id;
+    body=`<div class="form" style="max-width:640px;margin-bottom:8px">${fld(p,'name','Nazwa listy',cur.name)}${fld(p,'owner','Czyja',cur.owner,'sel',['','Zbiorcza',...people()])}${fld(p,'trip','Wyjazd',cur.trip||'','sel',[['','—'],...trips().sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(t=>[t.id,(t.start||'')+' '+(t.title||'')])])}</div>
+    <div class="kpi"><div>Razem<b>${kg(tot)}</b></div>${PLACE.filter(k=>byP[k]).map(k=>`<div>${k}<b>${kg(byP[k])}</b></div>`).join('')}<div>Spakowane<b>${packed} / ${it.length}</b></div></div>
+    ${ed(p,'items',[{k:'ok',l:'✔',t:'chk'},{k:'name',l:'Co',t:'text'},{k:'qty',l:'Szt.',t:'num'},{k:'w',l:'Waga jedn. g',t:'num'},{k:'sum',l:'Razem g',t:'calc',f:x=>{const w=(num(x.qty)??1)*(num(x.w)||0);return w?Math.round(w).toLocaleString('pl-PL'):''}},{k:'place',l:'Gdzie',t:'sel',o:PLACE},{k:'cat',l:'Kategoria',t:'sel',o:GEAR_CAT},{k:'who',l:'Kto bierze',t:'sel',o:people}],it,CAN(p)?`<select data-fromcat="${esc(cur.id)}" style="width:auto;max-width:320px" aria-label="Dodaj z katalogu"><option value="">+ Dodaj z katalogu…</option>${cat.map((c,i)=>`<option value="${i}">${esc(c.name)}${c.w?' ('+esc(c.w)+' g)':''}</option>`).join('')}</select><button data-uncheck="${esc(cur.id)}">Odznacz wszystko</button><button data-dupgear="${esc(cur.id)}">Kopiuj listę</button><button data-delgear="${esc(cur.id)}">Usuń listę</button>`:'')}
+    ${tot?`<div class="cols" style="margin-top:12px"><div><h3>Waga wg kategorii</h3>${gb(byC)}</div><div><h3>Waga wg miejsca</h3>${gb(byP)}</div></div>`:''}`}
+  else body='<p class="mut">Ten wyjazd nie ma jeszcze listy ekwipunku. Wybierz „+ Nowa lista…” – możesz skopiować listę z innego wyjazdu (np. R10 2024 albo D12 2025 dla wyjazdu rowerowego, Góry Sowie dla pieszego) i ją dopasować.</p>';
+  return `<div class="row" style="margin-top:10px">${lists.length>1?`<select data-gl="1" style="width:auto" aria-label="Lista">${lists.map(l=>`<option value="${esc(l.id)}"${cur&&l.id===cur.id?' selected':''}>${esc((l.owner?l.owner+' – ':'')+(l.name||'lista'))}</option>`).join('')}</select>`:''}<span class="sp"></span>${newSel}</div>
+  <p class="mut">Listy ekwipunku tego wyjazdu: każdy może mieć własną, można też zrobić zbiorczą (Czyja: Zbiorcza) z kolumną „Kto bierze”. Wagi w gramach. Listy może edytować każdy, bez kodu.</p>${cur&&cur.note?`<p class="card pre" style="font-size:14px">${esc(cur.note)}</p>`:''}${body}
+  <details style="margin-top:20px"><summary><b>Wspólny katalog przedmiotów (${cat.length})</b></summary><p class="mut">Katalog podpowiada nazwę, wagę i kategorię przy dodawaniu do listy.</p>${ed('config/gearcat','items',[{k:'name',l:'Przedmiot',t:'text'},{k:'w',l:'Waga g',t:'num'},{k:'cat',l:'Kategoria',t:'sel',o:GEAR_CAT}],cat)}</details>`;
+}
+
+/* ---------- widok: ekipa ---------- */
+function viewCrew(){
+  const pl=places(),miss=pl.filter(x=>!x.g),canEd=CAN('config/meet');
+  const mapSec=`<div class="row" style="margin:0 0 10px"><button class="${S.crewMap?'pri':''}" data-crewmap="1">${S.crewMap?'Ukryj mapę':'Mapa: gdzie co jest'}</button>${S.crewMap?`<span class="mut" style="font-size:14px"><span class="dot" style="background:#e4572e"></span> miejsca zbiórki · <span class="dot" style="background:#2f6f95"></span> domy ekipy</span>`:''}</div>
+  ${S.crewMap?`${canEd?`<div class="row"><select data-pin="1" style="width:auto" aria-label="Ustaw na mapie"><option value="">Ustaw pozycję na mapie…</option>${pl.map(x=>`<option value="${esc(x.kind+':'+x.name)}"${S.pin===x.kind+':'+x.name?' selected':''}>${x.kind==='meet'?'Zbiórka':'Dom'}: ${esc(x.name)}${x.g?' ✔':''}</option>`).join('')}</select>${S.pin?`<span class="mut" style="font-size:14px">Kliknij na mapie miejsce dla „${esc(S.pin.split(':').slice(1).join(':'))}”.</span><button data-pinclr="1">Usuń pozycję</button>`:''}</div>`:''}
+  <div id="mapSlot"></div>${miss.length?`<p class="mut" style="font-size:14px">Bez pozycji na mapie: ${miss.map(x=>esc(x.name)).join(', ')}.${canEd?' Ustaw je wyborem powyżej i kliknięciem na mapie albo wklej link Google Maps w kolumnie „Mapa (link)”.':' Pozycje ustawia edytor.'}</p>`:''}`:''}`;
+  return `<h2>Ekipa i miejsca zbiórki</h2>${mapSec}<div class="cols"><div><h3>Uczestnicy</h3><p class="mut">Pseudonimy z tej listy pojawiają się w deklaracjach, rozliczeniach i ekwipunku. „Dom” wskazuje, z którego miejsca liczy się dojazd na zbiórkę (tabela Dojazdy).</p>${ed('config/people','list',[{k:'name',l:'Pseudonim',t:'text'},{k:'home',l:'Dom (dojazd na zbiórkę)',t:'sel',o:()=>homes()},{k:'note',l:'Uwagi',t:'text'}],(S.col.config.people||{}).list)}</div>
+  <div><h3>Mapy i linki grupy</h3>${(((S.col.config.links||{}).list)||[]).filter(l=>url(l.url)).map(l=>`<div><a href="${esc(url(l.url))}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a></div>`).join('')}${W()?ed('config/links','list',[{k:'label',l:'Opis',t:'text'},{k:'url',l:'Adres (https:\/\/…)',t:'url'},{k:'note',l:'Uwagi',t:'text'}],(S.col.config.links||{}).list):''}</div>
+  <div><h3>Miejsca zbiórki</h3><p class="mut">Punkty startowe wybierane w zakładce Plan wyjazdu.</p>${ed('config/meet','list',[{k:'name',l:'Miejsce',t:'text'},{k:'url',l:'Mapa (link)',t:'url'},{k:'note',l:'Uwagi',t:'text'},{k:'gm',l:'Na mapie',t:'raw',f:r=>{const g=geoOf(r);return g?`<a href="${esc(gmaps(g))}" target="_blank" rel="noopener">Google Maps</a>`:'<span class="mut">—</span>'}}],(S.col.config.meet||{}).list)}</div></div>`;
+}
+
+/* ---------- widok: Route Story ---------- */
+/* historia wspólnych wyjazdów: wszystko, co już się odbyło (bez wyjazdów spoza DW i odwołanych), od najnowszych, ze zdjęciami z Dysku */
+function viewStory(){
+  const today=iso(new Date());
+  const ts=trips().filter(t=>t.start&&t.start<=today&&t.dw!=='nie'&&!isOff(t)&&t.status!=='pomysł').sort((a,b)=>b.start.localeCompare(a.start));
+  const kmOf=t=>num(t.km)||0,tot=ts.reduce((a,t)=>a+kmOf(t),0);
+  const crewOf=t=>{const v=votes(t.id);const c=[...(t.crew||[])];Object.keys(v).forEach(n=>{if(v[n]==='yes'&&!c.includes(n))c.push(n)});return c};
+  const yrs=[...new Set(ts.map(t=>t.start.slice(0,4)))];
+  const card=t=>{const ph=(t.docs||[]).filter(isPhoto),cr=crewOf(t);
+    return `<article class="st" style="--c:${tcol(t)}"><div class="row" style="gap:8px;align-items:baseline"><span class="mut">${esc(range(t))}</span><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span>${kmOf(t)?`<b>${km(kmOf(t))}</b>`:''}</div>
+    <h3 style="margin:4px 0"><button class="tt" data-open="${esc(t.id)}">${esc(t.title||'bez nazwy')}</button></h3>
+    ${t.desc?`<p class="mut" style="margin:4px 0">${esc(String(t.desc).length>260?String(t.desc).slice(0,260)+'…':t.desc)}</p>`:''}
+    ${cr.length?`<div class="mut" style="font-size:14px">Ekipa: ${cr.map(esc).join(', ')}</div>`:''}
+    ${ph.length?`<div class="ph">${ph.map(d=>`<a href="${dUrl.view(d.id)}" target="_blank" rel="noopener" title="${esc(d.name+(d.by?' · '+d.by:''))}"><img src="${thumb(d.id)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}</div>`:''}
+    ${W()?`<div class="row" style="margin-top:6px"><input type="file" id="ph-${esc(t.id)}" accept="image/*" multiple style="width:auto;flex:1"><button data-phup="${esc(t.id)}">+ Dodaj zdjęcia</button></div>`:''}</article>`};
+  return `<h2>Dzikie Wieprze Route Story</h2>
+  <p class="mut">Wszystkie wspólne wyjazdy, które już się odbyły (bez wyjazdów spoza Dzikich Wieprzy i odwołanych), od najnowszego. Kliknij nazwę, żeby otworzyć kartę wyjazdu.${W()?' Zdjęcia trafiają do folderu „Dzikie Wieprze – pliki” na Dysku (duże zdjęcia są zmniejszane do 2560 px) i pojawiają się też w zakładce „Mapa i pliki” wyjazdu.':' Zdjęcia dodaje osoba w trybie edycji.'}</p>
+  <div class="kpi"><div>Wyjazdów<b>${ts.length}</b></div><div>Kilometrów razem<b>${tot?km(Math.round(tot)):'–'}</b></div><div>Od roku<b>${yrs.length?yrs[yrs.length-1]:'–'}</b></div><div>Zdjęć<b>${ts.reduce((a,t)=>a+(t.docs||[]).filter(isPhoto).length,0)}</b></div></div>
+  ${ts.length?yrs.map(y=>{const yt=ts.filter(t=>t.start.slice(0,4)===y),yk=yt.reduce((a,t)=>a+kmOf(t),0);return `<h3 class="sty">${y} <span class="mut" style="font-weight:400;font-size:15px">· ${yt.length} ${yt.length===1?'wyjazd':yt.length<5?'wyjazdy':'wyjazdów'}${yk?' · '+km(Math.round(yk)):''}</span></h3><div class="story">${yt.map(card).join('')}</div>`}).join(''):'<p class="mut">Nie ma jeszcze zapisanych wyjazdów, które się odbyły.</p>'}`;
+}
+
+/* ---------- render ---------- */
+let pending=false;
+function busy(){const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
+function rerender(){if(busy()){pending=true;return}render()}
+function render(){
+  const v=S.view;const sx=scrollX,sy=scrollY;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('w-')&&a.dataset.v==='kalendarz')));
+  const ms=$('#me');const ps=people();ms.innerHTML='<option value="">– wybierz –</option>'+ps.map(n=>`<option${n===S.me?' selected':''}>${esc(n)}</option>`).join('');
+  $('#app').innerHTML=v.startsWith('w-')?viewTrip(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():viewCal();
+  scrollTo(sx,sy);
+  const na=document.querySelector('#nav a.on');if(na&&na.parentNode.scrollWidth>na.parentNode.clientWidth)na.parentNode.scrollLeft=na.offsetLeft-12;
+  mountMap();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render()}},0));
+function go(nv){if(nv!==S.view&&nv.startsWith('w-')){S.tab='plan';S.emb=''}S.ideaOpen='';S.view=nv;render();scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go],#nav a');if(!a)return;e.preventDefault();go(a.dataset.go||a.dataset.v)});
+
+/* ---------- zdarzenia ---------- */
+$('#me').addEventListener('change',e=>{S.me=e.target.value;lsSet('dw-me',S.me);render()});
+const app=$('#app');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ideaOpen&&S.view==='pomysly'){S.ideaOpen='';render()}});
+app.addEventListener('change',e=>{
+  const el=e.target,d=el.dataset;
+  if(d.hide){S.hide[d.hide]=!el.checked;render();return}
+  if(d.if){S.ideaF[d.if]=el.value;render();return}
+  if(d.route){S.route=+el.value;render();return}
+  if(d.trk){S.mapOff={...(S.mapOff||{}),[d.trk]:!el.checked};render();return}
+  if(d.newfrom!==undefined&&d.newfrom){const v=el.value;if(!v)return;const src=v==='-'?null:S.col.gear[v];const gid=newId('gear');const t=S.col.trips[d.newfrom]||{};save('gear/'+gid,{name:src?(src.name||'lista').replace(/\s*\(.*\)\s*$/,'')+' – '+(t.title||''):'Moja lista',owner:S.me||'',trip:d.newfrom,items:src?clone(src.items||[]).map(x=>({...x,ok:false})):[]});S.gearList=gid;lsSet('dw-gl',gid);render();return}
+  if(d.pin){S.pin=el.value;LKEY='';render();return}
+  if(d.gl){S.gearList=el.value;lsSet('dw-gl',el.value);render();return}
+  if(d.crew!==undefined&&d.crew){const id=S.view.slice(2),t=S.col.trips[id];let c=[...(t.crew||[])];if(el.checked){if(!c.includes(d.crew))c.push(d.crew)}else c=c.filter(x=>x!==d.crew);c=people().filter(n=>c.includes(n)).concat(c.filter(n=>!people().includes(n)));save('trips/'+id,{crew:c});return}
+  if(d.fromcat){const it=((S.col.config.gearcat||{}).items||[])[+el.value];if(!it)return;const g=S.col.gear[d.fromcat];save('gear/'+d.fromcat,{items:[...clone(g.items||[]),{name:it.name,w:it.w,cat:it.cat,qty:1,place:'plecak'}]});return}
+  if(!d.p||!d.k)return;
+  let val=d.t==='chk'?el.checked:d.t==='num'?num(el.value):el.value;
+  if(d.f){const o=getDoc(d.p)||{};const arr=clone(o[d.f]||[]);arr[+d.i]={...(arr[+d.i]||{}),[d.k]:val};save(d.p,{[d.f]:arr})}
+  else{if(d.k==='start'&&val){const o=getDoc(d.p)||{};if(!o.end||o.end<val){save(d.p,{start:val,end:val});return}}save(d.p,{[d.k]:val})}
+});
+app.addEventListener('input',e=>{if(e.target.dataset.if==='q'){S.ideaF.q=e.target.value;clearTimeout(S._qt);S._qt=setTimeout(()=>{render();const q=app.querySelector('[data-if=q]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},350)}});
+app.addEventListener('click',async e=>{
+  if(e.target.dataset&&e.target.dataset.ideabg){S.ideaOpen='';render();return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.open){go('w-'+d.open);return}
+  if(d.year){S.year+=+d.year;const f=yearTrips().map(t=>t.start).sort()[0];S.month=S.year===new Date().getFullYear()?new Date().getMonth():f&&f.slice(0,4)===String(S.year)?+f.slice(5,7)-1:0;render();return}
+  if(d.month){S.month=+d.month;render();return}
+  if(d.tab){S.tab=d.tab;render();return}
+  if(d.ics){ics(d.ics);return}
+  if(d.prev){S.prev=S.prev===d.prev?'':d.prev;render();return}
+  if(d.emb){const on=!!document.querySelector('button.pri[data-emb="'+CSS.escape(d.emb)+'"]');S.emb=on?'-':d.emb;render();return}
+  if(d.idea){S.ideaOpen=d.idea;render();return}
+  if(d.ideaclose){S.ideaOpen='';render();return}
+  if(d.more){S.more={...(S.more||{}),[d.more]:!(S.more||{})[d.more]};render();return}
+  if(d.tomap){S.tab='mapa';S.emb=d.tomap;render();const m=document.querySelector('iframe.emb');if(m)m.scrollIntoView({block:'center'});return}
+  if(d.crewmap){S.crewMap=!S.crewMap;S.pin='';if(LMAP)LMAP._placed=0;render();return}
+  if(d.pinclr){if(S.pin)setGeo(S.pin,'');return}
+  if(d.gearopen){S.gearList=d.gearopen;lsSet('dw-gl',d.gearopen);S.tab='eq';render();scrollTo(0,0);return}
+  if(!connected)return;
+  if(d.rsvp){if(!S.me)return;const id=d.rsvp,cur=votes(id)[S.me];const nv=cur===d.v?null:d.v;const v={...votes(id),[S.me]:nv};save('rsvp/'+id,{v},{v:{[S.me]:nv}});return}
+  if(d.upload){if(!W())return;b.disabled=true;await upload(d.upload);return}
+  if(d.varsfrom&&W()){const id=S.view.slice(2),t=S.col.trips[id]||{};save('trips/'+id,{vars:(t.routes||[]).filter(r=>r.name||r.km).map(r=>({dir:'tam',name:r.name||'',meet:t.meet||'',desc:r.note||'',km:r.km??'',stops:r.stops??'',url:r.url||''}))});return}
+  if(d.phup){if(!W())return;b.disabled=true;await upload(d.phup,'#ph-'+d.phup,'foto');b.disabled=false;return}
+  if(d.deldoc!==undefined&&W()){const id=S.view.slice(2),t=S.col.trips[id],arr=clone(t.docs||[]),f=arr[+d.deldoc];if(!f)return;if(!(await ask('Usunąć plik „'+f.name+'”? Trafi do kosza na Dysku Google (można go przywrócić przez 30 dni).')))return;arr.splice(+d.deldoc,1);save('trips/'+id,{docs:arr});run('api_delfile',f.id,S.code).catch(fail);return}
+  if(d.gpx2route&&W()){const id=S.view.slice(2),t=S.col.trips[id],g=GPX[d.gpx2route],f=(t.docs||[]).find(x=>x.id===d.gpx2route);if(!g||!g.km)return;save('trips/'+id,{routes:[...clone(t.routes||[]),{name:(f&&f.name||'GPX').replace(/\.gpx$/i,''),km:Math.round(g.km*10)/10,up:g.hasEle?g.up:null,down:g.hasEle?g.down:null}]});note('Dodano wariant „'+(f&&f.name)+'” w zakładce Trasy i czas.','up');return}
+  if(d.new){const id=newId('trips');const m=S.month+1;const s=`${S.year}-${String(m).padStart(2,'0')}-01`;save('trips/'+id,{title:'Nowy wyjazd',type:'r1',status:'pomysł',start:s,end:s});go('w-'+id);return}
+  if(d.add){const o=getDoc(d.p)||{};save(d.p,{[d.add]:[...clone(o[d.add]||[]),{}]});return}
+  if(d.del){const o=getDoc(d.p)||{};const arr=clone(o[d.del]||[]);const r=arr[+d.i]||{};if(Object.values(r).some(x=>x!==null&&x!=='')&&!(await ask('Usunąć ten wiersz?')))return;arr.splice(+d.i,1);save(d.p,{[d.del]:arr});return}
+  if(d.sort){const id=S.view.slice(2),t=S.col.trips[id],arr=clone(t[d.sort]||[]);arr.sort(d.sort==='schedule'?(a,b)=>((a.date||'')+(a.from||'')).localeCompare((b.date||'')+(b.from||'')):(a,b)=>(a.day||'').localeCompare(b.day||'')||(num(a.km)??1e9)-(num(b.km)??1e9));save('trips/'+id,{[d.sort]:arr});return}
+  if(d.deltrip){if(!(await ask('Usunąć cały wyjazd „'+(S.col.trips[d.deltrip].title||'')+'” razem z planem i rozliczeniem? Tego nie da się cofnąć.')))return;del('trips/'+d.deltrip);del('rsvp/'+d.deltrip);go('kalendarz');return}
+  if(d.copy){const t=clone(S.col.trips[d.copy]);const id=newId('trips');t.title=(t.title||'')+' (kopia)';t.status='pomysł';t.expenses=[];t.crew=[];save('trips/'+id,t);go('w-'+id);return}
+  if(d.newidea){const id=newId('ideas');save('ideas/'+id,{name:'Nowy pomysł',cat:'1 dzień',status:'Pomysł',by:S.me||'',year:S.year,from:'Poznań'});S.ideaF={cat:'',st:'',q:''};render();return}
+  if(d.delidea){if(!(await ask('Usunąć pomysł „'+(S.col.ideas[d.delidea].name||'')+'”?')))return;del('ideas/'+d.delidea);return}
+  if(d.plan){const x=S.col.ideas[d.plan];const ty={'1 dzień':'r1','Kilkudniowa':'rk','Góry':'gory','Pieszo':'piesza','Wyzwanie':'r1'}[x.cat]||'city';const id=newId('trips');save('trips/'+id,{title:x.name||'',type:ty,status:'pomysł',km:x.km||'',desc:[x.from&&x.to?x.from+' → '+x.to:'',x.back?'Powrót: '+x.back:'',x.note||''].filter(Boolean).join('\n'),links:url(x.url)?[{label:'Trasa z Banku pomysłów',url:x.url}]:[],idea:d.plan});if(x.status==='Pomysł')save('ideas/'+d.plan,{status:'Zaplanowane'});go('w-'+id);return}
+  if(d.dupgear){const g=clone(S.col.gear[d.dupgear]);const id=newId('gear');g.name=(g.name||'lista')+' (kopia)';g.owner=S.me||g.owner;save('gear/'+id,g);S.gearList=id;lsSet('dw-gl',id);render();return}
+  if(d.uncheck){const g=S.col.gear[d.uncheck];save('gear/'+d.uncheck,{items:clone(g.items||[]).map(x=>({...x,ok:false}))});return}
+  if(d.delgear){if(!(await ask('Usunąć listę „'+(S.col.gear[d.delgear].name||'')+'”?')))return;del('gear/'+d.delgear);S.gearList='';render();return}
+});
+
+/* ---------- eksport .ics ---------- */
+async function ics(which){
+  const list=which==='year'?yearTrips().filter(vis):[{id:which,...S.col.trips[which]}];
+  const e=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ev=list.filter(t=>t.start).map(t=>['BEGIN:VEVENT','UID:'+t.id+'@dzikie-wieprze','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+t.start.replace(/-/g,''),'DTEND;VALUE=DATE:'+addD(t.end||t.start,1).replace(/-/g,''),'SUMMARY:'+e('DW: '+(t.title||'')),'DESCRIPTION:'+e([tname(t),t.km?'Dystans: '+t.km+' km':'',t.meet?'Zbiórka: '+t.meet+(t.startTime?' '+t.startTime:''):'',t.status?'Status: '+t.status:'',t.desc||''].filter(Boolean).join('\n')),'END:VEVENT'].join('\r\n'));
+  if(!ev.length){note('Brak wyjazdów z datą do eksportu.','i');return}
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-\/\/Dzikie Wieprze\/\/Kalendarz\/\/PL','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n';
+  const fn=which==='year'?`dzikie-wieprze-${S.year}.ics`:`${(list[0].title||'wyjazd').replace(/[^\w\-ąćęłńóśźżĄĆĘŁŃÓŚŹŻ ]/g,'').trim().replace(/\s+/g,'-')}.ics`;
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}catch(err){note('Plik nie został zapisany: '+err.message,'i')}
+}
+
+/* ---------- tryb edycji ---------- */
+function editBtn(){const b=$('#edit');b.textContent=S.editor?'Edytor: '+(S.editorName||'tak')+' · wyloguj':'Tryb edycji';}
+$('#edit').addEventListener('click',async()=>{
+  if(S.editor){S.editor=false;S.admin=false;S.code='';lsSet('dw-code','');editBtn();note('','e');render();return}
+  const d=$('#dlgC');d.style.display='flex';const inp=$('#code');inp.value='';inp.focus();$('#codeErr').textContent='';
+});
+$('#codeN').addEventListener('click',()=>{$('#dlgC').style.display='none'});
+$('#codeF').addEventListener('submit',async e=>{e.preventDefault();const c=$('#code').value.trim();if(!c)return;$('#codeErr').textContent='Sprawdzam…';
+  try{const r=await run('api_check',c);if(r&&r.ok){S.editor=true;S.code=c;S.editorName=r.name||'';S.admin=!!r.admin;lsSet('dw-code',c);if(r.me&&!S.me){S.me=r.me;lsSet('dw-me',r.me)}$('#dlgC').style.display='none';editBtn();render()}else $('#codeErr').textContent='Nieprawidłowy kod.'}catch(err){$('#codeErr').textContent='Błąd: '+err.message}});
+
+/* ---------- osobiste linki, apka, powiadomienia ---------- */
+function linkK(){
+  if(!GAS){const u=new URLSearchParams(location.search),k=u.get('k');if(k){u.delete('k');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}return Promise.resolve(k||'')}
+  return new Promise(res=>{try{google.script.url.getLocation(l=>{const k=(l&&l.parameter&&l.parameter.k)||'';if(k){try{google.script.history.replace(null,{},'')}catch{}}res(k)})}catch{res('')}})
+}
+const PUSH_OK=()=>!GAS&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64b=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushState(){if(!PUSH_OK())return isIOS()&&!standalone()?'ios':'brak';if(Notification.permission==='denied')return 'zablok';try{const reg=await navigator.serviceWorker.ready;return (await reg.pushManager.getSubscription())?'on':'off'}catch{return 'off'}}
+async function pushOn(){
+  const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('bez zgody na powiadomienia nie da się ich włączyć');
+  const key=await run('api_pushKey');const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64b(key)});
+  await run('api_pushSub',S.code,sub.toJSON(),(isIOS()?'iPhone':/Android/.test(navigator.userAgent)?'Android':'komputer'));
+  if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({k:S.code,api:window.DW_API});
+}
+async function pushOff(){const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){const ep=sub.endpoint;await sub.unsubscribe();await run('api_pushUnsub',ep)}}
+const APP_URL='https:\/\/gubanskimichal.github.io/dzikie-wieprze/';
+async function moreDlg(){
+  const c=$('#moreC');let h='<p><b>Dostęp i apka</b></p>';
+  if(GAS)h+=`<p>Apka na telefon i komputer (instaluje się z przeglądarki, działa też bez internetu w trybie podglądu): <a href="${APP_URL}" target="_blank" rel="noopener">otwórz apkę</a>.${S.editor?' Twój osobisty link do apki znajdziesz u Gubana.':''}</p>`;
+  else h+=`<p class="mut">Zainstaluj: Android/Chrome – menu ⋮ → „Zainstaluj aplikację” (albo „Dodaj do ekranu głównego”). iPhone/Safari – przycisk Udostępnij → „Do ekranu początkowego”. Komputer – ikona instalacji w pasku adresu.</p>`;
+  if(!GAS){const st=await pushState();h+='<div class="msec"><p><b>Powiadomienia</b></p>';
+    if(!S.editor)h+='<p class="mut">Powiadomienia działają po wejściu przez osobisty link.</p>';
+    else if(st==='ios')h+='<p class="mut">Na iPhonie powiadomienia działają po dodaniu apki do ekranu początkowego i otwarciu jej stamtąd.</p>';
+    else if(st==='brak')h+='<p class="mut">Ta przeglądarka nie obsługuje powiadomień.</p>';
+    else if(st==='zablok')h+='<p class="mut">Powiadomienia są zablokowane w ustawieniach przeglądarki dla tej strony.</p>';
+    else h+=`<p class="mut">Nowy wyjazd, zmiana terminu lub statusu, przypomnienie 3 dni przed wyjazdem, na który jedziesz.</p><div class="row">${st==='on'?'<button data-push="test">Wyślij test</button><button data-push="off">Wyłącz</button>':'<button class="pri" data-push="on">Włącz powiadomienia</button>'}</div>`;
+    h+='</div>'}
+  if(S.admin){h+='<div class="msec"><p><b>Osobiste linki</b> <span class="mut">(widzisz je tylko Ty jako admin; każdy link daje prawo edycji)</span></p><div id="lks"><p class="mut">Wczytuję…</p></div></div>'}
+  h+='<div class="row"><span class="sp"></span><button data-more="x">Zamknij</button></div>';
+  c.innerHTML=h;$('#dlgM').style.display='flex';
+  if(S.admin){try{const L=await run('api_links',S.code);$('#lks').innerHTML=L.map((x,i)=>`<div class="lk"><b>${esc(x.me||x.name)}</b><input readonly value="${esc(x.app)}" id="lka${i}" aria-label="Link do apki"><button data-copy="lka${i}">Kopiuj apka</button><span></span><input readonly value="${esc(x.web)}" id="lkw${i}" aria-label="Link do strony"><button data-copy="lkw${i}">Kopiuj strona</button></div>`).join('')}catch(e){$('#lks').innerHTML='<p class="mut">Błąd: '+esc(e.message)+'</p>'}}
+}
+$('#more').addEventListener('click',moreDlg);
+$('#dlgM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='dlgM')$('#dlgM').style.display='none';return}
+  if(b.dataset.more){$('#dlgM').style.display='none';return}
+  if(b.dataset.copy){const i=$('#'+b.dataset.copy);i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}b.textContent=ok?'Skopiowano':'Zaznaczono – Ctrl+C';return}
+  if(b.dataset.push){b.disabled=true;try{if(b.dataset.push==='on')await pushOn();else if(b.dataset.push==='off')await pushOff();else{const n=await run('api_pushTest',S.code);b.textContent=n?'Wysłano':'Brak urządzeń';return}moreDlg()}catch(err){b.disabled=false;alertNote('Powiadomienia: '+err.message)}}
+});
+function alertNote(m){note(m,'p');setTimeout(()=>note('','p'),8000)}
+if(!GAS&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{const k=()=>S.code&&r.active&&r.active.postMessage({k:S.code,api:window.DW_API});k();setTimeout(k,4000)}).catch(()=>{})}
+
+/* ---------- start ---------- */
+async function load(first){
+  if(!first&&(S.pend||busy()||document.hidden))return;
+  try{const raw=await run('api_load');if(!first&&raw===S._raw&&connected)return;S._raw=raw;const d=JSON.parse(raw);if(!first&&S.pend)return;S.col={trips:{},rsvp:{},ideas:{},gear:{},config:{},...d};connected=true;note('','t');if(!GAS){try{localStorage.setItem('dw-cache',raw);localStorage.setItem('dw-cache-t',new Date().toISOString())}catch{}}rerender()}
+  catch(e){const c=!GAS&&lsGet('dw-cache');if(c){if(first||!connected){S.col={trips:{},rsvp:{},ideas:{},gear:{},config:{},...JSON.parse(c)};S._raw=c;connected=false;const t=new Date(lsGet('dw-cache-t')||0);note('Brak internetu: pokazuję dane zapisane '+t.toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'. Edycja wróci po połączeniu.','t');rerender()}return}note('Nie udało się wczytać danych ('+(e&&e.message||e)+'). Odśwież stronę.','t');if(first)$('#app').innerHTML='<p class="mut">Brak połączenia z danymi.</p>'}
+}
+(async()=>{
+  render();
+  const k=await linkK();if(k){S.code=k;lsSet('dw-code',k)}
+  if(S.code){try{const r=await run('api_check',S.code);if(r&&r.ok){S.editor=true;S.editorName=r.name||'';S.admin=!!r.admin;if(r.me&&(k||!S.me)){S.me=r.me;lsSet('dw-me',r.me)}if(k)note('Witaj, '+(r.me||r.name)+'! Ten link otwiera Twój dostęp z prawem edycji. Nie przekazuj go dalej.','k')}else{S.code='';lsSet('dw-code','');if(k)note('Ten osobisty link jest nieaktualny. Poproś Gubana o nowy.','k')}}catch{S.editor=!GAS&&!!S.code}}
+  editBtn();
+  await load(true);
+  setInterval(()=>load(),60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+})();
+}
+</script>
+</body>
+</html>
