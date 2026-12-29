@@ -1,5 +1,5 @@
 /* Dzikie Wieprze – service worker: praca offline (podgląd) i powiadomienia push */
-const CACHE = 'dw-1.4.0';
+const CACHE = 'dw-1.5.0';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

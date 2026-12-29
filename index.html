@@ -23,7 +23,7 @@
    COLOUR and TYPE: biel / ciemny brąz dzika jako pas nagłówka / pomarańcz sygnałowy; Barlow Condensed + Barlow
    LAYOUT: nagłówek-pas z nawigacją, pod nim widok roboczy; tabele edycyjne jak arkusz, na telefonie w kolumnie */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1915,#efe8e1);--mut:light-dark(#6b625a,#a89d92);
+--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1915,#efe8e1);--mut:light-dark(#575049,#c4b9ae);
 --band:light-dark(#33251b,#0c0907);--bandInk:#f4ede6;--acc:#ff5a1f;--acc2:light-dark(#c73d0c,#ff7a45);
 --line:light-dark(#e6e0da,#332b25);--soft:light-dark(#f6f2ee,#1f1915);--hol:light-dark(#ffe9e1,#3a1d13);--we:light-dark(#faf7f4,#1a1512);--ok:#2f8f4e;--may:#c9940a;--no:#b8342a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -213,10 +213,27 @@ label.btnl{cursor:pointer;border:1px solid var(--line);background:var(--soft);bo
 .ov{z-index:2000}
 
 .smlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px;margin-top:8px;font-size:14px}.smlist label{display:flex;gap:6px;align-items:center;margin:3px 0;color:inherit}.smlist input{width:18px;min-height:18px;margin:0}
-.tdet{background:var(--bg2,#f6f4f0);border-radius:8px;padding:6px 10px;margin:6px 0}.alt{border-top:1px dashed #ccc;padding-top:6px;margin-top:6px}.tinfo{margin-top:8px}
+.tdet{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}.tdet a{color:var(--acc2)}.alt{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}.tinfo{margin-top:8px}
 .k-start i{background:#16a34a!important;border-color:#16a34a!important;color:#fff}.k-end i{background:#111!important;border-color:#111!important}.k-pkp i{background:#fff!important;border-color:#1d4ed8!important}.k-brk i,.k-food i{background:#fff7ed!important;border-color:#f18f01!important}
 .dwmk{background:none!important;border:0!important}.mleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px}.mleg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
 
+.whob button.lg{background:#4a382b;color:#fff;border-color:#6b5443;min-height:40px;font-weight:600}
+.avg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:640px}
+.avg .dn{text-align:center;font-size:13px;color:var(--mut);font-weight:600}
+.avg button{min-height:54px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;font-size:15px}
+.avg button span{font-size:11px;font-weight:600}
+.avg button i{position:absolute;left:4px;right:4px;bottom:3px;height:4px;border-radius:2px}
+.avg button.we{background:var(--we)}.avg button.hol{background:var(--hol)}
+.avg button.no{background:var(--no);color:#fff;border-color:var(--no)}
+.avg button.maybe{background:var(--may);color:#fff;border-color:var(--may)}
+.avt{border-collapse:collapse;font-size:13px}
+.avt th,.avt td{border:1px solid var(--line);padding:2px 0;text-align:center;min-width:26px;height:28px;font-weight:600}
+.avt thead th{font-weight:600;line-height:1.1}.avt thead small{color:var(--mut);font-weight:500}
+.avt th.nm{text-align:left;padding:0 8px;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
+.avt .we{background:var(--we)}.avt .hol{background:var(--hol)}
+.avt td.no{background:var(--no);color:#fff}.avt td.maybe{background:var(--may);color:#fff}
+.avt tr.sum td{color:var(--ink)}.avt tr.sum td.ok{background:var(--ok);color:#fff}
+.avc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band">
@@ -227,6 +244,7 @@ label.btnl{cursor:pointer;border:1px solid var(--line);background:var(--soft);bo
   <nav id="nav">
     <a href="#" data-v="kalendarz">Kalendarz</a>
     <a href="#" data-v="pomysly">Bank pomysłów</a>
+    <a href="#" data-v="dost">Dostępność</a>
     <a href="#" data-v="ekipa">Ekipa i zbiórki</a>
     <a href="#" data-v="story">Route Story</a>
   </nav>
@@ -369,6 +387,7 @@ function viewCal(){
   const nodate=trips().filter(t=>!t.start&&vis(t));
   const row=t=>{const c=counts(t.id);return `<tr><td class="r">${esc(range(t))}</td><td><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span></td><td><button class="tt${isOff(t)?' off':''}" data-open="${esc(t.id)}">${esc(t.title||'bez nazwy')}</button>${t.variant?` <span class="mut">wariant ${esc(t.variant)}</span>`:''}${t.dw==='nie'?' <span class="mut">· poza DW</span>':''}</td><td class="r">${esc(t.km||'')}${t.km&&!/km/.test(t.km)?' km':''}</td><td>${esc(t.status||'')}</td><td class="cnt" title="jadę / może">✔ ${c.y} · ? ${c.m}</td><td>${rsvpBtns(t.id)}</td></tr>`};
   return `<div class="row"><button data-year="-1" aria-label="Poprzedni rok">‹</button><h2 style="margin:0">Sezon ${y}</h2><button data-year="1" aria-label="Następny rok">›</button><span class="sp"></span>${connected?`<button data-ics="year">Pobierz rok .ics</button>`:''}${W()?'<button class="pri" data-new="1">+ Nowy wyjazd</button>':''}</div>
+  ${!S.editor?'<p class="nb">Jesteś w trybie podglądu. Żeby dodawać wyjazdy i pomysły, planować i deklarować udział, kliknij <b>🔑 Zaloguj</b> w prawym górnym rogu.</p>':''}
   ${legend}${strip}
   <div class="months" role="tablist">${MON.map((n,i)=>`<button data-month="${i}" class="${i===m?'on':''}">${n}</button>`).join('')}</div>
   <div class="grid">${cells}</div>
@@ -376,6 +395,43 @@ function viewCal(){
   ${list.length?`<div class="scroll"><table class="list stack"><thead><tr><th class="r">Termin</th><th>Typ</th><th>Wyjazd</th><th class="r">Dystans</th><th>Status</th><th>Chętni</th><th>Moja deklaracja</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`:'<p class="mut">Brak wyjazdów w tym roku. Dodaj pierwszy przyciskiem „Nowy wyjazd” albo zaplanuj coś z Banku pomysłów.</p>'}
   ${nodate.length?`<h3>Bez terminu (${nodate.length})</h3><div class="scroll"><table class="list stack"><thead><tr><th class="r">Termin</th><th>Typ</th><th>Wyjazd</th><th class="r">Dystans</th><th>Status</th><th>Chętni</th><th>Moja deklaracja</th></tr></thead><tbody>${nodate.map(row).join('')}</tbody></table></div>`:''}`;
 }
+
+/* ---------- widok: dostępność ---------- */
+const AVL=()=>S.col.avail||(S.col.avail={});
+const avOf=n=>AVL()[n]||{no:[],maybe:[]};
+const avSt=(n,s)=>{const a=avOf(n);return (a.no||[]).includes(s)?'no':(a.maybe||[]).includes(s)?'maybe':''};
+function avDays(y,m){const n=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Array.from({length:n},(_,i)=>`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`)}
+function avRng(ds){ds=[...ds].sort();const o=[];let a=null,b=null;ds.forEach(s=>{if(b&&addD(b,1)===s)b=s;else{if(a)o.push([a,b]);a=b=s}});if(a)o.push([a,b]);return o.map(([a,b])=>a===b?fmtD(a):fmtD(a)+' – '+fmtD(b)).join(', ')}
+const avTrips=s=>trips().filter(t=>t.start&&vis(t)&&t.start<=s&&(t.end||t.start)>=s);
+function avConf(t){if(!t.start)return '';const ds=[];let s=t.start;const e=t.end||t.start;let n=0;while(s<=e&&n++<60){ds.push(s);s=addD(s,1)}
+  const no=people().map(p=>[p,ds.filter(d=>avSt(p,d)==='no').length,ds.filter(d=>avSt(p,d)==='maybe').length]).filter(x=>x[1]||x[2]);
+  if(!no.length)return '';const L=ds.length;
+  return `<div class="avc"><b>Dostępność w tym terminie:</b> ${no.map(([p,a,b])=>`${esc(p)} – ${a?(a===L?'nie może':'nie może '+a+' z '+L+' dni'):''}${a&&b?', ':''}${b?(b===L?'może':'może '+b+' z '+L+' dni'):''}`).join(' · ')} <a href="#" data-go="dost">kalendarz dostępności</a></div>`}
+function viewAvail(){
+  const y=S.year,m=S.month,ds=avDays(y,m),H=holidays(y),ps=people(),who=S.avWho||S.me;
+  const head=`<div class="row"><button data-year="-1" aria-label="Poprzedni rok">‹</button><h2 style="margin:0">Dostępność ${y}</h2><button data-year="1" aria-label="Następny rok">›</button></div><div class="months" role="tablist">${MON.map((n,i)=>`<button data-month="${i}" class="${i===m?'on':''}">${n}</button>`).join('')}</div>`;
+  let mine;
+  if(S.me&&connected){const first=D(ds[0]),off=(first.getUTCDay()+6)%7;let c=DN.map(d=>`<div class="dn">${d}</div>`).join('')+'<div></div>'.repeat(off);
+    ds.forEach(s=>{const st=avSt(who,s),dow=(D(s).getUTCDay()+6)%7,hh=H[s],tt=avTrips(s);c+=`<button class="${st||(hh?'hol':dow>4?'we':'')}" data-avd="${s}" title="${esc([hh,...tt.map(t=>t.title)].filter(Boolean).join(' · '))}"><b>${+s.slice(8)}</b>${st==='no'?'<span>nie mogę</span>':st==='maybe'?'<span>może</span>':''}${tt.length?`<i style="background:${tcol(tt[0])}"></i>`:''}</button>`});
+    const pick=S.admin?`<label>Edytujesz: <select data-avwho="" style="width:auto">${ps.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:'';
+    mine=`<h3>${who!==S.me?'Kalendarz: '+esc(who):'Mój kalendarz'} – ${MON[m]}</h3><div class="row">${pick}<span class="mut" style="font-size:14px">Kliknij dzień: raz = nie mogę (czerwony), drugi raz = może (żółty), trzeci = wolne. Zapisuje się od razu. Kolorowy pasek na dole = wyjazd.</span></div>
+    <div class="row" style="gap:6px;margin:6px 0"><button data-avall="we">Weekendy w tym miesiącu: nie mogę</button><button data-avall="no">Cały miesiąc: nie mogę</button><button data-avall="">Wyczyść miesiąc</button></div><div class="avg">${c}</div>`}
+  else mine=`<p class="nb">Żeby wpisać swoje terminy, kliknij <b>🔑 Zaloguj</b> w prawym górnym rogu.</p>`;
+  const th=ds.map(s=>{const dow=(D(s).getUTCDay()+6)%7;return `<th class="${H[s]?'hol':dow>4?'we':''}" title="${esc(H[s]||'')}">${+s.slice(8)}<br><small>${DN[dow]}</small></th>`}).join('');
+  const trow=`<tr><th class="nm">Wyjazdy</th>${ds.map(s=>{const tt=avTrips(s);return tt.length?`<td style="background:${tcol(tt[0])}" title="${esc(tt.map(t=>t.title).join(', '))}"></td>`:'<td></td>'}).join('')}</tr>`;
+  const rows=ps.map(n=>`<tr><th class="nm">${esc(n)}</th>${ds.map(s=>{const st=avSt(n,s);return `<td class="${st}">${st==='no'?'✖':st==='maybe'?'?':''}</td>`}).join('')}</tr>`).join('');
+  const cnt=`<tr class="sum"><th class="nm">Nie może</th>${ds.map(s=>{const k=ps.filter(n=>avSt(n,s)==='no').length;return `<td>${k||''}</td>`}).join('')}</tr><tr class="sum"><th class="nm">Wolni</th>${ds.map(s=>{const k=ps.filter(n=>!avSt(n,s)).length;return `<td class="${k===ps.length?'ok':''}">${k}</td>`}).join('')}</tr>`;
+  const lst=ps.map(n=>{const no=ds.filter(s=>avSt(n,s)==='no'),mb=ds.filter(s=>avSt(n,s)==='maybe');return no.length||mb.length?`<li><b>${esc(n)}</b>: ${no.length?'nie może '+avRng(no):''}${no.length&&mb.length?'; ':''}${mb.length?'może '+avRng(mb):''}</li>`:''}).join('');
+  const nobody=ps.filter(n=>!AVL()[n]);
+  return head+mine+`<h3>Zbiorczo – ${MON[m]} ${y}</h3><div class="scroll"><table class="avt"><thead><tr><th class="nm"></th>${th}</tr></thead><tbody>${trow}${rows}${cnt}</tbody></table></div>
+  <p class="mut" style="font-size:14px">✖ nie może · ? może / niepewne · zielone „Wolni” = wolni wszyscy.${nobody.length?' Jeszcze nie wpisali terminów: '+esc(nobody.join(', '))+'.':''}</p>
+  <h3>Kto kiedy nie może – ${MON[m]}</h3>${lst?`<ul>${lst}</ul>`:'<p class="mut">W tym miesiącu nikt nie wpisał terminów.</p>'}`;
+}
+function avSet(who,s,st){const a=AVL()[who]=AVL()[who]||{no:[],maybe:[]};a.no=(a.no||[]).filter(x=>x!==s);a.maybe=(a.maybe||[]).filter(x=>x!==s);if(st)a[st].push(s)}
+let avT=null;
+function avSave(who){if(avT)clearTimeout(avT);else S.pend++;avT=setTimeout(()=>{avT=null;run('api_availSave',S.code,who,JSON.stringify(AVL()[who])).then(r=>{S.col.avail=JSON.parse(r)}).catch(fail).finally(()=>{S.pend--})},800)}
+function avToggle(s){const who=S.avWho||S.me;if(!who||!S.code)return;const c=avSt(who,s);avSet(who,s,c===''?'no':c==='no'?'maybe':'');render();avSave(who)}
+function avBulk(k){const who=S.avWho||S.me;if(!who||!S.code)return;avDays(S.year,S.month).forEach(s=>{const dow=(D(s).getUTCDay()+6)%7;if(k==='no')avSet(who,s,'no');else if(k==='we'){if(dow>4)avSet(who,s,'no')}else avSet(who,s,'')});render();avSave(who)}
 
 /* ---------- widok: wyjazd ---------- */
 const TABS=[['opis','Opis i trasa'],['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['kolej','Pociągi'],['mapa','Zdjęcia i dokumenty'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki']];
@@ -390,7 +446,7 @@ function viewTrip(id){
   return `<p><a href="#" data-go="kalendarz">← Kalendarz</a></p>
   <div class="row"><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span><span class="mut">${esc(range(t))}${days(t)>1?' · '+days(t)+' dni':''}${t.status?' · '+esc(t.status):''}${t.dw==='nie'?' · wyjazd spoza Dzikich Wieprzy':''}</span></div>
   <div class="row" style="margin-top:6px"><h2 style="margin:0">${esc(t.title||'Nowy wyjazd')}</h2><span class="sp"></span>${rsvpBtns(id)}<span class="cnt">✔ ${c.y} · ? ${c.m}</span></div>
-  <div class="who">${who||'<span class="mut">Dodaj ekipę w zakładce „Ekipa i zbiórki”.</span>'}</div>
+  <div class="who">${who||'<span class="mut">Dodaj ekipę w zakładce „Ekipa i zbiórki”.</span>'}</div>${avConf(t)}
   <div class="row"><button data-ics="${esc(id)}">Pobierz .ics</button>${W()?`<button data-copy="${esc(id)}">Kopiuj jako nowy wyjazd</button><button data-deltrip="${esc(id)}">Usuń wyjazd</button>`:''}</div>
   ${stg}<div class="tabs" role="tablist">${tabs.map(x=>`<button data-tab="${x.k}" class="${S.tab===x.k?'on':''}${x.on?'':' lock'}" role="tab">${x.on?'':'🔒 '}${x.l}</button>`).join('')}</div>
   ${({opis:tOpis,plan:tPlan,war:tVars,trasy:tRoutes,kolej:tKolej,mapa:tMedia,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks}[S.tab]||tOpis)(t,p,id)}`;
@@ -560,7 +616,7 @@ function tMapa(t,p,id){
   const upl=ed?`<div class="upl"><b>Dodaj pliki</b> <span class="mut">(opis trasy .docx/.pdf, ślad .gpx, bilety, rezerwacje, zdjęcia – do 100\u00a0MB na plik)</span>
    <div class="row" style="margin-top:6px"><input type="file" id="upf" multiple style="width:auto;flex:1"><select id="upk" style="width:auto"><option value="">rodzaj: wykryj sam</option>${Object.entries(DOC_K).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><button class="pri" data-upload="${esc(id)}">Wgraj</button></div>
    <div class="mut" style="font-size:14px">Pliki trafiają do folderu „Dzikie Wieprze – pliki” na Dysku Google właściciela i są widoczne dla każdego, kto ma link do kalendarza.</div></div>`:'';
-  const list=docs.length?`<div class="scroll"><table class="docs stack"><thead><tr><th>Plik</th><th>Rodzaj</th><th class="r">Rozmiar</th><th>Dodany</th><th></th></tr></thead><tbody>${docs.map((d,i)=>`<tr><td><b>${esc(d.name)}</b>${d.note?`<div class="mut">${esc(d.note)}</div>`:''}</td><td>${ed?`<select data-p="${esc(p)}" data-f="docs" data-i="${i}" data-k="kind" data-t="sel" style="width:auto">${Object.entries(DOC_K).map(([k,l])=>`<option value="${k}"${k===d.kind?' selected':''}>${l}</option>`).join('')}</select>`:`<span class="k">${esc(DOC_K[d.kind]||d.kind||'')}</span>`}</td><td class="r">${fsize(d.size)}</td><td>${esc(d.added||'')}${d.by?' · '+esc(d.by):''}</td><td><div class="row" style="flex-wrap:nowrap">${d.kind!=='gpx'?`<button data-prev="${esc(d.id)}">${S.prev===d.id?'Zamknij podgląd':'Podgląd'}</button>`:''}<a href="${dUrl.view(d.id)}" target="_blank" rel="noopener">otwórz</a>&nbsp;<a href="${dUrl.dl(d.id)}" target="_blank" rel="noopener">pobierz</a>${ed?`<button class="x" data-deldoc="${i}" aria-label="Usuń plik">×</button>`:''}</div></td></tr>${S.prev===d.id?`<tr><td colspan="5"><iframe class="emb" src="${dUrl.prev(d.id)}" title="Podgląd: ${esc(d.name)}"></iframe></td></tr>`:''}`).join('')}</tbody></table></div>`:'<p class="mut">Brak plików przy tym wyjeździe.</p>';
+  const list=docs.length?`<div class="scroll"><table class="docs stack"><thead><tr><th>Plik</th><th>Rodzaj</th><th class="r">Rozmiar</th><th>Dodany</th><th></th></tr></thead><tbody>${docs.map((d,i)=>`<tr><td><b>${esc(d.name)}</b>${d.note?`<div class="mut">${esc(d.note)}</div>`:''}</td><td>${ed?`<select data-p="${esc(p)}" data-f="docs" data-i="${i}" data-k="kind" data-t="sel" style="width:auto">${Object.entries(DOC_K).map(([k,l])=>`<option value="${k}"${k===d.kind?' selected':''}>${l}</option>`).join('')}</select>`:`<span class="k">${esc(DOC_K[d.kind]||d.kind||'')}</span>`}</td><td class="r">${fsize(d.size)}</td><td>${esc(d.added||'')}${d.by?' · '+esc(d.by):''}</td><td><div class="row" style="flex-wrap:nowrap">${d.kind!=='gpx'?`<button data-prev="${esc(d.id)}">${S.prev===d.id?'Zamknij podgląd':'Podgląd'}</button>`:''}${d.kind==='gpx'?`<button data-showgpx="${esc(d.id)}">pokaż na mapie</button>`:`<a href="${dUrl.view(d.id)}" target="_blank" rel="noopener">otwórz</a>`}&nbsp;<a href="${dUrl.dl(d.id)}" target="_blank" rel="noopener">pobierz</a>${ed?`<button class="x" data-deldoc="${i}" aria-label="Usuń plik">×</button>`:''}</div></td></tr>${S.prev===d.id?`<tr><td colspan="5"><iframe class="emb" src="${dUrl.prev(d.id)}" title="Podgląd: ${esc(d.name)}"></iframe></td></tr>`:''}`).join('')}</tbody></table></div>`:'<p class="mut">Brak plików przy tym wyjeździe.</p>';
   return `<div class="cols" style="grid-template-columns:minmax(0,1fr)"><div>
   <h3 style="margin-top:0">Mapa śladów GPX</h3>
   ${gpx.length?`<div id="mapSlot"></div><div class="scroll"><table class="stack"><thead><tr><th>Ślad</th><th class="r">Dystans</th><th class="r">W górę</th><th class="r">W dół</th><th></th></tr></thead><tbody>${stat}</tbody></table></div><p class="mut" style="font-size:14px">Dystans i przewyższenia policzone z pliku GPX (wysokości z progiem 5 m). Mogą się różnić o kilka procent od komoot czy Karoo, które wygładzają ślad inaczej.</p>`:`<p class="mut">Wgraj ślad .gpx (eksport z komoot, Ride with GPS, Stravy albo Karoo), a trasa pokaże się tutaj na mapie.</p>`}
@@ -1075,7 +1131,7 @@ function render(){
   const v=S.view;const sx=scrollX,sy=scrollY;killMaps();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('w-')&&a.dataset.v==='kalendarz')||(v.startsWith('r-')&&a.dataset.v==='pomysly')));
   whoBadge();
-  $('#app').innerHTML=(v.startsWith('w-')?viewTrip(v.slice(2)):v.startsWith('r-')?viewRouteOfIdea(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():viewCal())
+  $('#app').innerHTML=(v.startsWith('w-')?viewTrip(v.slice(2)):v.startsWith('r-')?viewRouteOfIdea(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():v==='dost'?viewAvail():viewCal())
     +(S.lb?`<div class="lbox" data-lbx="1" role="dialog" aria-label="Zdjęcie"><img src="${thumb(S.lb).replace('sz=w600','sz=w2000')}" alt=""></div>`:'');
   scrollTo(sx,sy);runAfter();
   const na=document.querySelector('#nav a.on');if(na&&na.parentNode.scrollWidth>na.parentNode.clientWidth)na.parentNode.scrollLeft=na.offsetLeft-12;
@@ -1094,6 +1150,7 @@ app.addEventListener('change',e=>{
   if(d.if){S.ideaF[d.if]=el.value;render();return}
   if(d.route){S.route=+el.value;render();return}
   if(d.trk){S.mapOff={...(S.mapOff||{}),[d.trk]:!el.checked};render();return}
+  if('avwho' in d){S.avWho=el.value;render();return}
   if(d.newfrom!==undefined&&d.newfrom){const v=el.value;if(!v)return;const src=v==='-'?null:S.col.gear[v];const gid=newId('gear');const t=S.col.trips[d.newfrom]||{};save('gear/'+gid,{name:src?(src.name||'lista').replace(/\s*\(.*\)\s*$/,'')+' – '+(t.title||''):'Moja lista',owner:S.me||'',trip:d.newfrom,items:src?clone(src.items||[]).map(x=>({...x,ok:false})):[]});S.gearList=gid;lsSet('dw-gl',gid);render();return}
   if(d.pin){S.pin=el.value;LKEY='';render();return}
   if(d.gl){S.gearList=el.value;lsSet('dw-gl',el.value);render();return}
@@ -1114,6 +1171,9 @@ app.addEventListener('click',async e=>{
   if(d.tab){S.tab=d.tab;render();return}
   if(d.ics){ics(d.ics);return}
   if(d.prev){S.prev=S.prev===d.prev?'':d.prev;render();return}
+  if(d.showgpx){const o={...(S.mapOff||{})};Object.keys(o).forEach(k=>{o[k]=k!==d.showgpx});o[d.showgpx]=false;S.mapOff=o;(S.col.trips[S.view.slice(2)]?.docs||[]).filter(x=>x.kind==='gpx'&&x.id!==d.showgpx).forEach(x=>{S.mapOff[x.id]=true});render();setTimeout(()=>{const m=$('#mapSlot');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})},60);return}
+  if(d.avd){avToggle(d.avd);return}
+  if(d.avall!==undefined){avBulk(d.avall);return}
   if(d.emb){const on=!!document.querySelector('button.pri[data-emb="'+CSS.escape(d.emb)+'"]');S.emb=on?'-':d.emb;render();return}
   if(d.idea){S.ideaOpen=d.idea;render();return}
   if(d.ideaclose){S.ideaOpen='';render();return}
@@ -1223,7 +1283,12 @@ async function ics(which){
 }
 
 /* ---------- kto jest zalogowany (tylko z osobistego linku) ---------- */
-function whoBadge(){const b=$('#who');if(!b)return;b.innerHTML=S.editor?`${esc(S.me||S.editorName||'')}${S.admin?' <span class="adm">ADMIN</span>':''}`:'<span class="mut2">podgląd</span>'}
+function whoBadge(){const b=$('#who');if(!b)return;b.innerHTML=S.editor?`${esc(S.me||S.editorName||'')}${S.admin?' <span class="adm">ADMIN</span>':''}`:'<button class="lg" data-login="1" title="Wpisz swój kod edytora">🔑 Zaloguj</button>'}
+function loginDlg(){const c=$('#moreC');c.innerHTML=`<p><b>Logowanie</b></p><p class="mut">Wklej swój kod edytora (Guban ma go w arkuszu, zakładka „Edytorzy”, kolumna A). Kod zostanie zapamiętany w tej przeglądarce. Możesz też wejść przez swój osobisty link.</p><div class="row"><input type="password" id="lgk" autocomplete="off" placeholder="kod edytora" style="flex:1;min-width:180px"><button class="pri" data-lgo="1">Zaloguj</button></div><p class="mut" id="lgm" style="font-size:14px"></p><div class="row"><span class="sp"></span><button data-more="x">Zamknij</button></div>`;$('#dlgM').style.display='flex';setTimeout(()=>{const i=$('#lgk');if(i)i.focus()},50)}
+async function loginGo(){const i=$('#lgk'),m=$('#lgm');const k=(i&&i.value||'').trim();if(!k){m.textContent='Wpisz kod.';return}m.textContent='Sprawdzam…';
+  try{const r=await run('api_check',k);if(r&&r.ok){S.code=k;lsSet('dw-code',k);S.editor=true;S.editorName=r.name||'';S.admin=!!r.admin;S.me=r.me||r.name||'';$('#dlgM').style.display='none';whoBadge();render();note('Zalogowano: '+(S.me)+(S.admin?' (admin)':'')+'.','k')}else m.textContent='Nieprawidłowy kod.'}catch(e){m.textContent='Błąd połączenia: '+(e.message||e)}}
+function logout(){S.code='';lsSet('dw-code','');S.editor=false;S.admin=false;S.me='';S.editorName='';$('#dlgM').style.display='none';whoBadge();render()}
+$('#who').addEventListener('click',e=>{if(e.target.closest('[data-login]'))loginDlg()});
 /* ---------- osobiste linki, apka, powiadomienia ---------- */
 function linkK(){
   if(!GAS){const u=new URLSearchParams(location.search),k=u.get('k');if(k){u.delete('k');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}return Promise.resolve(k||'')}
@@ -1245,6 +1310,7 @@ async function pushOff(){const reg=await navigator.serviceWorker.ready,sub=await
 const APP_URL='https:\/\/gubanskimichal.github.io/dzikie-wieprze/';
 async function moreDlg(){
   const c=$('#moreC');let h='<p><b>Dostęp i apka</b></p>';
+  h+=S.editor?`<p>Zalogowany: <b>${esc(S.me)}</b>${S.admin?' (admin)':''} <button data-logout="1">Wyloguj</button></p>`:'<p>Tryb podglądu. <button class="pri" data-login="1">🔑 Zaloguj kodem</button></p>';
   if(GAS)h+=`<p>Apka na telefon i komputer (instaluje się z przeglądarki, działa też bez internetu w trybie podglądu): <a href="${APP_URL}" target="_blank" rel="noopener">otwórz apkę</a>.${S.editor?' Twój osobisty link do apki znajdziesz u Gubana.':''}</p>`;
   else h+=`<p class="mut">Zainstaluj: Android/Chrome – menu ⋮ → „Zainstaluj aplikację” (albo „Dodaj do ekranu głównego”). iPhone/Safari – przycisk Udostępnij → „Do ekranu początkowego”. Komputer – ikona instalacji w pasku adresu.</p>`;
   if(!GAS){const st=await pushState();h+='<div class="msec"><p><b>Powiadomienia</b></p>';
@@ -1260,8 +1326,12 @@ async function moreDlg(){
   if(S.admin){try{const L=await run('api_links',S.code);$('#lks').innerHTML=L.map((x,i)=>`<div class="lk"><b>${esc(x.me||x.name)}</b><input readonly value="${esc(x.app)}" id="lka${i}" aria-label="Link do apki"><button data-copy="lka${i}">Kopiuj apka</button><span></span><input readonly value="${esc(x.web)}" id="lkw${i}" aria-label="Link do strony"><button data-copy="lkw${i}">Kopiuj strona</button></div>`).join('')}catch(e){$('#lks').innerHTML='<p class="mut">Błąd: '+esc(e.message)+'</p>'}}
 }
 $('#more').addEventListener('click',moreDlg);
+$('#dlgM').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lgk'){e.preventDefault();loginGo()}});
 $('#dlgM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='dlgM')$('#dlgM').style.display='none';return}
   if(b.dataset.more){$('#dlgM').style.display='none';return}
+  if(b.dataset.lgo){loginGo();return}
+  if(b.dataset.logout){logout();return}
+  if(b.dataset.login){loginDlg();return}
   if(b.dataset.copy){const i=$('#'+b.dataset.copy);i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}b.textContent=ok?'Skopiowano':'Zaznaczono – Ctrl+C';return}
   if(b.dataset.push){b.disabled=true;try{if(b.dataset.push==='on')await pushOn();else if(b.dataset.push==='off')await pushOff();else{const n=await run('api_pushTest',S.code);b.textContent=n?'Wysłano':'Brak urządzeń';return}moreDlg()}catch(err){b.disabled=false;alertNote('Powiadomienia: '+err.message)}}
 });
