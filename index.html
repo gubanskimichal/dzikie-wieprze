@@ -704,7 +704,7 @@ function ideaModal(){const id=S.ideaOpen,x=id&&S.col.ideas[id];if(!x)return '';
   const e=embedOf(x.url),head=`<div class="row"><h2 style="margin:0">${esc(x.name||'(bez nazwy)')}</h2><span class="sp"></span>${x.route&&S.view!=='r-'+id?`<button data-go="r-${esc(id)}">🗺 Karta trasy</button>`:''}${W()?`<button data-plan="${esc(id)}">Do kalendarza</button>`:''}<button data-ideaclose="1" aria-label="Zamknij">Zamknij ×</button></div>`;
   const prev=e?`<iframe class="emb" style="margin-top:8px" src="${esc(e.src)}" title="Podgląd trasy" allowfullscreen></iframe>`:'';
   let body;
-  if(CAN('ideas/'+id)){const p='ideas/'+id;body=`<div class="form" style="margin-top:10px">${fld(p,'name','Cel / nazwa',x.name,'text',null,1)}${fld(p,'cat','Kategoria',x.cat,'sel',IDEA_CAT)}${fld(p,'status','Status',x.status,'sel',IDEA_ST)}${fld(p,'year','Rok',x.year)}${fld(p,'by','Proponował',x.by)}${fld(p,'from','Skąd',x.from)}${fld(p,'to','Dokąd',x.to)}${fld(p,'km','Dystans km',x.km)}${fld(p,'back','Powrót / dojazd',x.back)}${fld(p,'url','Link do trasy (komoot / Ride with GPS)',x.url,'text',null,1)}${fld(p,'note','Uwagi',x.note,'area',null,1)}${fld(p,'info','Dodatkowe informacje (atrakcje, noclegi, jedzenie, uwagi o drodze…)',x.info,'area',null,1)}${fld(p,'links','Linki – każdy w osobnej linii: opis | adres',x.links,'area',null,1)}</div>${prev}`}
+  if(CAN('ideas/'+id)){const p='ideas/'+id;body=`<div class="form" style="margin-top:10px">${fld(p,'name','Cel / nazwa',x.name,'text',null,1)}${fld(p,'cat','Kategoria',x.cat,'sel',IDEA_CAT)}${fld(p,'status','Status',x.status,'sel',IDEA_ST)}${fld(p,'year','Rok',x.year)}${fld(p,'by','Proponował',x.by)}${fld(p,'from','Skąd',x.from)}${fld(p,'to','Dokąd',x.to)}${fld(p,'km','Dystans km',x.km)}${fld(p,'back','Powrót / dojazd',x.back)}${fld(p,'url','Link do trasy (Ride with GPS / komoot / MapHub / trasa z Google Maps)',x.url,'text',null,1)}<div class="row wide" style="grid-column:1/-1;margin:-4px 0 4px">${impOk(x.url)?`<button class="${x.route?'':'pri'}" data-iimp="${esc(id)}">${x.route?'⟳ Pobierz trasę ponownie z linku':'📥 Pobierz trasę z linku'}</button>`:''}<span class="mut" style="font-size:14px">${S.imp&&S.imp.id===id?esc(S.imp.msg):x.route?'Mapa, km, przewyższenie i nawierzchnia są w karcie trasy.':'Po wklejeniu linku mapa, kilometry, przewyższenie i nawierzchnia uzupełnią się same (do minuty).'}</span></div>${fld(p,'note','Uwagi',x.note,'area',null,1)}${fld(p,'info','Dodatkowe informacje (atrakcje, noclegi, jedzenie, uwagi o drodze…)',x.info,'area',null,1)}${fld(p,'links','Linki – każdy w osobnej linii: opis | adres',x.links,'area',null,1)}</div>${prev}`}
   else{const row=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';const u=url(x.url),li=ideaLinks(x.links);
     body=`<p class="mut" style="margin:4px 0">${[x.cat,x.status,x.year].filter(Boolean).map(esc).join(' · ')}</p><dl>${row('Proponował',x.by)}${row('Trasa',[x.from,x.to].filter(Boolean).join(' → '))}${row('Dystans',x.km?x.km+' km':'')}${row('Powrót / dojazd',x.back)}</dl>${x.note?`<h3>Uwagi</h3><div class="pre">${esc(x.note)}</div>`:''}${x.info?`<h3>Dodatkowe informacje</h3><div class="pre">${esc(x.info)}</div>`:''}${li?`<h3>Linki</h3><ul>${li}</ul>`:''}${u?`<h3>Trasa</h3><a href="${esc(u)}" target="_blank" rel="noopener">otwórz trasę w serwisie</a>`:''}${prev}${!x.note&&!x.info&&!li&&!u?'<p class="mut">Brak dodatkowych informacji. Admin albo autor pomysłu może je dopisać.</p>':''}`}
   return `<div class="ov" data-ideabg="1" role="dialog" aria-modal="true" aria-label="Szczegóły pomysłu"><div class="card">${head}${body}</div></div>`}
@@ -876,6 +876,17 @@ function vRoute(c,cid,emb,trip){
     ${hs.map(h=>{const d=hdist(h,meet),b=backPt?hdist(h,backPt):null;return `<tr><td><b>${esc(h)}</b><div class="mut" style="font-size:13px">${esc(homeWho(h))||'–'}</div></td><td class="r">${d?fmt1(d.km)+(d.src==='OSM'?'*':''):'brak'}</td><td class="r">${d?hhmm(d.min):'–'}</td><td class="r">${d?hhmm(d.km/26*60):'–'}</td>${start?`<td class="r"><b>${d?clockAt(start,-d.min):'–'}</b></td>`:''}${backPt?`<td class="r">${b?fmt1(b.km):'–'}</td>`:''}<td class="r"><b>${d?fmt1(d.km+tot.km+(b?b.km:0)):'–'}</b></td></tr>`}).join('')}</tbody></table></div>
     <p class="mut" style="font-size:13px">Kilometry i czas „zwykły” z tabeli Dojazdy (ok. 20 km/h); * brak w tabeli – trasa rowerowa OpenStreetMap. Szosa: 26 km/h.</p>
     ${c.docHome?`<p class="mut" style="font-size:13px">Z rozpiski (dom–dom): ${c.docHome.map(x=>esc(x[0])+' '+esc(x[1])).join(' · ')}</p>`:''}`}
+  const P0s=parts.length&&vs[parts[0]]?pdec(vs[parts[0]].poly):[],P1s=parts.length&&vs[parts[parts.length-1]]?pdec(vs[parts[parts.length-1]].poly):[];
+  const sPt=P0s[0],ePt=P1s[P1s.length-1],cKey=sPt&&ePt?[...sPt,...ePt].map(x=>x.toFixed(3)).join(','):'';
+  const loopish=sPt&&ePt&&Math.hypot(sPt[0]-ePt[0],(sPt[1]-ePt[1])*Math.cos(sPt[0]*Math.PI/180))*111<40;const CM=c.commute&&c.commute.key===cKey?c.commute:null,cb=s.cb!=null?s.cb:!!loopish,cmap=!!s.cmap;let cc='';
+  if(sPt&&ePt){const rows=CM?CM.list.map(o=>{const a=o.to,b=o.back;const km=(a?a.km:0)+tot.km+(cb&&b?b.km:0);
+      return `<tr><td><b>${esc(o.home)}</b><div class="mut" style="font-size:13px">${esc(homeWho(o.home))||'–'}</div></td><td class="r">${a?fmt1(a.km)+'<div class="mut" style="font-size:12px">'+hhmm(a.km/v*60)+'</div>':'–'}</td><td class="r">${fmt1(tot.km)}</td><td class="r">${b?fmt1(b.km)+'<div class="mut" style="font-size:12px">'+hhmm(b.km/v*60)+'</div>':'–'}</td><td class="r"><b>${fmt1(km)}</b></td><td class="r"><b>${hhmm(km/v*60+stops)}</b></td>${start?`<td class="r">${a?clockAt(start,-a.km/v*60):'–'}</td>`:''}</tr>`}).join(''):'';
+    cc=`<div class="pnl" style="margin-top:14px"><h3 style="margin-top:0">Od domu do domu – dojazd na start i powrót z mety</h3>
+    <p class="mut" style="font-size:14px">Trasa w karcie biegnie od startu do mety. Apka dolicza każdemu dojazd z jego domu na start i powrót z mety do domu (trasa rowerowa OpenStreetMap). Prędkość ${v} km/h${stops?', postoje '+stops+' min':''} – zmienisz ją wyżej.</p>
+    ${CM?`<div class="row" style="gap:14px;margin:4px 0"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-rcb="${esc(cid)}"${cb?' checked':''} style="width:18px;min-height:18px"> powrót z mety rowerem</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-rcmap="${esc(cid)}"${cmap?' checked':''} style="width:18px;min-height:18px"> pokaż dojazdy na mapie</label>${S.code?`<button data-rcomp="${esc(cid)}">⟳ Przelicz</button>`:''}</div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Dom (kto)</th><th class="r">na start km</th><th class="r">trasa km</th><th class="r">z mety do domu km</th><th class="r">razem km</th><th class="r">razem czas</th>${start?'<th class="r">wyjazd z domu</th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="mut" style="font-size:13px">Policzone ${esc(CM.at||'')}. ${cb?'':'Powrót z mety innym środkiem (np. pociągiem) – nie wliczam go do kilometrów. '}${start?'„Wyjazd z domu” liczony od godziny startu wpisanej wyżej.':'Wpisz wyżej godzinę startu, a pokażę, o której kto ma wyjechać z domu.'}</p>`
+    :(S.code?`<button class="pri" data-rcomp="${esc(cid)}">Policz dojazdy z domów</button>`:'<p class="mut">Dojazdy nie są jeszcze policzone. Zaloguj się (🔑 Zaloguj), żeby je policzyć.</p>')}</div>`}
   const mid='rm_'+cid.replace(/[^\w]/g,'_');
   later(()=>{const m=baseMap(mid);if(!m)return;let bb=null;
     vs.forEach((x,i)=>{if(hid[i])return;const on=parts.includes(i);const P=pdec(x.poly);const sg=mm!=='v'&&on&&x.seg&&x.seg[mm];
@@ -885,6 +896,7 @@ function vRoute(c,cid,emb,trip){
     {let off=0;parts.forEach(i=>{const x=vs[i];if(hid[i]||!x)return;const P=pdec(x.poly),cu=cumKm(P),sc=(num(x.km)||cu[cu.length-1])/(cu[cu.length-1]||1);(x.brk||[]).forEach(b=>{const ll=b.lat?[b.lat,b.lng]:atKm(P,cu,(num(b.km)||0)/sc);if(ll)mk(m,ll,b.n,/obiad/i.test(b.n)?'food':'brk',b.n+' · km '+fmt1((num(b.km)||0)+off)+' · '+(num(b.min)||0)+' min')});off+=num(x.km)||0})}
     trainPts(trip).forEach(q=>mk(m,q.ll,q.n.split(':')[0],'pkp',q.n));
     if(meet){allHomes().forEach(h=>{const l=eLine(h,meet);if(l)L.polyline(pdec(l.poly),{color:'#334155',weight:2,dashArray:'4 4',opacity:.7}).addTo(m);if(HG[h])mk(m,HG[h],h,'home',h+(homeWho(h)?' – '+homeWho(h):''))});if(MG[meet])mk(m,MG[meet],meet,'meet')}
+    if(cmap&&CM)CM.list.forEach(o=>{[o.to,cb&&o.back&&!o.back.same?o.back:null].forEach(x=>{if(x&&x.poly)L.polyline(pdec(x.poly),{color:'#334155',weight:2.5,dashArray:'5 5',opacity:.8}).addTo(m).bindTooltip(esc(o.home)+' – '+fmt1(x.km)+' km')});if(HG[o.home])mk(m,HG[o.home],o.home,'home',o.home+(homeWho(o.home)?' – '+homeWho(o.home):''))});
     (c.pois||[]).forEach(p=>L.circleMarker([p.lat,p.lng],{radius:5,color:'#fff',weight:1.5,fillColor:'#0f766e',fillOpacity:1}).addTo(m).bindPopup('<b>'+esc(p.n)+'</b>'+(p.t?'<br><i>'+esc(p.t)+'</i>':'')+(p.d?'<br>'+esc(p.d):'')));
     if(bb)m.fitBounds(bb,{padding:[20,20]});else m.setView([52.4,16.9],9)});
   const pl=(a,tt2)=>a&&a.length?`<div class="pnl"><h3 style="margin-top:0">${tt2}</h3><ul class="plan2">${a.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('')}</ul></div>`:'';
@@ -898,7 +910,7 @@ function vRoute(c,cid,emb,trip){
    <h3>Wysokość</h3>${profSvg(tot)}${src?`<p class="mut" style="font-size:13px;margin:4px 0 0">Źródło: ${esc(src)}</p>`:''}${surfHtml(tot.surf,cid)}</div>
   <div class="pnl"><div class="kv"><div>Dystans</div><div><b>${fmt1(tot.km)} km</b></div><div>Przewyższenie</div><div>${tot.up!=null?'↑ '+tot.up+' m · ↓ '+tot.down+' m':'–'}</div>
     <div>Czas jazdy</div><div><b>${hhmm(ride)}</b> przy ${v} km/h${stops?` · z postojami (${stops} min): <b>${hhmm(ride+stops)}</b>`:''}</div>
-    <div>Start ze zbiórki</div><div><input type="time" data-rstart="${esc(cid)}" value="${esc(start)}" style="width:auto;min-height:32px"> ${start?`→ meta ok. <b>${clockAt(start,ride+stops)}</b>`:'<span class="mut">wpisz godzinę</span>'}</div>
+    <div>Godzina startu</div><div><input type="time" data-rstart="${esc(cid)}" value="${esc(start)}" style="width:auto;min-height:32px"> ${start?`→ meta ok. <b>${clockAt(start,ride+stops)}</b>`:'<span class="mut">wpisz godzinę</span>'}</div>
     ${c.back?`<div>Powrót</div><div>${esc(c.back)}</div>`:''}</div>
    <h3>Prędkość średnia</h3><div class="speed">${SPEEDS.map(x=>`<button class="fchip${x===v?' on':''}" data-vsp="${x}">${x}${x===20?' (zwykły)':x===26?' (szosa)':''}</button>`).join('')}</div>
    <h3>Warianty</h3><div class="scroll">${vt||'<p class="mut">Brak wariantów.</p>'}</div>
@@ -907,7 +919,7 @@ function vRoute(c,cid,emb,trip){
    ${c.desc?`<h3>Opis</h3><div class="pre">${esc(c.desc)}</div>`:''}
    ${(c.links||[]).length?`<h3>Źródła</h3><div class="links">${c.links.map(([t2,u])=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(t2||u)} ↗</a>`:'').join('')}</div>`:''}
   </div></div>${plans}
-  <div class="pnl" style="margin-top:14px">${hh||'<h3 style="margin-top:0">Od domu do domu</h3><p class="mut">Brak miejsca zbiórki na karcie.'+(W()?' Wybierz je w edycji karty.':'')+'</p>'}</div>
+  ${cc}${hh?`<div class="pnl" style="margin-top:14px">${hh}</div>`:''}
   ${W()?routeEditor(c,cid):''}`}
 function pickPart(cid,i){const c=RC[cid];if(!okCard(c))return;const s=selOf(cid);
   if(c.opts&&c.opts.length){const k=c.opts.findIndex(o=>(o.parts||[]).includes(i));if(k>=0)s.opt=k}
@@ -962,7 +974,7 @@ function viewIdeas(){const F=IF,list=ideaList(),[sk,sd]=F.sort;
     :`<button data-ia="${i.stan==='arch'?'unarch':'arch'}" data-id="${esc(i.id)}" title="archiwum">${i.stan==='arch'?'↩ z archiwum':'🗄 archiwum'}</button><button data-ia="trash" data-id="${esc(i.id)}" title="do czyśćca" aria-label="Do czyśćca">🗑</button>`;
   const chips=(k,arr)=>arr.map(([v,l])=>`<button class="fchip${F[k]===v?' on':''}" data-if2="${k}|${esc(v)}">${esc(l)}</button>`).join('');
   const tile=i=>{const f=i.inf;return `<div class="icard${i.stan==='arch'?' arch':''}" data-iopen="${esc(i.id)}" tabindex="0">
-    <div class="mini">${i.mini?`<div id="mm_${esc(i.id)}" style="position:absolute;inset:0"></div>`:`<div class="none">brak przebiegu trasy${ADM()?'<br>(wklej link w szczegółach)':''}</div>`}<span class="tag">${esc(i.cat||'')}</span>${i.route?'<span class="star">karta trasy</span>':''}<div class="acts">${acts(i)}</div></div>
+    <div class="mini">${i.mini?`<div id="mm_${esc(i.id)}" style="position:absolute;inset:0"></div>`:`<div class="none">${impOk(i.url)?'jest link do trasy<br>(otwórz i kliknij „Pobierz trasę”)':'brak przebiegu trasy'+(ADM()?'<br>(wklej link w szczegółach)':'')}</div>`}<span class="tag">${esc(i.cat||'')}</span>${i.route?'<span class="star">karta trasy</span>':''}<div class="acts">${acts(i)}</div></div>
     <div class="cb"><div class="t">${esc(i.name||'(bez nazwy)')}${i.stan==='arch'?' <span class="pill">archiwum</span>':''}</div>
     <div class="s">${esc([i.from,i.to].filter(Boolean).join(' → '))}${i.back?' · powrót: '+esc(i.back):''}</div>
     <div class="row" style="gap:4px"><span class="pill ${esc(stCls(i.status))}">${esc(i.status||'')}</span>${f.bike?`<span class="bk ${bkClass(f.bike)}">${esc(f.bike)}</span>`:''}${f.asf!=null?`<span class="pill">asfalt ${f.asf}%</span>`:''}</div>
@@ -983,6 +995,14 @@ function viewRouteOfIdea(iid){const x=S.col.ideas[iid];if(!x)return '<p>Nie ma t
   const c=getRoute(x.route);
   return `<p><a href="#" data-go="pomysly">← Bank pomysłów</a></p><div class="row"><h2 style="margin:0">${esc(okCard(c)&&c.title||x.name||'')}</h2><span class="sp"></span><button data-idea="${esc(iid)}">Szczegóły pomysłu</button>${W()?`<button data-plan="${esc(iid)}">Do kalendarza</button>`:''}</div>
   <p class="mut" style="margin:4px 0 12px">${esc([okCard(c)?c.sub:'',x.status].filter(Boolean).join(' · '))}</p>${vRoute(c,x.route,false)}${ideaModal()}`}
+const impOk=u=>/ridewithgps\.com\/routes\/\d+|komoot\.[a-z]+\/(?:[a-z-]+\/)?tour\/\d+|maphub\.net\/[\w-]+\/[\w-]+|google\.[a-z.]+\/maps\/dir\/|maps\.app\.goo\.gl\//i.test(String(u||''));
+async function ideaImport(iid,link){if(!S.code||!impOk(link))return;S.imp={id:iid,msg:'Pobieram trasę, liczę nawierzchnię i wysokości… (do minuty)'};render();S.pend++;
+  try{const o=JSON.parse(await run('api_ideaRoute',S.code,iid,link));Object.assign(S.col.ideas[iid],o.idea);RC['r_'+iid]=o.card;
+    S.imp={id:iid,msg:`Gotowe: ${fmt1(o.idea.rkm)} km${o.idea.up!=null?', ↑ '+o.idea.up+' m':''}${o.idea.asf!=null?', asfalt '+o.idea.asf+'%':''}. Kliknij „🗺 Karta trasy”.`}}
+  catch(e){S.imp={id:iid,msg:'Nie udało się: '+(e.message||e)}}finally{S.pend--;render()}}
+async function commute(cid){const c=RC[cid];if(!okCard(c)||!S.code)return;const s=selOf(cid),parts=rParts(c,s),vs=c.vars;if(!parts.length)return;
+  const P0=pdec(vs[parts[0]].poly),P1=pdec(vs[parts[parts.length-1]].poly),a=P0[0],b=P1[P1.length-1];note('Liczę dojazdy z domów na start i z mety (do minuty)…','rc');S.pend++;
+  try{c.commute=JSON.parse(await run('api_commute',S.code,cid,a[0],a[1],b[0],b[1]));s.cmap=true;note('Dojazdy policzone.','rc');render()}catch(e){fail(e)}finally{S.pend--}}
 async function newRouteFromLink(){const u=($('#nrl')||{}).value||'',cat=($('#nrc')||{}).value||'1 dzień',msg=$('#nrmsg');if(!url(u)){msg.textContent='Wklej pełny link (https:\/\/…).';return}
   msg.textContent='Pobieram trasę…';try{const c=JSON.parse(await run('api_importRoute',S.code,u));if(!(c.vars||[]).length)throw new Error('w linku nie ma przebiegu trasy');
     const iid=newId('ideas'),cid='r_'+iid;c.owner=iid;RC[cid]=c;
@@ -1151,6 +1171,9 @@ app.addEventListener('change',e=>{
   if(d.route){S.route=+el.value;render();return}
   if(d.trk){S.mapOff={...(S.mapOff||{}),[d.trk]:!el.checked};render();return}
   if('avwho' in d){S.avWho=el.value;render();return}
+  if(d.rcb){selOf(d.rcb).cb=el.checked;render();return}
+  if(d.rcmap){selOf(d.rcmap).cmap=el.checked;render();return}
+  if(d.k==='url'&&/^ideas\//.test(d.p||'')&&impOk(el.value)){const iid=d.p.slice(6),x=S.col.ideas[iid];if(x&&!x.route&&CAN(d.p))setTimeout(()=>ideaImport(iid,el.value.trim()),400)}
   if(d.newfrom!==undefined&&d.newfrom){const v=el.value;if(!v)return;const src=v==='-'?null:S.col.gear[v];const gid=newId('gear');const t=S.col.trips[d.newfrom]||{};save('gear/'+gid,{name:src?(src.name||'lista').replace(/\s*\(.*\)\s*$/,'')+' – '+(t.title||''):'Moja lista',owner:S.me||'',trip:d.newfrom,items:src?clone(src.items||[]).map(x=>({...x,ok:false})):[]});S.gearList=gid;lsSet('dw-gl',gid);render();return}
   if(d.pin){S.pin=el.value;LKEY='';render();return}
   if(d.gl){S.gearList=el.value;lsSet('dw-gl',el.value);render();return}
@@ -1173,6 +1196,8 @@ app.addEventListener('click',async e=>{
   if(d.prev){S.prev=S.prev===d.prev?'':d.prev;render();return}
   if(d.showgpx){const o={...(S.mapOff||{})};Object.keys(o).forEach(k=>{o[k]=k!==d.showgpx});o[d.showgpx]=false;S.mapOff=o;(S.col.trips[S.view.slice(2)]?.docs||[]).filter(x=>x.kind==='gpx'&&x.id!==d.showgpx).forEach(x=>{S.mapOff[x.id]=true});render();setTimeout(()=>{const m=$('#mapSlot');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})},60);return}
   if(d.avd){avToggle(d.avd);return}
+  if(d.iimp){const x=S.col.ideas[d.iimp];if(x)ideaImport(d.iimp,x.url);return}
+  if(d.rcomp){commute(d.rcomp);return}
   if(d.avall!==undefined){avBulk(d.avall);return}
   if(d.emb){const on=!!document.querySelector('button.pri[data-emb="'+CSS.escape(d.emb)+'"]');S.emb=on?'-':d.emb;render();return}
   if(d.idea){S.ideaOpen=d.idea;render();return}
