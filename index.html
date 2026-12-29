@@ -212,6 +212,11 @@ label.btnl{cursor:pointer;border:1px solid var(--line);background:var(--soft);bo
 .zin .mk b{display:inline}
 .ov{z-index:2000}
 
+.smlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px;margin-top:8px;font-size:14px}.smlist label{display:flex;gap:6px;align-items:center;margin:3px 0;color:inherit}.smlist input{width:18px;min-height:18px;margin:0}
+.tdet{background:var(--bg2,#f6f4f0);border-radius:8px;padding:6px 10px;margin:6px 0}.alt{border-top:1px dashed #ccc;padding-top:6px;margin-top:6px}.tinfo{margin-top:8px}
+.k-start i{background:#16a34a!important;border-color:#16a34a!important;color:#fff}.k-end i{background:#111!important;border-color:#111!important}.k-pkp i{background:#fff!important;border-color:#1d4ed8!important}.k-brk i,.k-food i{background:#fff7ed!important;border-color:#f18f01!important}
+.dwmk{background:none!important;border:0!important}.mleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px}.mleg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
+
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band">
@@ -239,7 +244,7 @@ const url=u=>/^https:[/][/]/i.test(String(u||''))?String(u):'';
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n};
 const zl=n=>(n||0).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0zł';
 const km=n=>n==null?'':(+n).toLocaleString('pl-PL',{maximumFractionDigits:1})+'\u00a0km';
-const TYPES={r1:['Rower – 1 dzień','#e4572e'],rk:['Rower – kilkudniowy','#9c2f1a'],gory:['Góry','#2f6f95'],piesza:['Pieszo','#7a5a2a'],spot:['Spotkanie','#5d6470']};
+const TYPES={r1:['Rower – 1 dzień','#e4572e'],rk:['Rower – kilkudniowy','#9c2f1a'],gory:['Góry','#2f6f95'],wyz:['Wyzwanie / góry','#0b7a75'],piesza:['Pieszo','#7a5a2a'],spot:['Spotkanie','#5d6470']};
 const STATUS=['pomysł','planowany','potwierdzony','odbyty','nie odbył się','odwołany'];
 /* wyjazdy, które się nie odbyły – szare i przekreślone w kalendarzu */
 const OFF_COL='#9aa0a6',isOff=t=>t.status==='nie odbył się'||t.status==='odwołany';
@@ -394,7 +399,7 @@ function tPlan(t,p){
   const sch=(t.schedule||[]);const g={};sch.forEach(r=>{(g[r.date||'']=g[r.date||'']||[]).push(r)});
   const read=Object.keys(g).sort().map(d=>`<div class="day">${d?esc(DN[(D(d).getUTCDay()+6)%7]+' '+fmtD(d)):'Bez daty'}</div>`+g[d].map(r=>`<div class="it"><div class="tm">${esc(r.from||'')}${r.to?'–'+esc(r.to):''}</div><div>${esc(r.what||'')}${r.note?`<div class="mut">${esc(r.note)}</div>`:''}</div></div>`).join('')).join('');
   const facts=[['Zbiórka',t.meet?t.meet+(t.startTime?', '+t.startTime:''):''],['Start',!t.meet&&t.startTime?t.startTime:''],['Dystans',t.km?t.km+(/km/.test(t.km)?'':' km'):''],['Rower',/^(r1|rk)$/.test(t.type||'')||t.bike?bikeOf(t):''],['Organizator',t.org],['Wariant terminu',t.variant]].filter(x=>x[1]);
-  if(!W())return `<div class="cols"><div class="card"><h3 style="margin-top:0">O wyjeździe</h3>${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')}${t.desc?`<p style="white-space:pre-line">${esc(t.desc)}</p>`:''}</div><div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jeszcze pusta.</p>'}</div></div></div>`;
+  if(!W())return `<div class="cols"><div class="card"><h3 style="margin-top:0">O wyjeździe</h3>${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')}${t.desc?`<p style="white-space:pre-line">${esc(t.desc)}</p>`:''}</div><div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jeszcze pusta.</p>'}</div></div></div>${homeStarts(t,p.slice(6))}`;
   return `<div class="cols"><div class="card"><h3 style="margin-top:0">Podstawy</h3><div class="form">
    ${fld(p,'title','Nazwa',t.title)}${fld(p,'type','Typ',t.type,'sel',Object.entries(TYPES).map(([k,[l]])=>[k,l]))}
    ${fld(p,'status','Status',t.status,'sel',STATUS)}${fld(p,'variant','Wariant terminu (A/B)',t.variant)}
@@ -402,7 +407,7 @@ function tPlan(t,p){
    ${fld(p,'startTime','Start (godz.)',t.startTime,'time')}${fld(p,'meet','Miejsce zbiórki',t.meet,'sel',['',...meets().map(m=>m.name)])}
    ${fld(p,'dw','Wyjazd Dzikich Wieprzy',t.dw||'tak','sel',[['tak','Tak'],['nie','Nie – inny wyjazd']])}${fld(p,'bike','Rower',bikeOf(t),'sel',BIKES)}${fld(p,'km','Szac. dystans [km]',t.km)}${fld(p,'org','Organizator',t.org,'sel',['',...people()])}
    ${fld(p,'desc','Opis',t.desc,'area',null,1)}</div></div>
-   <div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jest pusta. Dodaj punkty poniżej.</p>'}</div></div></div>
+   <div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jest pusta. Dodaj punkty poniżej.</p>'}</div></div></div>${homeStarts(t,p.slice(6))}
    <details${sch.length?'':' open'} style="margin-top:16px"><summary><b>Edytuj rozpiskę godzinową</b></summary>
    ${ed(p,'schedule',[{k:'date',l:'Dzień',t:'date'},{k:'from',l:'Od',t:'time'},{k:'to',l:'Do',t:'time'},{k:'what',l:'Co',t:'text'},{k:'note',l:'Uwagi',t:'text'}],sch,'<button data-sort="schedule">Sortuj wg czasu</button>')}</details>${planTools(S.view.slice(2))}`;
 }
@@ -703,7 +708,7 @@ function viewStory(){
     ${W()?`<div class="row" style="margin-top:6px"><input type="file" id="ph-${esc(t.id)}" accept="image/*" multiple style="width:auto;flex:1"><button data-phup="${esc(t.id)}">+ Dodaj zdjęcia</button></div>`:''}</article>`};
   return `<h2>Dzikie Wieprze Route Story</h2>
   <p class="mut">Wszystkie wspólne wyjazdy, które już się odbyły (bez wyjazdów spoza Dzikich Wieprzy i odwołanych), od najnowszego. Kliknij nazwę, żeby otworzyć kartę wyjazdu.${W()?' Zdjęcia trafiają do folderu „Dzikie Wieprze – pliki” na Dysku (duże zdjęcia są zmniejszane do 2560 px) i pojawiają się też w zakładce „Mapa i pliki” wyjazdu.':' Zdjęcia dodaje osoba w trybie edycji.'}</p>
-  <div class="kpi"><div>Wyjazdów<b>${ts.length}</b></div><div>Kilometrów razem<b>${tot?km(Math.round(tot)):'–'}</b></div><div>Od roku<b>${yrs.length?yrs[yrs.length-1]:'–'}</b></div><div>Zdjęć<b>${ts.reduce((a,t)=>a+(t.docs||[]).filter(isPhoto).length,0)}</b></div></div>
+  <div class="kpi"><div>Wyjazdów<b>${ts.length}</b></div><div>Kilometrów razem<b>${tot?km(Math.round(tot)):'–'}</b></div><div>Od roku<b>${yrs.length?yrs[yrs.length-1]:'–'}</b></div><div>Zdjęć<b>${ts.reduce((a,t)=>a+(t.docs||[]).filter(isPhoto).length,0)}</b></div></div>${storyMap(ts)}
   ${ts.length?yrs.map(y=>{const yt=ts.filter(t=>t.start.slice(0,4)===y),yk=yt.reduce((a,t)=>a+kmOf(t),0);return `<h3 class="sty">${y} <span class="mut" style="font-weight:400;font-size:15px">· ${yt.length} ${yt.length===1?'wyjazd':yt.length<5?'wyjazdy':'wyjazdów'}${yk?' · '+km(Math.round(yk)):''}</span></h3><div class="story">${yt.map(card).join('')}</div>`}).join(''):'<p class="mut">Nie ma jeszcze zapisanych wyjazdów, które się odbyły.</p>'}`;
 }
 
@@ -723,8 +728,9 @@ function baseMap(id,opt){const el=document.getElementById(id);if(!el||el._lf)ret
   const cur=ls[TL]||ls.OSM;cur.addTo(m);cur.on('tileerror',()=>{if(++tErr>3&&TL!=='Esri'){TL='Esri';tErr=0;rerender()}});
   if(!opt||opt.zoomControl!==false){L.control.layers(ls,null,{position:'topright'}).addTo(m);m.on('baselayerchange',e=>{TL=e.name;lsSet('dw-tl',TL)})}
   const z=()=>m.getContainer().classList.toggle('zin',m.getZoom()>=13);m.on('zoomend',z);m.whenReady(z);MAPS.push(m);return m}
-function mk(m,ll,label,kind,tip){const ic=kind==='home'?'🏠':'🚩';
-  return L.marker(ll,{icon:L.divIcon({html:`<span class="mk ${kind==='home'?'':'m'} ${kind==='off'?'off':''}"><i>${ic}</i><b>${esc(label)}</b></span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(m).bindTooltip(esc(tip||label),{direction:'top',offset:[0,-10]})}
+const MKI={home:'🏠',start:'▶',end:'🏁',pkp:'🚉',brk:'☕',food:'🍽'};
+function mk(m,ll,label,kind,tip){const ic=MKI[kind]||'🚩';
+  return L.marker(ll,{icon:L.divIcon({html:`<span class="mk ${kind==='home'?'':'m'} ${kind==='off'?'off':''} k-${kind}"><i>${ic}</i><b>${esc(label)}</b></span>`,iconSize:[24,24],iconAnchor:[12,12],className:'dwmk'})}).addTo(m).bindTooltip(esc(tip||label),{direction:'top',offset:[0,-10]})}
 const miniOpt={zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false};
 
 /* ---------- karty tras: pobierane na żądanie i trzymane w pamięci ---------- */
@@ -740,7 +746,7 @@ const SPEEDS=[16,18,20,22,24,26];let VSP=20;
 function rParts(c,s){const vs=c.vars||[];if(!vs.length)return [];
   if(c.opts&&c.opts.length){const o=c.opts[s.opt||0]||c.opts[0];return (o.parts||[]).filter(i=>vs[i])}
   if(c.loop||vs.some(v=>v.dir==='powrót')){const t=s.tam!=null?s.tam:vs.findIndex(v=>v.dir!=='powrót'),p=s.pow!=null?s.pow:vs.findIndex(v=>v.dir==='powrót');return [t,p].filter(i=>i>=0)}
-  return [Math.min(s.v||0,vs.length-1)]}
+  return [Math.min(s.v!=null?s.v:(num(c.defv)||0),vs.length-1)]}
 function rSum(c,parts){let km=0,up=0,down=0,ok=true,pr=[],mn=1e9,mx=-1e9,sOk=true;const SC={},RCo={};
   parts.forEach(i=>{const v=c.vars[i];km+=num(v.km)||0;if(v.up==null)ok=false;up+=v.up||0;down+=v.down||0;const p=v.prof||[];pr=pr.concat(p);
     if(p.length){mn=Math.min(mn,v.min!=null?v.min:Math.min(...p));mx=Math.max(mx,v.max!=null?v.max:Math.max(...p))}
@@ -778,19 +784,35 @@ function hdist(h,m){const d=((S.col.config.dist||{}).list||[]).find(x=>x.home===
 const allHomes=()=>[...new Set([...Object.keys(homeGeoMap()),...homes()])];
 
 /* ---------- karta trasy ---------- */
-function vRoute(c,cid,emb){
+const SNAMES=['Asfalt','Kostka / bruk','Utwardzona','Nieutwardzona','Nieznana'],RNAMES=['Ulica / droga lokalna','Droga rowerowa','Droga wojewódzka','Droga krajowa','Droga gruntowa / leśna','Ścieżka','Inne'];
+function cumKm(p){const o=[0];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;o.push(o[i-1]+12742*Math.asin(Math.sqrt(h)))}return o}
+function atKm(p,cum,k){if(!p.length)return null;const sc=cum[cum.length-1]?1:0;let i=1;while(i<cum.length-1&&cum[i]<k)i++;const a=p[i-1],b=p[i]||a,d=(cum[i]-cum[i-1])||1e-9,u=Math.max(0,Math.min(1,(k-cum[i-1])/d));return [a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]}
+/* postoje z wybranych odcinków: km od startu całej trasy */
+function rBrk(c,parts){let off=0;const o=[];parts.forEach(i=>{const v=c.vars[i];(v.brk||[]).forEach(b=>o.push({...b,km:(num(b.km)||0)+off,vi:i}));off+=num(v.km)||0});return o.sort((a,b)=>a.km-b.km)}
+const bufOf=(c,ride)=>c.buf!=null&&c.buf!==''?num(c.buf)||0:Math.round(ride*0.1/5)*5;
+function rideTab(c,cid,tot,start,v){const br=rBrk(c,rParts(c,selOf(cid)));const brT=br.reduce((a,b)=>a+(num(b.min)||0),0);const stops=br.length?brT:(num(c.stops)||0);const ride=tot.km/v*60,buf=bufOf(c,ride);
+  let t0=hm(start),acc=0,prev=0,rows='';const ck=m=>t0==null?'–':fHM(t0+Math.round(m));
+  rows+=`<tr><td>Start</td><td class="r">0</td><td class="r">${ck(0)}</td><td class="r"></td><td class="r"></td><td></td></tr>`;
+  br.forEach(b=>{acc+=(b.km-prev)/v*60;prev=b.km;const mm=num(b.min)||0;rows+=`<tr><td>${/obiad/i.test(b.n)?'🍽':'☕'} ${esc(b.n)}</td><td class="r">${fmt1(b.km)}</td><td class="r">${ck(acc)}</td><td class="r">${mm} min</td><td class="r">${ck(acc+mm)}</td><td class="mut" style="font-size:13px">${hhmm((b.km-(br[br.indexOf(b)-1]||{km:0}).km)/v*60)} jazdy od poprzedniego</td></tr>`;acc+=mm});
+  acc+=(tot.km-prev)/v*60;
+  rows+=`<tr><td><b>Meta</b></td><td class="r">${fmt1(tot.km)}</td><td class="r"><b>${ck(acc)}</b></td><td></td><td></td><td></td></tr>`;
+  return `<h3>Harmonogram jazdy przy ${v} km/h</h3><div class="scroll"><table><tr><th>Punkt</th><th class="r">km</th><th class="r">przyjazd</th><th class="r">postój</th><th class="r">odjazd</th><th></th></tr>${rows}</table></div>
+   <div class="kv" style="margin-top:6px"><div>Jazda</div><div>${hhmm(ride)}</div><div>Postoje</div><div>${stops} min${br.length?' ('+br.length+')':stops?' (łącznie, bez rozbicia)':''}</div><div>Bufor</div><div>${buf} min <span class="mut" style="font-size:13px">${c.buf!=null&&c.buf!==''?'(ustawiony w karcie)':'(10% czasu jazdy – zmienisz w edycji karty)'}</span></div><div><b>Razem</b></div><div><b>${hhmm(ride+stops+buf)}</b>${t0!=null?` → meta z buforem ok. <b>${ck(ride+stops+buf)}</b>`:''}</div></div>
+   ${br.length?'':'<p class="mut" style="font-size:13px">Brak rozpisanych postojów dla tego wariantu.'+(W()?' Dodasz je w edycji karty (km; minuty; nazwa).':'')+'</p>'}`}
+function trainPts(t){const o=[];(t&&t.trains||[]).forEach(g=>{const L=g.legs||[];if(!L.length)return;const back=/powr/.test(g.dir||'');const l=back?L[0]:L[L.length-1];const st=(l.stops||[]);const s=back?st[0]:st[st.length-1];if(s&&s.lat)o.push({ll:[s.lat,s.lng],n:(back?'Odjazd PKP: ':'Przyjazd PKP: ')+(back?l.from:l.to)+' '+(back?l.dep:l.arr)})});return o}
+function vRoute(c,cid,emb,trip){
   if(!c||c.busy)return '<p class="mut">Wczytuję kartę trasy…</p>';
   if(c.err)return `<p class="mut">Nie udało się wczytać karty trasy (${esc(c.err)}).</p>`;
   if(c.none)return '<p class="mut">Ta karta trasy nie istnieje (mogła zostać usunięta).</p>';
-  const s=selOf(cid),vs=c.vars||[],parts=rParts(c,s),tot=rSum(c,parts),v=VSP;
-  const cm=c.meets||[];const meet=s.meet||cm[0]||'';const stops=num(c.stops)||0;const start=s.start!=null?s.start:(c.start||'');const ride=tot.km/v*60;
+  const s=selOf(cid),vs=c.vars||[],parts=rParts(c,s),tot=rSum(c,parts),v=VSP;const hid=s.hid||{};const mm=s.mm||'v';
+  const cm=c.meets||[];const meet=s.meet||cm[0]||'';const brk0=rBrk(c,parts);const stops=brk0.length?brk0.reduce((a,b)=>a+(num(b.min)||0),0):(num(c.stops)||0);const start=s.start!=null?s.start:(c.start||'');const ride=tot.km/v*60;
   const th=`<th class="r">km</th><th class="r">↑ m</th><th class="r">asfalt</th><th class="r">czas ${v}</th>`;
-  const vrow=(x,i,key)=>`<tr class="clk${parts.includes(i)?' selr':''}" data-rp="${esc(cid)}|${key}|${i}"><td><span class="vdot" style="background:${esc(x.col||'#e4572e')}"></span>${esc(x.name)}</td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td class="r">${x.surf?x.surf.asf+'%':'–'}</td><td class="r">${hhmm(x.km/v*60)}</td></tr>`;
+  const vrow=(x,i,key)=>`<tr class="clk${parts.includes(i)?' selr':''}" data-rp="${esc(cid)}|${key}|${i}"><td><input type="checkbox" data-rvis="${esc(cid)}|${i}" title="pokaż na mapie" aria-label="pokaż na mapie" style="width:18px;min-height:18px;margin:0 6px 0 0;vertical-align:middle"${hid[i]?'':' checked'}><span class="vdot" style="background:${esc(x.col||'#e4572e')}"></span>${esc(x.name)}</td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td class="r">${x.surf?x.surf.asf+'%':'–'}</td><td class="r">${hhmm(x.km/v*60)}</td></tr>`;
   let vt='';
   if(c.opts&&c.opts.length)vt=`<table><tr><th>Wersja (kliknij)</th>${th}</tr>${c.opts.map((o,k)=>{const t=rSum(c,(o.parts||[]).filter(i=>vs[i]));return `<tr class="clk${(s.opt||0)===k?' selr':''}" data-rp="${esc(cid)}|opt|${k}"><td><span class="vdot" style="background:${esc((vs[(o.parts||[0])[0]]||{}).col||'#e4572e')}"></span>${esc(o.name)}</td><td class="r">${fmt1(t.km)}</td><td class="r">${t.up??'–'}</td><td class="r">${t.surf?t.surf.asf+'%':'–'}</td><td class="r">${hhmm(t.km/v*60)}</td></tr>`}).join('')}</table>`;
   else if(c.loop||vs.some(x=>x.dir==='powrót'))vt=`<table><tr><th>Tam (kliknij)</th>${th}</tr>${vs.map((x,i)=>x.dir!=='powrót'?vrow(x,i,'tam'):'').join('')}<tr><th>Powrót (kliknij)</th><th></th><th></th><th></th><th></th></tr>${vs.map((x,i)=>x.dir==='powrót'?vrow(x,i,'pow'):'').join('')}</table>`;
   else vt=`<table><tr><th>Wariant (kliknij)</th>${th}</tr>${vs.map((x,i)=>vrow(x,i,'v')).join('')}</table>`;
-  const tt=`<table><tr><th>V śr.</th>${SPEEDS.map(x=>`<th class="r">${x} km/h</th>`).join('')}</tr><tr><td>jazda</td>${SPEEDS.map(x=>`<td class="r${x===v?' selc':''}"><b>${hhmm(tot.km/x*60)}</b></td>`).join('')}</tr>${stops?`<tr><td>+ postoje ${stops} min</td>${SPEEDS.map(x=>`<td class="r">${hhmm(tot.km/x*60+stops)}</td>`).join('')}</tr>`:''}</table>`;
+  const tt=`<table><tr><th>V śr.</th>${SPEEDS.map(x=>`<th class="r">${x} km/h</th>`).join('')}</tr><tr><td>jazda</td>${SPEEDS.map(x=>`<td class="r${x===v?' selc':''}"><b>${hhmm(tot.km/x*60)}</b></td>`).join('')}</tr>${stops?`<tr><td>+ postoje ${stops} min</td>${SPEEDS.map(x=>`<td class="r">${hhmm(tot.km/x*60+stops)}</td>`).join('')}</tr>`:''}<tr><td>+ bufor</td>${SPEEDS.map(x=>{const b=bufOf(c,tot.km/x*60);return `<td class="r">${hhmm(tot.km/x*60+stops+b)}<div class="mut" style="font-size:12px">+${b} min</div></td>`}).join('')}</tr></table>`;
   let hh='';const HG=homeGeoMap(),MG=meetGeoMap();
   if(meet){const backPt=c.homeBack||'';const hs=allHomes();
     hh=`<h3 style="margin-top:0">Od domu do domu – zbiórka: ${cm.length>1?`<select data-rmeet="${esc(cid)}" style="width:auto">${cm.map(m=>`<option${m===meet?' selected':''}>${esc(m)}</option>`).join('')}</select>`:esc(meet)}</h3>
@@ -800,7 +822,12 @@ function vRoute(c,cid,emb){
     ${c.docHome?`<p class="mut" style="font-size:13px">Z rozpiski (dom–dom): ${c.docHome.map(x=>esc(x[0])+' '+esc(x[1])).join(' · ')}</p>`:''}`}
   const mid='rm_'+cid.replace(/[^\w]/g,'_');
   later(()=>{const m=baseMap(mid);if(!m)return;let bb=null;
-    vs.forEach((x,i)=>{const on=parts.includes(i);const pl=L.polyline(pdec(x.poly),{color:x.col||'#e4572e',weight:on?5:3,opacity:on?.95:.35}).addTo(m).bindTooltip(esc(x.name)+' – '+fmt1(x.km)+' km');pl.on('click',()=>pickPart(cid,i));if(on)bb=bb?bb.extend(pl.getBounds()):pl.getBounds()});
+    vs.forEach((x,i)=>{if(hid[i])return;const on=parts.includes(i);const P=pdec(x.poly);const sg=mm!=='v'&&on&&x.seg&&x.seg[mm];
+      if(sg){const nm=mm==='S'?SNAMES:RNAMES,col=mm==='S'?SCOL:RCOL;sg.forEach(([a,k],j)=>{const b=j+1<sg.length?sg[j+1][0]:P.length-1;const pl=L.polyline(P.slice(a,b+1),{color:col[nm[k]]||'#999',weight:6,opacity:.95}).addTo(m).bindTooltip(esc(nm[k]));pl.on('click',()=>pickPart(cid,i))});const g=L.polyline(P);bb=bb?bb.extend(g.getBounds()):g.getBounds();return}
+      const pl=L.polyline(P,{color:x.col||'#e4572e',weight:on?5:3,opacity:on?.95:.35}).addTo(m).bindTooltip(esc(x.name)+' – '+fmt1(x.km)+' km');pl.on('click',()=>pickPart(cid,i));if(on)bb=bb?bb.extend(pl.getBounds()):pl.getBounds()});
+    const ps=parts.filter(i=>!hid[i]&&vs[i]);if(ps.length){const P0=pdec(vs[ps[0]].poly),P1=pdec(vs[ps[ps.length-1]].poly);if(P0.length)mk(m,P0[0],'Start','start','Start: '+vs[ps[0]].name);if(P1.length)mk(m,P1[P1.length-1],'Meta','end','Meta')}
+    {let off=0;parts.forEach(i=>{const x=vs[i];if(hid[i]||!x)return;const P=pdec(x.poly),cu=cumKm(P),sc=(num(x.km)||cu[cu.length-1])/(cu[cu.length-1]||1);(x.brk||[]).forEach(b=>{const ll=b.lat?[b.lat,b.lng]:atKm(P,cu,(num(b.km)||0)/sc);if(ll)mk(m,ll,b.n,/obiad/i.test(b.n)?'food':'brk',b.n+' · km '+fmt1((num(b.km)||0)+off)+' · '+(num(b.min)||0)+' min')});off+=num(x.km)||0})}
+    trainPts(trip).forEach(q=>mk(m,q.ll,q.n.split(':')[0],'pkp',q.n));
     if(meet){allHomes().forEach(h=>{const l=eLine(h,meet);if(l)L.polyline(pdec(l.poly),{color:'#334155',weight:2,dashArray:'4 4',opacity:.7}).addTo(m);if(HG[h])mk(m,HG[h],h,'home',h+(homeWho(h)?' – '+homeWho(h):''))});if(MG[meet])mk(m,MG[meet],meet,'meet')}
     (c.pois||[]).forEach(p=>L.circleMarker([p.lat,p.lng],{radius:5,color:'#fff',weight:1.5,fillColor:'#0f766e',fillOpacity:1}).addTo(m).bindPopup('<b>'+esc(p.n)+'</b>'+(p.t?'<br><i>'+esc(p.t)+'</i>':'')+(p.d?'<br>'+esc(p.d):'')));
     if(bb)m.fitBounds(bb,{padding:[20,20]});else m.setView([52.4,16.9],9)});
@@ -809,7 +836,9 @@ function vRoute(c,cid,emb){
   const src=parts.length&&vs[parts[0]]?vs[parts[0]].elevSrc:'';
   return `${c.warn?`<div class="nb">${esc(c.warn)}</div>`:''}
   <div class="two"><div class="pnl"><div id="${mid}" class="bigmap"></div>
-   <p class="mut" style="font-size:13px;margin:6px 0 0">Kliknij wariant na mapie lub w tabeli. Zielone kropki: punkty z map. Przy oddaleniu domy i zbiórki to same ikonki, nazwy pojawiają się po przybliżeniu.</p>
+   <div class="row" style="margin:6px 0 0;gap:6px"><span class="mut" style="font-size:13px">Kolor trasy:</span>${[['v','warianty'],['S','nawierzchnia'],['R','typ drogi']].map(([k,l])=>`<button class="fchip${mm===k?' on':''}" data-rmm="${esc(cid)}|${k}">${l}</button>`).join('')}</div>
+   ${mm!=='v'?(parts.some(i=>vs[i]&&vs[i].seg)?`<div class="mleg">${(mm==='S'?SNAMES:RNAMES).map(n=>`<span><i style="background:${(mm==='S'?SCOL:RCOL)[n]}"></i>${esc(n)}</span>`).join('')}</div>`:'<p class="mut" style="font-size:13px">Ten wariant nie ma jeszcze danych o odcinkach – kliknij „Uzupełnij nawierzchnię i wysokości” w edycji karty.</p>'):''}
+   <p class="mut" style="font-size:13px;margin:6px 0 0">▶ start, 🏁 meta, ☕/🍽 postoje, 🚉 dworce. Haczykiem w tabeli wariantów włączasz i wyłączasz warianty na mapie. Kliknij wariant na mapie lub w tabeli. Zielone kropki: punkty z map. Przy oddaleniu domy i zbiórki to same ikonki, nazwy pojawiają się po przybliżeniu.</p>
    <h3>Wysokość</h3>${profSvg(tot)}${src?`<p class="mut" style="font-size:13px;margin:4px 0 0">Źródło: ${esc(src)}</p>`:''}${surfHtml(tot.surf,cid)}</div>
   <div class="pnl"><div class="kv"><div>Dystans</div><div><b>${fmt1(tot.km)} km</b></div><div>Przewyższenie</div><div>${tot.up!=null?'↑ '+tot.up+' m · ↓ '+tot.down+' m':'–'}</div>
     <div>Czas jazdy</div><div><b>${hhmm(ride)}</b> przy ${v} km/h${stops?` · z postojami (${stops} min): <b>${hhmm(ride+stops)}</b>`:''}</div>
@@ -817,6 +846,7 @@ function vRoute(c,cid,emb){
     ${c.back?`<div>Powrót</div><div>${esc(c.back)}</div>`:''}</div>
    <h3>Prędkość średnia</h3><div class="speed">${SPEEDS.map(x=>`<button class="fchip${x===v?' on':''}" data-vsp="${x}">${x}${x===20?' (zwykły)':x===26?' (szosa)':''}</button>`).join('')}</div>
    <h3>Warianty</h3><div class="scroll">${vt||'<p class="mut">Brak wariantów.</p>'}</div>
+   ${rideTab(c,cid,tot,start,v)}
    <h3>Czasy przy różnych prędkościach</h3><div class="scroll">${tt}</div>
    ${c.desc?`<h3>Opis</h3><div class="pre">${esc(c.desc)}</div>`:''}
    ${(c.links||[]).length?`<h3>Źródła</h3><div class="links">${c.links.map(([t2,u])=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(t2||u)} ↗</a>`:'').join('')}</div>`:''}
@@ -832,19 +862,19 @@ function routeEditor(c,cid){const op=S.rEd===cid;
   const f=(k,l,v,t)=>`<div${t==='area'?' class="wide"':''}><label>${l}</label>${t==='area'?`<textarea rows="4" data-rf="${esc(cid)}|${k}">${esc(v)}</textarea>`:`<input type="text" data-rf="${esc(cid)}|${k}" value="${esc(v)}">`}</div>`;
   const ml=meets().map(m=>m.name);
   return `<div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Edycja karty trasy</h3><span class="sp"></span><button data-red="">Zamknij edycję</button></div>
-  <div class="form" style="margin-top:8px">${f('title','Nazwa',c.title)}${f('sub','Podtytuł',c.sub)}${f('start','Start ze zbiórki (gg:mm)',c.start)}${f('stops','Postoje razem (min)',c.stops)}${f('back','Powrót',c.back)}
+  <div class="form" style="margin-top:8px">${f('title','Nazwa',c.title)}${f('sub','Podtytuł',c.sub)}${f('start','Start ze zbiórki (gg:mm)',c.start)}${f('stops','Postoje razem (min) – gdy brak rozpisanych',c.stops)}${f('buf','Bufor (min, puste = 10% jazdy)',c.buf)}${f('back','Powrót',c.back)}
    <div><label>Powrót do domu z (zbiórka/stacja)</label><select data-rf="${esc(cid)}|homeBack"><option value=""></option>${ml.map(m=>`<option${m===c.homeBack?' selected':''}>${esc(m)}</option>`).join('')}</select></div>
    <div class="wide"><label>Miejsca zbiórki (zaznacz)</label><div class="row">${ml.map(m=>`<label style="display:flex;gap:4px;align-items:center;color:inherit"><input type="checkbox" style="width:20px;min-height:20px" data-rmeets="${esc(cid)}|${esc(m)}"${(c.meets||[]).includes(m)?' checked':''}>${esc(m)}</label>`).join('')}</div></div>
    ${f('warn','Ostrzeżenie (żółta ramka)',c.warn,'area')}${f('desc','Opis',c.desc,'area')}
    ${f('planTxt','Plan dnia – każdy punkt w osobnej linii: godzina | opis',(c.plan||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}
    ${f('plan2Txt','Plan dnia – wersja 2 (opcjonalnie)',(c.plan2||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}
    ${f('linksTxt','Linki – każdy w osobnej linii: opis | adres',(c.links||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}</div>
-  <h3>Warianty</h3><div class="scroll"><table class="ed"><thead><tr><th>Nazwa</th><th>Kierunek</th><th class="r">km</th><th class="r">↑ m</th><th>Nawierzchnia</th><th></th></tr></thead><tbody>
-  ${(c.vars||[]).map((x,i)=>`<tr><td><input type="text" data-rv="${esc(cid)}|${i}|name" value="${esc(x.name)}"></td><td><select data-rv="${esc(cid)}|${i}|dir" style="width:auto"><option value=""></option>${['tam','powrót'].map(o=>`<option${x.dir===o?' selected':''}>${o}</option>`).join('')}</select></td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td>${x.surf?x.surf.asf+'% asfaltu':'<span class="mut">brak</span>'}</td><td><button class="x" data-rvdel="${esc(cid)}|${i}" aria-label="Usuń wariant">×</button></td></tr>`).join('')}</tbody></table></div>
+  <h3>Warianty</h3><div class="scroll"><table class="ed"><thead><tr><th>Nazwa</th><th>Kierunek</th><th class="r">km</th><th class="r">↑ m</th><th>Nawierzchnia</th><th>Postoje: km; min; nazwa (każdy w linii)</th><th></th></tr></thead><tbody>
+  ${(c.vars||[]).map((x,i)=>`<tr><td><input type="text" data-rv="${esc(cid)}|${i}|name" value="${esc(x.name)}"></td><td><select data-rv="${esc(cid)}|${i}|dir" style="width:auto"><option value=""></option>${['tam','powrót'].map(o=>`<option${x.dir===o?' selected':''}>${o}</option>`).join('')}</select></td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td>${x.surf?x.surf.asf+'% asfaltu':'<span class="mut">brak</span>'}${x.seg?'':' <span class="mut">(bez odcinków)</span>'}</td><td><textarea rows="2" data-rvb="${esc(cid)}|${i}" style="min-width:220px">${esc((x.brk||[]).map(b=>b.km+'; '+b.min+'; '+b.n).join('\n'))}</textarea></td><td><button class="x" data-rvdel="${esc(cid)}|${i}" aria-label="Usuń wariant">×</button></td></tr>`).join('')}</tbody></table></div>
   <div class="row" style="margin-top:8px"><input type="url" id="rimp" placeholder="link: Ride with GPS, komoot albo MapHub" style="flex:1;min-width:240px"><button data-rimp="${esc(cid)}">+ Dodaj warianty z linku</button><button data-renr="${esc(cid)}">Uzupełnij nawierzchnię i wysokości</button></div>
   <p class="mut" style="font-size:13px" id="rmsg">Nawierzchnię liczy OpenStreetMap, wysokości model terenu EU-DEM. Długa trasa: do minuty na wariant.</p></div>`}
 async function enrichRoute(cid){const c=RC[cid];if(!okCard(c))return;const vs=clone(c.vars||[]);let n=0;
-  for(let i=0;i<vs.length;i++){const x=vs[i];if(x.surf&&x.up!=null&&(x.prof||[]).length)continue;const msg=$('#rmsg');if(msg)msg.textContent='Liczę wariant '+(i+1)+' z '+vs.length+'…';
+  for(let i=0;i<vs.length;i++){const x=vs[i];if(x.surf&&x.seg&&x.up!=null&&(x.prof||[]).length)continue;const msg=$('#rmsg');if(msg)msg.textContent='Liczę wariant '+(i+1)+' z '+vs.length+'…';
     try{vs[i]={...x,...JSON.parse(await run('api_routeEnrich',S.code,JSON.stringify(x),0))};n++}catch(e){note('Wariant „'+x.name+'”: '+(e.message||e),'re')}}
   if(n){await saveRoute(cid,{vars:vs});syncIdea(cid)}const msg=$('#rmsg');if(msg)msg.textContent=n?'Gotowe: uzupełniono '+n+' wariant(y).':'Nic do uzupełnienia.'}
 /* skrót karty w banku pomysłów (mini mapa, km, przewyższenie, asfalt) */
@@ -945,19 +975,48 @@ function tOpis(t,p,id){const facts=[['Zbiórka',t.meet?t.meet+(t.startTime?', '+
   const adm=W()?`<div class="row" style="margin:8px 0">${t.route?(idea&&idea.route?`<button data-rrefresh="${esc(id)}">⟳ Odśwież z banku pomysłów</button>`:''):''}<select data-rpick="${esc(id)}" style="width:auto;max-width:360px" aria-label="Trasa z banku"><option value="">${t.route?'Zamień trasę na inną z banku…':'Wybierz trasę z banku pomysłów…'}</option>${withR.map(([k,x])=>`<option value="${esc(k)}">${esc(x.name||k)}</option>`).join('')}</select></div><p class="mut" style="font-size:13px">Wyjazd ma własną kopię karty trasy. Zmiany w banku nie nadpisują wyjazdu, dopóki nie klikniesz „Odśwież z banku”.</p>`:'';
   const top=`<div class="card"><div class="row" style="gap:6px 20px">${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')||'<span class="mut">Podstawowe dane ustawia admin w zakładce Plan.</span>'}</div>${t.desc?`<p class="pre" style="margin-bottom:0">${esc(t.desc)}</p>`:''}</div>${adm}`;
   if(!t.route)return top+(W()?'':'<p class="mut">Ten wyjazd nie ma jeszcze karty trasy.</p>');
-  return top+vRoute(getRoute(t.route),t.route,true)}
+  return top+vRoute(getRoute(t.route),t.route,true,t)}
 async function copyRouteTo(tid,iid){const x=S.col.ideas[iid];if(!x||!x.route)return;const dst='w_'+tid;try{await run('api_routeCopy',S.code,x.route,dst,'trips/'+tid);delete RC[dst];save('trips/'+tid,{route:dst,idea:iid});note('Skopiowano kartę trasy „'+(x.name||'')+'” do wyjazdu.','rc');setTimeout(()=>note('','rc'),5000)}catch(e){fail(e)}}
-/* pociągi */
+/* pociągi (v14): czas jazdy, szczegóły, alternatywy */
 const BK={from:'',to:'',date:'',time:'',busy:false,res:null,err:''};
+const TI={};
+const BKO={JP:['🍽','Wars (wagon gastronomiczny)'],TM:['☕','minibar z wózka'],QA:['🥤','automat z przekąskami'],FB:['🚲','przewóz rowerów – liczba miejsc ograniczona'],RE:['🎫','rezerwacja miejsc'],KL:['❄','klimatyzacja'],FA:['👪','wagon rodzinny'],'95':['♿','wagon z platformą'],WI:['📶','Wi-Fi']};
+const dIso=d=>{const m=String(d||'').match(/^(\d\d)\.(\d\d)\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:String(d||'')};
+const durM=(a,b)=>{const x=hm(a),y=hm(b);if(x==null||y==null)return null;let d=y-x;if(d<0)d+=1440;return d};
+const ICZ='https:\/\/www.intercity.pl/pl/site/dla-pasazera/informacje/pociagi-i-stacje/zestawienia-pociagow.html';
+function legDet(l){const st=l.stops||[];const o=l.opts||[];const ic=/^(IC|EIC|EIP|TLK|EC|EN)\b/.test(l.nr||'');
+  const s0=st[0]||{},s1=st[st.length-1]||{};
+  return `<div class="tdet">${o.length?`<div class="row" style="gap:6px;margin:4px 0">${o.map(c=>BKO[c]?`<span class="pill" title="${esc(BKO[c][1])}">${BKO[c][0]} ${esc(BKO[c][1])}</span>`:'').join('')}</div>`:''}
+   <div class="kv" style="margin:4px 0"><div>Wars</div><div>${o.length?(o.includes('JP')?'<b>tak</b>':'nie'+(o.includes('TM')?' (jest minibar)':'')):'brak danych'}</div><div>Rowery</div><div>${o.length?(o.includes('FB')?'<b>tak</b> – liczba miejsc ograniczona':'brak informacji o przewozie rowerów'):'brak danych'}</div>
+   <div>Peron odjazdu</div><div>${s0.pl?esc(s0.pl.replace('/',' · tor ')):'brak danych'}</div><div>Peron przyjazdu</div><div>${s1.pl?esc(s1.pl.replace('/',' · tor ')):'brak danych'}</div>
+   ${ic?`<div>Skład, wagon rowerowy</div><div>numer wagonu z rowerami i liczbę miejsc podaje <a href="${ICZ}" target="_blank" rel="noopener">zestawienie pociągów PKP Intercity ↗</a> (plik PDF dla stacji odjazdu, na bieżący okres rozkładu)</div>`:''}</div>
+   ${st.length?`<details><summary>Przystanki (${st.length})</summary><table><tr><th>Stacja</th><th class="r">przyjazd</th><th class="r">odjazd</th><th>peron</th></tr>${st.map(x=>`<tr><td>${esc(x.n)}</td><td class="r">${esc(x.a||'')}</td><td class="r">${esc(x.d||'')}</td><td>${esc(x.pl||'')}</td></tr>`).join('')}</table></details>`:''}</div>`}
+function legH(l,det){const d=l.dur||durM(l.dep,l.arr);
+  return `<div class="leg"><b>${esc(l.dep||'')}${l.arr?'–'+esc(l.arr):''}</b><div><span class="train">${esc(l.nr||'')}</span>${l.name&&l.name.trim()?'<i>'+esc(l.name.trim())+'</i> ':''}${esc(l.from||'')} → ${esc(l.to||'')}${d!=null?` <span class="pill">${hhmm(d)} h</span>`:''}<div class="mut" style="font-size:13px">${esc(l.date||'')}${l.note?' · '+esc(l.note):''}</div>${det?legDet(l):''}</div></div>`}
+function connH(c,det){const L=c.legs||[];let h='';L.forEach((l,i)=>{if(i){const w=durM(L[i-1].arr,l.dep);h+=`<div class="mut" style="font-size:13px;margin:2px 0 2px 70px">↳ przesiadka w ${esc(l.from)}${w!=null?': '+w+' min':''}</div>`}h+=legH(l,det)});return h}
+const connTot=c=>{const L=c.legs||[];return L.length?durM(L[0].dep,L[L.length-1].arr):null};
+function tiKey(id,i){return id+'|'+i}
+async function loadTI(id,i){const t=S.col.trips[id],g=(t.trains||[])[i];if(!g||!(g.legs||[]).length)return;const L=g.legs,k=tiKey(id,i);
+  TI[k]={busy:1};render();try{TI[k]=JSON.parse(await run('api_trainInfo',L[0].from,L[L.length-1].to,dIso(L[0].date)||t.start,L[0].dep,(L[0].nr||'').replace(/\D/g,'')?L[0].nr:''))}catch(e){TI[k]={err:String(e.message||e)}}render()}
+function tiH(id,i){const k=tiKey(id,i),r=TI[k];if(!r)return '';if(r.busy)return '<p class="mut">Pobieram z rozkładu Bilkom…</p>';if(r.err)return `<p class="mut">Nie udało się pobrać szczegółów (${esc(r.err)}).</p>`;
+  const L=r.list||[];if(!L.length)return '<p class="mut">Bilkom nie zwrócił połączeń na ten dzień.</p>';
+  const me=r.at>=0?L[r.at]:null;
+  return `<div class="tinfo">${r.ref?`<div class="nb">Na dzień wyjazdu Bilkom nie ma jeszcze rozkładu – pokazuję ten sam dzień tygodnia: ${esc(fmtD(r.ref))}.</div>`:''}
+   ${me?`<h4 style="margin:6px 0">Szczegóły (wg Bilkom${r.ref?'':' na dzień wyjazdu'})</h4>${connH(me,true)}<p class="mut" style="font-size:13px">Cała podróż: <b>${hhmm(connTot(me))} h</b>${me.ch?' · przesiadki: '+me.ch:''}</p>`:'<p class="mut">Nie znalazłem w rozkładzie dokładnie tego pociągu. Poniżej połączenia z tej godziny.</p>'}
+   <h4 style="margin:10px 0 4px">Połączenia alternatywne</h4>${L.map((c,j)=>j===r.at?'':`<div class="alt"><div class="row"><b>${esc(c.dep)} → ${esc(c.arr)}</b><span class="mut">${hhmm(connTot(c))} h · przesiadki: ${c.ch} · ${j<r.at?'wcześniej':'później'}</span><span class="sp"></span>${W()?`<button data-trrep="${esc(i)}|${j}">zamień na to</button>`:''}</div>${connH(c,false)}<details><summary>szczegóły</summary>${connH(c,true)}</details></div>`).join('')}
+   ${url(r.url)?`<p style="margin:6px 0 0"><a href="${esc(r.url)}" target="_blank" rel="noopener">pełne wyniki w Bilkom ↗</a></p>`:''}</div>`}
 function tKolej(t,p,id){const tr=t.trains||[];
-  const legH=l=>`<div class="leg"><b>${esc(l.dep||'')}${l.arr?'–'+esc(l.arr):''}</b><div><span class="train">${esc(l.nr||'')}</span>${esc(l.from||'')} → ${esc(l.to||'')}<div class="mut" style="font-size:13px">${esc(l.date||'')}${l.note?' · '+esc(l.note):''}</div></div></div>`;
-  const list=tr.length?tr.map((g,i)=>`<div class="card" style="margin-bottom:10px"><div class="row">${W()?`<select data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="dir" data-t="sel" style="width:auto;min-height:32px">${['tam','powrót','na miejscu','opcja'].map(o=>`<option${(g.dir||'tam')===o?' selected':''}>${o}</option>`).join('')}</select>`:`<b>${esc(g.dir||'tam')}</b>`}<span class="sp"></span>${url(g.link)?`<a href="${esc(url(g.link))}" target="_blank" rel="noopener">otwórz w Bilkom ↗</a>`:''}${W()?`<button class="x" data-trdel="${i}" aria-label="Usuń połączenie">×</button>`:''}</div>${(g.legs||[]).map(legH).join('')}${W()?`<input type="text" data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="note" data-t="text" value="${esc(g.note||'')}" placeholder="uwagi (bilety, rowery, kto kupuje)" style="margin-top:6px">`:g.note?`<p class="mut" style="margin:4px 0 0">${esc(g.note)}</p>`:''}</div>`).join(''):'<p class="mut">Brak dodanych połączeń.</p>';
+  const list=tr.length?tr.map((g,i)=>{const L=g.legs||[],tot=L.length?durM(L[0].dep,L[L.length-1].arr):null,k=tiKey(id,i),has=L.some(l=>l.stops);
+    return `<div class="card" style="margin-bottom:10px"><div class="row">${W()?`<select data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="dir" data-t="sel" style="width:auto;min-height:32px">${['tam','powrót','na miejscu','opcja'].map(o=>`<option${(g.dir||'tam')===o?' selected':''}>${o}</option>`).join('')}</select>`:`<b>${esc(g.dir||'tam')}</b>`}${tot!=null?`<span class="pill">podróż ${hhmm(tot)} h</span>`:''}<span class="sp"></span>${url(g.link)?`<a href="${esc(url(g.link))}" target="_blank" rel="noopener">otwórz w Bilkom ↗</a>`:''}${W()?`<button class="x" data-trdel="${i}" aria-label="Usuń połączenie">×</button>`:''}</div>
+    ${connH(g,has&&!TI[k])}
+    ${L.length?`<button data-trinfo="${i}" style="margin-top:6px">${TI[k]&&!TI[k].busy?'Zwiń szczegóły':'Szczegóły: przystanki, perony, Wars, rowery + 1 wcześniej i 2 później'}</button>`:''}${tiH(id,i)}
+    ${W()?`<input type="text" data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="note" data-t="text" value="${esc(g.note||'')}" placeholder="uwagi (bilety, rowery, kto kupuje)" style="margin-top:6px">`:g.note?`<p class="mut" style="margin:4px 0 0">${esc(g.note)}</p>`:''}</div>`}).join(''):'<p class="mut">Brak dodanych połączeń.</p>';
   if(!BK.date)BK.date=t.start||'';
-  const res=BK.res?(BK.res.list||[]).map((c,k)=>`<div class="card" style="margin-top:8px"><div class="row"><b>${esc(c.dep)} → ${esc(c.arr)}</b><span class="mut">${esc(c.date)} · przesiadki: ${c.ch}</span><span class="sp"></span>${W()?`<button data-tradd="${k}">+ dodaj do wyjazdu</button>`:''}</div>${c.legs.map(legH).join('')}</div>`).join('')||'<p class="mut">Brak połączeń w tym czasie.</p>':'';
-  return `<div class="cols"><div><h3 style="margin-top:0">Połączenia wyjazdu</h3>${W()?`<div class="row" style="margin-bottom:8px"><input type="url" id="bkl" placeholder="wklej link z Bilkom (koszyk z pociągami)" style="flex:1;min-width:220px"><button class="pri" data-bklink="1">Dodaj</button></div><p class="mut" style="font-size:13px">Po wklejeniu linku apka sama pobiera z rozkładu godziny odjazdu i przyjazdu oraz numery pociągów.</p>`:''}${list}</div>
+  const res=BK.res?(BK.res.list||[]).map((c,k)=>`<div class="card" style="margin-top:8px"><div class="row"><b>${esc(c.dep)} → ${esc(c.arr)}</b><span class="mut">${esc(c.date)} · ${hhmm(connTot(c))} h · przesiadki: ${c.ch}</span><span class="sp"></span>${W()?`<button data-tradd="${k}">+ dodaj do wyjazdu</button>`:''}</div>${connH(c,false)}<details><summary>szczegóły</summary>${connH(c,true)}</details></div>`).join('')||'<p class="mut">Brak połączeń w tym czasie.</p>':'';
+  return `<div class="cols"><div><h3 style="margin-top:0">Połączenia wyjazdu</h3>${W()?`<div class="row" style="margin-bottom:8px"><input type="url" id="bkl" placeholder="wklej link z Bilkom (koszyk z pociągami)" style="flex:1;min-width:220px"><button class="pri" data-bklink="1">Dodaj</button></div><p class="mut" style="font-size:13px">Po wklejeniu linku apka sama pobiera z rozkładu godziny, numery pociągów, przystanki i perony.</p>`:''}${list}</div>
   <div><h3 style="margin-top:0">Szukaj najbliższych połączeń</h3><div class="form"><div><label>Skąd</label><input type="text" id="bkf" value="${esc(BK.from)}" placeholder="np. Poznań Główny"></div><div><label>Dokąd</label><input type="text" id="bkt" value="${esc(BK.to)}" placeholder="np. Wolsztyn"></div><div><label>Dzień</label><input type="date" id="bkd" value="${esc(BK.date)}"></div><div><label>Od godziny</label><input type="time" id="bkh" value="${esc(BK.time||'08:00')}"></div></div>
    <div class="row" style="margin-top:8px"><button class="pri" data-bksearch="1"${BK.busy?' disabled':''}>${BK.busy?'Szukam…':'Szukaj w rozkładzie'}</button>${BK.res&&url(BK.res.url)?`<a href="${esc(BK.res.url)}" target="_blank" rel="noopener">wyniki w Bilkom ↗</a>`:''}</div>
-   ${BK.err?`<p class="mut">${esc(BK.err)}</p>`:''}${res}<p class="mut" style="font-size:13px">Rozkład z Bilkom (PKP). Ceny i miejsca na rowery sprawdzisz w Bilkom.</p></div></div>`}
+   ${BK.err?`<p class="mut">${esc(BK.err)}</p>`:''}${res}<p class="mut" style="font-size:13px">Rozkład, perony i udogodnienia z Bilkom (PKP). Ceny sprawdzisz w Bilkom. Rozkład może się zmienić – sprawdź przed zakupem biletów.</p></div></div>`}
 /* zdjęcia: galeria nad listą plików; dokumenty Google z podglądem */
 function gPrev(u){u=url(u);if(!u)return '';let m=u.match(/docs\.google\.com[/](document|spreadsheets|presentation)[/]d[/]([\w-]+)/);if(m)return 'https:\/\/docs.google.com/'+m[1]+'/d/'+m[2]+'/preview';
   m=u.match(/drive\.google\.com[/]file[/]d[/]([\w-]+)/)||u.match(/drive\.google\.com[/]open\?id=([\w-]+)/);if(m)return 'https:\/\/drive.google.com/file/d/'+m[1]+'/preview';return ''}
@@ -981,6 +1040,32 @@ async function importPlan(id,rows,src){const t=S.col.trips[id];const sc=rowsToSc
   const cur=t.schedule||[];const rep=cur.length?await ask('Znalazłem '+sc.length+' wierszy w '+src+'. Zastąpić nimi obecną rozpiskę ('+cur.length+' wierszy)? „Anuluj” = dopisz na końcu.'):true;
   save('trips/'+id,{schedule:rep?sc:[...clone(cur),...sc]});note('Wczytano '+sc.length+' wierszy rozpiski z '+src+'. Sprawdź daty i godziny.','ip');setTimeout(()=>note('','ip'),8000)}
 const planTools=id=>W()?`<div class="card" style="margin-top:14px"><b>Import rozpiski</b> <span class="mut">(kolumny: dzień, godzina od, godzina do, co, uwagi – w dowolnej kolejności, apka sama rozpozna daty i godziny)</span><div class="row" style="margin-top:6px"><label class="btnl">⬆ Z pliku Excel / CSV<input type="file" data-xls="${esc(id)}" accept=".xlsx,.xls,.csv,.ods" hidden></label><input type="url" id="gsl" placeholder="link do Arkusza Google" style="flex:1;min-width:220px"><button data-gsimp="${esc(id)}">Z Arkusza Google</button></div></div>`:'';
+/* v14: wyjazd z domu – każdy uczestnik osobno */
+function homeStarts(t,id){const tr=(t.trains||[]).find(g=>!/powr|miejsc|opcja/.test(g.dir||'tam'))||null;const l0=tr&&(tr.legs||[])[0];
+  const MS=meets().map(m=>m.name);let meet=t.meet||'',at=t.startTime||'',why='';
+  if(l0){const fw=String(l0.from||'').split(/[ .-]/)[0].toLowerCase();if(!meet||!MS.includes(meet))meet=MS.find(m=>m.toLowerCase().startsWith(fw))||meet;const dep=hm(l0.dep);if(dep!=null){at=fHM(dep-15);why=`pociąg ${esc(l0.nr||'')} o ${esc(l0.dep)} z ${esc(l0.from)} – na dworcu 15 min wcześniej (peron, rowery)`}}
+  else if(at)why=`start ze zbiórki o ${esc(at)}`;
+  if(!meet||!at)return `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Wyjazd z domu – każdy osobno</h3><p class="mut">Brak ${!meet?'miejsca zbiórki':'godziny startu'} – ${W()?'ustaw je w Podstawach (Start i Miejsce zbiórki) albo dodaj pociąg „tam”.':'admin jeszcze ich nie ustawił.'}</p></div>`;
+  const v=votes(id);let who=[...new Set([...(t.crew||[]),...Object.keys(v).filter(n=>v[n]==='yes'||v[n]==='maybe')])];const all=!who.length;if(all)who=people();
+  const P=plist();
+  const rows=who.map(n=>{const p=P.find(x=>x.name===n)||{};const h=p.home;const d=h?hdist(h,meet):null;const t0=hm(at);
+    return `<tr><td><b>${esc(n)}</b>${v[n]==='maybe'?' <span class="mut">(może)</span>':''}</td><td>${esc(h||'brak adresu')}</td><td class="r">${d?fmt1(d.km)+(d.src==='OSM'?'*':''):'–'}</td><td class="r"><b>${d&&t0!=null?fHM(t0-d.min):'–'}</b><div class="mut" style="font-size:12px">${d?hhmm(d.min)+' jazdy':''}</div></td><td class="r"><b>${d&&t0!=null?fHM(t0-d.km/26*60):'–'}</b><div class="mut" style="font-size:12px">${d?hhmm(d.km/26*60)+' jazdy':''}</div></td></tr>`}).join('');
+  return `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Wyjazd z domu – każdy osobno</h3><p style="margin:4px 0">Cel: <b>${esc(meet)}</b> na <b>${esc(at)}</b> <span class="mut">(${why})</span></p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Kto</th><th>Dom</th><th class="r">km</th><th class="r">wyjazd – rower zwykły (20 km/h)</th><th class="r">wyjazd – szosa (26 km/h)</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="mut" style="font-size:13px">${all?'Nikt jeszcze się nie zadeklarował, więc pokazuję wszystkich z ekipy. ':''}Kilometry i czas z tabeli Dojazdy (ok. 20 km/h); * brak w tabeli – trasa rowerowa OpenStreetMap. Szosa: 26 km/h. Lista uwzględnia osoby z „jadę” i „może”.</p></div>`}
+/* v14: Route Story – mapa wszystkich odbytych wyjazdów z przełącznikami */
+const SM={off:lsGet('dw-smoff')||{}};
+const SMC=['#e4572e','#2e86ab','#7fb800','#9b5de5','#f18f01','#00a6a6','#c81d77','#545454','#ffb400','#3a86ff','#8338ec','#06d6a0','#ef476f','#118ab2'];
+function storyMap(ts){const R=ts.filter(t=>t.route);if(!R.length)return '';
+  const cards=R.map(t=>({t,c:SM.off[t.id]?null:getRoute(t.route)}));const busy=cards.filter(x=>x.c&&!okCard(x.c)&&x.c.busy).length;
+  later(()=>{const m=baseMap('storymap',{scrollWheelZoom:false});if(!m)return;let bb=null;
+    cards.forEach(({t,c},k)=>{if(!okCard(c))return;const col=SMC[k%SMC.length];(c.vars||[]).forEach(v=>{const pl=L.polyline(pdec(v.poly),{color:col,weight:4,opacity:.9}).addTo(m).bindPopup(`<b>${esc(t.title)}</b><br>${esc(range(t))}<br>${esc(v.name)} – ${fmt1(v.km)} km`);bb=bb?bb.extend(pl.getBounds()):pl.getBounds()})});
+    const fit=()=>{m.invalidateSize();if(bb)m.fitBounds(bb,{padding:[20,20]});else m.setView([52.4,16.9],6)};fit();setTimeout(fit,300)});
+  const yrs=[...new Set(R.map(t=>t.start.slice(0,4)))];
+  return `<div class="pnl" style="margin:12px 0"><div class="row"><h3 style="margin:0">Mapa wyjazdów</h3><span class="sp"></span><button data-small="1">wszystkie</button><button data-small="0">żadne</button></div>
+   <div id="storymap" class="bigmap" style="margin-top:8px"></div>${busy?`<p class="mut" style="font-size:13px">Wczytuję trasy… (${busy})</p>`:''}
+   <div class="smlist">${yrs.map(y=>`<div><b>${y}</b>${R.filter(t=>t.start.slice(0,4)===y).map(t=>{const k=R.indexOf(t);return `<label><input type="checkbox" data-smt="${esc(t.id)}"${SM.off[t.id]?'':' checked'}><span class="vdot" style="background:${SMC[k%SMC.length]}"></span>${esc(t.title)} <span class="mut">${esc(fmtD(t.start))}</span></label>`}).join('')}</div>`).join('')}</div>
+   <p class="mut" style="font-size:13px">Ślady z MapHub i Stravy. Zaznacz wyjazdy, które chcesz widzieć na mapie.</p></div>`}
 
 /* ---------- render ---------- */
 let pending=false;
@@ -1062,7 +1147,7 @@ app.addEventListener('click',async e=>{
 /* ---------- zdarzenia v13 ---------- */
 function setIdea(id,patch){save('ideas/'+id,patch)}
 app.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-iopen],[data-ia],[data-if2],[data-imode],[data-isort],[data-itrash],[data-newroute],[data-nrgo],[data-rp],[data-vsp],[data-red],[data-rvdel],[data-rimp],[data-renr],[data-cmeet],[data-cv],[data-cpair],[data-rrefresh],[data-bklink],[data-bksearch],[data-tradd],[data-trdel],[data-gadd],[data-gdel],[data-gprev],[data-lb],[data-lbx],[data-gsimp]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-iopen],[data-ia],[data-if2],[data-imode],[data-isort],[data-itrash],[data-newroute],[data-nrgo],[data-rp],[data-vsp],[data-red],[data-rvdel],[data-rimp],[data-renr],[data-cmeet],[data-cv],[data-cpair],[data-rrefresh],[data-bklink],[data-bksearch],[data-tradd],[data-trdel],[data-trinfo],[data-trrep],[data-rmm],[data-rvis],[data-small],[data-smt],[data-gadd],[data-gdel],[data-gprev],[data-lb],[data-lbx],[data-gsimp]');if(!t)return;const d=t.dataset;
   if(d.iopen!==undefined){if(e.target.closest('.acts,.acts2'))return;const x=S.col.ideas[d.iopen];if(!x)return;if(x.route)go('r-'+d.iopen);else{S.ideaOpen=d.iopen;render()}return}
   if(d.ia){e.stopPropagation();if(!ADM())return;const id=d.id,x=S.col.ideas[id];if(!x)return;
     if(d.ia==='arch')setIdea(id,{stan:'arch'});else if(d.ia==='unarch'||d.ia==='restore')setIdea(id,{stan:''});else if(d.ia==='trash')setIdea(id,{stan:'trash'});
@@ -1084,8 +1169,14 @@ app.addEventListener('click',async e=>{
   if(d.gprev){S.gprev=S.gprev===+d.gprev?null:+d.gprev;render();return}
   if(d.bksearch){BK.from=$('#bkf').value.trim();BK.to=$('#bkt').value.trim();BK.date=$('#bkd').value;BK.time=$('#bkh').value||'08:00';if(!BK.from||!BK.to||!BK.date){BK.err='Wpisz stację początkową, końcową i dzień.';render();return}
     BK.busy=true;BK.err='';BK.res=null;render();try{BK.res=JSON.parse(await run('api_bilkomSearch',BK.from,BK.to,BK.date,BK.time))}catch(err){BK.err='Nie udało się: '+(err.message||err)}BK.busy=false;render();return}
+  if(d.small!==undefined){const ts=trips().filter(t=>t.route);SM.off={};if(d.small==='0')ts.forEach(t=>SM.off[t.id]=1);lsSet('dw-smoff',SM.off);render();return}
+  if(d.smt){SM.off={...SM.off};if(SM.off[d.smt])delete SM.off[d.smt];else SM.off[d.smt]=1;lsSet('dw-smoff',SM.off);render();return}
+  if(d.rmm){const [cid,k]=d.rmm.split('|');selOf(cid).mm=k;render();return}
+  if(d.rvis){const [cid,i]=d.rvis.split('|');const s=selOf(cid);s.hid={...(s.hid||{})};s.hid[i]=!s.hid[i];render();return}
+  if(d.trinfo){const id0=S.view.slice(2),k=tiKey(id0,+d.trinfo);if(TI[k]&&!TI[k].busy){delete TI[k];render()}else loadTI(id0,+d.trinfo);return}
   const id=S.view.slice(2),tr=S.col.trips[id];
   if(!W())return;
+  if(d.trrep){const [i,j]=d.trrep.split('|').map(Number),k=tiKey(id,i),c=TI[k]&&TI[k].list&&TI[k].list[j];if(!c||!tr)return;const arr=clone(tr.trains||[]);arr[i]={...arr[i],legs:c.legs.map(l=>({...l})),note:arr[i].note||''};delete TI[k];save('trips/'+id,{trains:arr});return}
   if(d.rvdel){const [cid,i]=d.rvdel.split('|');const c=RC[cid];if(!okCard(c))return;if(!(await ask('Usunąć wariant „'+c.vars[+i].name+'”?')))return;const vs=clone(c.vars);vs.splice(+i,1);saveRoute(cid,{vars:vs,opts:null});selOf(cid).v=0;return}
   if(d.rimp){const cid=d.rimp,u=$('#rimp').value.trim(),msg=$('#rmsg');if(!url(u)){msg.textContent='Wklej pełny link.';return}t.disabled=true;msg.textContent='Pobieram…';
     try{const n=JSON.parse(await run('api_importRoute',S.code,u));const c=RC[cid];const vs=[...clone(c.vars||[]),...(n.vars||[]).map((x,k)=>({...x,col:['#e4572e','#2e86ab','#7fb800','#9b5de5','#f18f01','#00a6a6','#c81d77','#545454','#ffb400'][((c.vars||[]).length+k)%9]}))];
@@ -1110,8 +1201,9 @@ app.addEventListener('change',async e=>{const el=e.target,d=el.dataset;
   if(!W())return;
   if(d.rbike){saveRoute(d.rbike,{bike:el.value});syncIdea(d.rbike);return}
   if(d.rf){const i=d.rf.indexOf('|'),cid=d.rf.slice(0,i),k=d.rf.slice(i+1);const v=el.value;
-    const patch=k==='planTxt'?{plan:txtPairs(v)}:k==='plan2Txt'?{plan2:txtPairs(v)}:k==='linksTxt'?{links:txtLinks(v)}:k==='stops'?{stops:num(v)}:{[k]:v};saveRoute(cid,patch);return}
+    const patch=k==='planTxt'?{plan:txtPairs(v)}:k==='plan2Txt'?{plan2:txtPairs(v)}:k==='linksTxt'?{links:txtLinks(v)}:k==='stops'?{stops:num(v)}:k==='buf'?{buf:v===''?null:num(v)}:{[k]:v};saveRoute(cid,patch);return}
   if(d.rmeets){const [cid,m]=d.rmeets.split('|');const c=RC[cid];let a=[...(c.meets||[])];if(el.checked){if(!a.includes(m))a.push(m)}else a=a.filter(x=>x!==m);saveRoute(cid,{meets:a});return}
+  if(d.rvb){const [cid,i]=d.rvb.split('|');const c=RC[cid];const vs=clone(c.vars);vs[+i].brk=String(el.value).split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(a=>a.length>=3&&num(a[0])!=null).map(a=>({km:num(a[0]),min:num(a[1])||0,n:a.slice(2).join('; ')}));saveRoute(cid,{vars:vs});return}
   if(d.rv){const [cid,i,k]=d.rv.split('|');const c=RC[cid];const vs=clone(c.vars);vs[+i][k]=el.value;saveRoute(cid,{vars:vs});return}
   if(d.rpick){const v=el.value;if(!v)return;const tid=d.rpick;if(S.col.trips[tid].route&&!(await ask('Zastąpić obecną kartę trasy wyjazdu?'))){el.value='';return}copyRouteTo(tid,v);return}
   if(d.stage){const id=S.view.slice(2),t=S.col.trips[id];save('trips/'+id,{stages:{...(t.stages||{}),[d.stage]:el.checked}});return}
