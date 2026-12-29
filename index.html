@@ -160,12 +160,64 @@ table.stack tr{border-bottom:1px solid var(--line)}
 tr.base td{font-weight:700;background:var(--soft)}
 .upl{border:2px dashed var(--line);border-radius:10px;padding:12px;margin:8px 0}
 .upl input[type=file]{border:0;padding:0;min-height:0}
+/* ---------- v13: logo, karty tras, bank pomysłów, mapy ---------- */
+.brand{display:flex;align-items:center;gap:14px}.logo{height:62px;width:auto;border-radius:10px;background:#fff;padding:3px;display:block}
+.whob{font-size:15px;font-weight:600}.whob .adm{background:#fde68a;color:#78350f;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:4px}.mut2{opacity:.75;font-weight:400}
+@media(max-width:600px){.logo{height:42px}.brand{gap:8px}}
+.nb{background:var(--hol);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.pnl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.two>*{min-width:0}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.bigmap{height:440px;border-radius:10px;z-index:0}@media(max-width:600px){.bigmap{height:320px}}
+.bar2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.bar2 .lab{font-size:13px;color:var(--mut);min-width:78px}
+button.fchip{border-radius:99px;padding:4px 12px;min-height:34px;font-size:14px}button.fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.icard{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .12s}
+.icard:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}.icard.arch{opacity:.7}
+.mini{height:150px;background:linear-gradient(135deg,#e7e2d6,#d9d2c2);position:relative}
+.mini .none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#857e70;font-size:13px;text-align:center;padding:10px}
+.mini .tag{position:absolute;left:8px;top:8px;z-index:500;background:rgba(31,25,21,.85);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.mini .star{position:absolute;right:8px;top:8px;z-index:500;background:var(--acc);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}.cb .t{font-weight:650;font-size:16px}.cb .s{color:var(--mut);font-size:13px}
+.stats{display:flex;gap:12px;font-size:13px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line);flex-wrap:wrap}.stats b{font-size:15px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap;border:1px solid var(--line)}
+.pill.Przejechane{background:#dcfce7;color:#166534}.pill.Zaplanowana,.pill.Zaplanowane{background:#dbeafe;color:#1e40af}
+.bk{font-size:11px;padding:2px 8px;border-radius:99px;white-space:nowrap;font-weight:600}
+.bk-Szosa{background:#e0e7ff;color:#3730a3}.bk-MTB{background:#fee2e2;color:#991b1b}.bk-Gravel{background:#fef3c7;color:#92400e}
+.acts{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:600}
+.acts button,.acts2 button{font-size:12px;min-height:28px;padding:2px 7px}.acts2{white-space:nowrap}
+tr.clk{cursor:pointer}tr.selr td{background:var(--hol)}td.selc,.selc{background:var(--hol)}
+th.sort{cursor:pointer}
+.vdot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;align-items:center}.kv>div:nth-child(odd){color:var(--mut)}
+.plan2{list-style:none;padding:0;margin:0}.plan2 li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}.plan2 li b{font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:4px;flex-wrap:wrap}.links a{display:block;padding:3px 0}
+.prof{width:100%;height:auto;display:block}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}.pstats b{display:block;font-size:19px}.pstats span{font-size:12px;color:var(--mut)}
+.sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 10px;background:var(--soft)}.sbar div{height:100%}
+.sleg{display:grid;grid-template-columns:14px 1fr auto;gap:6px 8px;font-size:14px;align-items:center}.sleg i{width:12px;height:12px;border-radius:3px;display:block}.sleg span:last-child{color:var(--mut);text-align:right}
+.mtx td,.mtx th{text-align:center}.mtx td{cursor:pointer}.mtx td.d{background:var(--soft);cursor:default}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gal figure{margin:0;cursor:pointer}.gal img{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}.gal figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.lbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer}.lbox img{max-width:100%;max-height:100%;border-radius:8px}
+.doc{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.doc .ic{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--soft)}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}.leg b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.train{display:inline-block;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;border-radius:4px;padding:1px 6px;margin-right:6px}
+.tabs button.lock{opacity:.6}.stg{margin:10px 0 0;padding:10px 14px}
+label.btnl{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+.leaflet-div-icon{background:none;border:0}
+.mk{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mk i{font-style:normal;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:#fff;border:2px solid var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mk.m i{border-color:#1d4ed8;background:#1d4ed8}.mk.m.off i{border-color:#94a3b8;background:#94a3b8}
+.mk b{display:none;font-size:11px;background:rgba(255,255,255,.92);color:#111;padding:1px 6px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.zin .mk b{display:inline}
+.ov{z-index:2000}
+
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band">
   <div class="hd">
-    <div><h1>Dzikie Wieprze – sezon</h1><small>Kalendarz wyjazdów, bank pomysłów i planer wyjazdu</small></div>
-    <div class="me"><label for="me">Jestem:</label><select id="me"><option value="">– wybierz –</option></select><button id="edit" class="hb">Tryb edycji</button><button id="more" class="hb" title="Linki, apka, powiadomienia" aria-label="Więcej">☰</button></div>
+    <div class="brand"><img src="data:image/jpeg;base64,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" alt="Dzikie Wieprze" class="logo"><div><h1>Dzikie Wieprze – sezon</h1><small>Kalendarz wyjazdów, bank pomysłów i planer wyjazdu</small></div></div>
+    <div class="me"><span id="who" class="whob"></span><button id="more" class="hb" title="Linki, apka, powiadomienia" aria-label="Więcej">☰</button></div>
   </div>
   <nav id="nav">
     <a href="#" data-v="kalendarz">Kalendarz</a>
@@ -176,8 +228,7 @@ tr.base td{font-weight:700;background:var(--soft)}
 </header>
 <div id="note"></div>
 <main class="band" id="app"><p class="mut">Wczytywanie danych…</p></main>
-<footer class="band"><div style="max-width:1240px;margin:auto">Dane są zapisywane w Arkuszu Google od razu po zmianie pola; zmiany innych osób pojawiają się po odświeżeniu lub automatycznie co minutę. Deklaracje „jadę / może / nie” i ekwipunek może zmieniać każdy, wyjazdy i pomysły tylko osoba z kodem edytora. Plik .ics można zaimportować do Kalendarza Google (Ustawienia → Importuj i eksportuj). Automatyczna synchronizacja z Kalendarzem Google to etap 2.</div></footer>
-<div id="dlgC" class="dlg" role="dialog" aria-modal="true"><form class="card" id="codeF"><p><b>Tryb edycji</b><br><span class="mut">Wpisz kod edytora. Kody są w arkuszu, w zakładce „Edytorzy”.</span></p><input id="code" type="password" autocomplete="off" aria-label="Kod edytora"><p id="codeErr" class="mut"></p><div class="row"><span class="sp"></span><button type="button" id="codeN">Anuluj</button><button class="pri" type="submit">Wejdź</button></div></form></div>
+<footer class="band"><div style="max-width:1240px;margin:auto">Dane są zapisywane w Arkuszu Google od razu po zmianie pola; zmiany innych osób pojawiają się po odświeżeniu lub automatycznie co minutę. Każdy wchodzi przez swój osobisty link: zmienia swoje deklaracje „jadę / może / nie”, swój ekwipunek i swoje pomysły. Resztę edytuje admin. Plik .ics można zaimportować do Kalendarza Google (Ustawienia → Importuj i eksportuj). Automatyczna synchronizacja z Kalendarzem Google to etap 2.</div></footer>
 <div id="dlgM" class="dlg" role="dialog" aria-modal="true"><div class="card wide" id="moreC"></div></div>
 <div id="dlg" class="dlg" role="dialog" aria-modal="true"><div class="card"><p id="dlgT"></p><div class="row"><span class="sp"></span><button id="dlgN">Anuluj</button><button class="pri" id="dlgY">Tak</button></div></div></div>
 <script>
@@ -188,7 +239,7 @@ const url=u=>/^https:[/][/]/i.test(String(u||''))?String(u):'';
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n};
 const zl=n=>(n||0).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0zł';
 const km=n=>n==null?'':(+n).toLocaleString('pl-PL',{maximumFractionDigits:1})+'\u00a0km';
-const TYPES={r1:['Rower – 1 dzień','#e4572e'],rk:['Rower – kilkudniowy','#9c2f1a'],gory:['Góry','#2f6f95'],piesza:['Pieszo','#7a5a2a'],city:['City break / inne','#8a4f9e'],event:['Event zewnętrzny','#b8860b'],spot:['Spotkanie','#5d6470']};
+const TYPES={r1:['Rower – 1 dzień','#e4572e'],rk:['Rower – kilkudniowy','#9c2f1a'],gory:['Góry','#2f6f95'],piesza:['Pieszo','#7a5a2a'],spot:['Spotkanie','#5d6470']};
 const STATUS=['pomysł','planowany','potwierdzony','odbyty','nie odbył się','odwołany'];
 /* wyjazdy, które się nie odbyły – szare i przekreślone w kalendarzu */
 const OFF_COL='#9aa0a6',isOff=t=>t.status==='nie odbył się'||t.status==='odwołany';
@@ -204,10 +255,13 @@ const GEAR_CAT=['Apteczka','Elektronika','Jedzenie','Komunikacja','Kosmetyki','N
 const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 
-const S={col:{trips:{},rsvp:{},ideas:{},gear:{},config:{}},view:'kalendarz',tab:'plan',year:new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear(),month:new Date().getMonth()>=9?2:new Date().getMonth(),me:lsGet('dw-me')||'',hide:{other:true},editor:false,editorName:'',code:lsGet('dw-code')||'',pend:0,ideaF:{cat:'',st:'',q:''},gearList:lsGet('dw-gl')||''};
+const S={col:{trips:{},rsvp:{},ideas:{},gear:{},config:{}},view:'kalendarz',tab:'opis',year:new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear(),month:new Date().getMonth()>=9?2:new Date().getMonth(),me:'',hide:{other:true},editor:false,editorName:'',code:lsGet('dw-code')||'',pend:0,ideaF:{cat:'',st:'',q:''},gearList:lsGet('dw-gl')||''};
 let connected=false;
-const W=()=>S.editor&&connected;
-const CAN=p=>connected&&(S.editor||/^gear[/]/.test(p||''));
+const W=()=>!!S.admin&&connected;
+/* uprawnienia v13: admin – wszystko; zwykły osobisty link – swoje deklaracje, swój ekwipunek, swoje pomysły */
+const CAN=p=>{if(!connected||!S.editor)return false;if(S.admin)return true;const [c,id]=String(p||'').split('/');
+  if(c==='rsvp')return true;if(c==='gear'){const g=id&&S.col.gear[id];return !g||!g.owner||g.owner===S.me}
+  if(c==='ideas'){const x=id&&S.col.ideas[id];return !x||!x.by||x.by===S.me}return false};
 const DIS=p=>CAN(p)?'':' disabled';
 
 /* ---------- daty ---------- */
@@ -247,11 +301,11 @@ const getDoc=p=>{const [c,id]=p.split('/');return (S.col[c]||{})[id]};
 function setLocal(p,data){const [c,id]=p.split('/');(S.col[c]=S.col[c]||{});S.col[c][id]={...(S.col[c][id]||{}),...data};rerender()}
 const queue={};
 function note(msg,key){const n=$('#note');const id='n-'+(key||'x');let el=document.getElementById(id);if(!msg){el&&el.remove();return}if(!el){el=document.createElement('div');el.id=id;n.appendChild(el)}el.textContent=msg}
-function fail(e){const m=String(e&&e.message||e||'');if(/BRAK_UPRAWNIEN/.test(m)){S.editor=false;note('Zapis odrzucony – kod edytora jest nieprawidłowy lub został usunięty. Wejdź ponownie w „Tryb edycji”.','w');render();return}note('Nie udało się zapisać zmian ('+m+'). Odśwież stronę i spróbuj ponownie.','u')}
+function fail(e){const m=String(e&&e.message||e||'');if(/BRAK_UPRAWNIEN/.test(m)){S.editor=false;note('Zapis odrzucony – kod edytora jest nieprawidłowy lub został usunięty. Wejdź ponownie przez swój osobisty link.','w');render();return}note('Nie udało się zapisać zmian ('+m+'). Odśwież stronę i spróbuj ponownie.','u')}
 const GAS=!!(window.google&&google.script&&google.script.run);
 const run=(fn,...a)=>GAS?new Promise((res,rej)=>{google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a)}):(window.DW_API?fetch(DW_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j.ok)throw new Error(j.e||'błąd serwera');return j.r}):Promise.reject(new Error('brak połączenia z Google')));
-function save(p,data,send){if(!(CAN(p)||(connected&&p.startsWith('rsvp/'))))return;setLocal(p,data);S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_save',p,JSON.stringify(send||data),S.code)).catch(fail).finally(()=>{S.pend--})}
-function del(p){if(!(CAN(p)||(W()&&p.startsWith('rsvp/'))))return;const [c,id]=p.split('/');if(S.col[c])delete S.col[c][id];rerender();S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_delete',p,S.code)).catch(fail).finally(()=>{S.pend--})}
+function save(p,data,send){if(!CAN(p))return;setLocal(p,data);S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_save',p,JSON.stringify(send||data),S.code)).catch(fail).finally(()=>{S.pend--})}
+function del(p){if(!CAN(p))return;const [c,id]=p.split('/');if(S.col[c])delete S.col[c][id];rerender();S.pend++;queue[p]=(queue[p]||Promise.resolve()).then(()=>run('api_delete',p,S.code)).catch(fail).finally(()=>{S.pend--})}
 function newId(c){return c[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 const clone=o=>JSON.parse(JSON.stringify(o??null));
 
@@ -288,12 +342,12 @@ function fld(path,k,l,v,t,o,wide){
 }
 
 /* ---------- widok: kalendarz ---------- */
-const vis=t=>!S.hide[t.type]&&!(S.hide.other&&t.dw==='nie');
-const tcol=t=>isOff(t)?OFF_COL:(TYPES[t.type]||TYPES.city)[1];
+const vis=t=>!!TYPES[t.type]&&!S.hide[t.type]&&!(S.hide.other&&t.dw==='nie');
+const tcol=t=>isOff(t)?OFF_COL:(TYPES[t.type]||TYPES.spot)[1];
 const tname=t=>(TYPES[t.type]||['Inne'])[0];
 function votes(id){return (S.col.rsvp[id]||{}).v||{}}
 function counts(id){const v=votes(id);let y=0,m=0;for(const k in v){if(v[k]==='yes')y++;else if(v[k]==='maybe')m++}return {y,m}}
-function rsvpBtns(id){const my=votes(id)[S.me]||'';if(!S.me)return '<span class="mut">wybierz „Jestem”</span>';return `<span class="rs">${[['yes','✔','Jadę'],['maybe','?','Może'],['no','✖','Nie mogę']].map(([v,s,l])=>`<button data-rsvp="${esc(id)}" data-v="${v}" class="${my===v?'on':''}" title="${l}" aria-label="${l}"${connected?'':' disabled'}>${s}</button>`).join('')}</span>`}
+function rsvpBtns(id){const my=votes(id)[S.me]||'';if(!S.me)return '<span class="mut">deklaracje po wejściu przez osobisty link</span>';return `<span class="rs">${[['yes','✔','Jadę'],['maybe','?','Może'],['no','✖','Nie mogę']].map(([v,s,l])=>`<button data-rsvp="${esc(id)}" data-v="${v}" class="${my===v?'on':''}" title="${l}" aria-label="${l}"${connected?'':' disabled'}>${s}</button>`).join('')}</span>`}
 function yearTrips(){const y=String(S.year);return trips().filter(t=>t.start?t.start.slice(0,4)===y||(t.end||'').slice(0,4)===y:false)}
 function viewCal(){
   const y=S.year,H=holidays(y),all=yearTrips().filter(vis).sort((a,b)=>a.start.localeCompare(b.start));
@@ -319,18 +373,22 @@ function viewCal(){
 }
 
 /* ---------- widok: wyjazd ---------- */
-const TABS=[['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['mapa','Mapa i pliki'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki']];
+const TABS=[['opis','Opis i trasa'],['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['kolej','Pociągi'],['mapa','Zdjęcia i dokumenty'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki']];
 function viewTrip(id){
   const t=S.col.trips[id];if(!t)return '<p>Nie znaleziono wyjazdu. Mógł zostać usunięty.</p><p><a href="#" data-go="kalendarz">← Wróć do kalendarza</a></p>';
   const p='trips/'+id,v=votes(id),c=counts(id);
   const who=people().map(n=>`<span class="${v[n]||''}">${esc(n)}${v[n]==='yes'?' ✔':v[n]==='maybe'?' ?':''}</span>`).join('');
+  const tabs=TABS.filter(([k])=>k!=='trasy'||(t.routes||[]).length).map(([k,l])=>{const sk=STAGE_TABS[k];return {k,l,on:!sk||stageOn(t,sk)}}).filter(x=>x.on||W());
+  if(!tabs.find(x=>x.k===S.tab))S.tab='opis';
+  const st=t.stages||{};
+  const stg=W()?`<div class="card stg"><b>Etapy widoczne dla ekipy</b> <span class="mut">(zakładki z 🔒 widzisz tylko Ty)</span><div class="row" style="margin-top:4px">${[['eq','Ekwipunek'],['poi','Punkty na trasie'],['cost','Kosztorys'],['rozl','Rozliczenie']].map(([k,l])=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-stage="${k}" style="width:20px;min-height:20px"${st[k]?' checked':''}>${l}</label>`).join('')}</div>${ready(t)?'':'<div class="mut" style="font-size:14px;margin-top:4px">Status nie jest „potwierdzony” ani „odbyty”, więc te zakładki są na razie ukryte dla ekipy.</div>'}</div>`:'';
   return `<p><a href="#" data-go="kalendarz">← Kalendarz</a></p>
   <div class="row"><span class="chip" style="background:${tcol(t)}">${esc(tname(t))}</span><span class="mut">${esc(range(t))}${days(t)>1?' · '+days(t)+' dni':''}${t.status?' · '+esc(t.status):''}${t.dw==='nie'?' · wyjazd spoza Dzikich Wieprzy':''}</span></div>
   <div class="row" style="margin-top:6px"><h2 style="margin:0">${esc(t.title||'Nowy wyjazd')}</h2><span class="sp"></span>${rsvpBtns(id)}<span class="cnt">✔ ${c.y} · ? ${c.m}</span></div>
   <div class="who">${who||'<span class="mut">Dodaj ekipę w zakładce „Ekipa i zbiórki”.</span>'}</div>
   <div class="row"><button data-ics="${esc(id)}">Pobierz .ics</button>${W()?`<button data-copy="${esc(id)}">Kopiuj jako nowy wyjazd</button><button data-deltrip="${esc(id)}">Usuń wyjazd</button>`:''}</div>
-  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" role="tab">${l}</button>`).join('')}</div>
-  ${({plan:tPlan,war:tVars,trasy:tRoutes,mapa:tMapa,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks}[S.tab]||tPlan)(t,p,id)}`;
+  ${stg}<div class="tabs" role="tablist">${tabs.map(x=>`<button data-tab="${x.k}" class="${S.tab===x.k?'on':''}${x.on?'':' lock'}" role="tab">${x.on?'':'🔒 '}${x.l}</button>`).join('')}</div>
+  ${({opis:tOpis,plan:tPlan,war:tVars,trasy:tRoutes,kolej:tKolej,mapa:tMedia,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks}[S.tab]||tOpis)(t,p,id)}`;
 }
 function tPlan(t,p){
   const sch=(t.schedule||[]);const g={};sch.forEach(r=>{(g[r.date||'']=g[r.date||'']||[]).push(r)});
@@ -346,7 +404,7 @@ function tPlan(t,p){
    ${fld(p,'desc','Opis',t.desc,'area',null,1)}</div></div>
    <div><h3 style="margin-top:0">Rozpiska</h3><div class="sched">${read||'<p class="mut">Rozpiska jest pusta. Dodaj punkty poniżej.</p>'}</div></div></div>
    <details${sch.length?'':' open'} style="margin-top:16px"><summary><b>Edytuj rozpiskę godzinową</b></summary>
-   ${ed(p,'schedule',[{k:'date',l:'Dzień',t:'date'},{k:'from',l:'Od',t:'time'},{k:'to',l:'Do',t:'time'},{k:'what',l:'Co',t:'text'},{k:'note',l:'Uwagi',t:'text'}],sch,'<button data-sort="schedule">Sortuj wg czasu</button>')}</details>`;
+   ${ed(p,'schedule',[{k:'date',l:'Dzień',t:'date'},{k:'from',l:'Od',t:'time'},{k:'to',l:'Do',t:'time'},{k:'what',l:'Co',t:'text'},{k:'note',l:'Uwagi',t:'text'}],sch,'<button data-sort="schedule">Sortuj wg czasu</button>')}</details>${planTools(S.view.slice(2))}`;
 }
 /* porównanie wariantów (jak arkusz Michała): kolumny = warianty, osobno droga TAM i Z POWROTEM.
    Przyjazd „normalnie” = Vśr normalna + suma postojów; „szybko” i „wolno” = sama jazda bez postojów (tak liczy arkusz). Czasy obcinane do pełnej minuty. */
@@ -569,7 +627,7 @@ function tLinks(t,p){
 const NOTE_MAX=140;
 function noteCell(v,id){const s=String(v||'');if(s.length<=NOTE_MAX)return `<div class="note">${esc(s)}</div>`;const open=(S.more||{})[id];
   return `<div class="note">${open?esc(s):esc(s.slice(0,NOTE_MAX).replace(/\s+\S*$/,''))+'…'} <button class="lnk" data-more="${esc(id)}">${open?'zwiń':'więcej'}</button></div>`}
-function viewIdeas(){
+function viewIdeasOld(){
   const F=S.ideaF;let ids=Object.entries(S.col.ideas).map(([id,x])=>({id,...x}));
   ids=ids.filter(x=>(!F.cat||x.cat===F.cat)&&(!F.st||x.status===F.st)&&(!F.q||JSON.stringify(x).toLowerCase().includes(F.q.toLowerCase()))).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||(a.name||'').localeCompare(b.name||''));
   const cols=[['name','Cel / nazwa','text'],['cat','Kategoria','sel',IDEA_CAT],['status','Status','sel',IDEA_ST],['by','Proponował','text'],['from','Skąd','text'],['to','Dokąd','text'],['km','Dystans km','text'],['back','Powrót / dojazd','text'],['url','Trasa (link)','url'],['note','Uwagi','text']];
@@ -582,12 +640,12 @@ function viewIdeas(){
 /* okno szczegółów pomysłu: przegląd = odczyt, tryb edycji = formularz */
 function ideaLinks(v){return String(v||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf('|');const lab=i>=0?l.slice(0,i).trim():'',u=url((i>=0?l.slice(i+1):l).trim());return u?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(lab||u)}</a></li>`:`<li>${esc(l)}</li>`}).join('')}
 function ideaModal(){const id=S.ideaOpen,x=id&&S.col.ideas[id];if(!x)return '';
-  const e=embedOf(x.url),head=`<div class="row"><h2 style="margin:0">${esc(x.name||'(bez nazwy)')}</h2><span class="sp"></span><button data-ideaclose="1" aria-label="Zamknij">Zamknij ×</button></div>`;
+  const e=embedOf(x.url),head=`<div class="row"><h2 style="margin:0">${esc(x.name||'(bez nazwy)')}</h2><span class="sp"></span>${x.route&&S.view!=='r-'+id?`<button data-go="r-${esc(id)}">🗺 Karta trasy</button>`:''}${W()?`<button data-plan="${esc(id)}">Do kalendarza</button>`:''}<button data-ideaclose="1" aria-label="Zamknij">Zamknij ×</button></div>`;
   const prev=e?`<iframe class="emb" style="margin-top:8px" src="${esc(e.src)}" title="Podgląd trasy" allowfullscreen></iframe>`:'';
   let body;
-  if(W()){const p='ideas/'+id;body=`<div class="form" style="margin-top:10px">${fld(p,'name','Cel / nazwa',x.name,'text',null,1)}${fld(p,'cat','Kategoria',x.cat,'sel',IDEA_CAT)}${fld(p,'status','Status',x.status,'sel',IDEA_ST)}${fld(p,'year','Rok',x.year)}${fld(p,'by','Proponował',x.by)}${fld(p,'from','Skąd',x.from)}${fld(p,'to','Dokąd',x.to)}${fld(p,'km','Dystans km',x.km)}${fld(p,'back','Powrót / dojazd',x.back)}${fld(p,'url','Link do trasy (komoot / Ride with GPS)',x.url,'text',null,1)}${fld(p,'note','Uwagi',x.note,'area',null,1)}${fld(p,'info','Dodatkowe informacje (atrakcje, noclegi, jedzenie, uwagi o drodze…)',x.info,'area',null,1)}${fld(p,'links','Linki – każdy w osobnej linii: opis | adres',x.links,'area',null,1)}</div>${prev}`}
+  if(CAN('ideas/'+id)){const p='ideas/'+id;body=`<div class="form" style="margin-top:10px">${fld(p,'name','Cel / nazwa',x.name,'text',null,1)}${fld(p,'cat','Kategoria',x.cat,'sel',IDEA_CAT)}${fld(p,'status','Status',x.status,'sel',IDEA_ST)}${fld(p,'year','Rok',x.year)}${fld(p,'by','Proponował',x.by)}${fld(p,'from','Skąd',x.from)}${fld(p,'to','Dokąd',x.to)}${fld(p,'km','Dystans km',x.km)}${fld(p,'back','Powrót / dojazd',x.back)}${fld(p,'url','Link do trasy (komoot / Ride with GPS)',x.url,'text',null,1)}${fld(p,'note','Uwagi',x.note,'area',null,1)}${fld(p,'info','Dodatkowe informacje (atrakcje, noclegi, jedzenie, uwagi o drodze…)',x.info,'area',null,1)}${fld(p,'links','Linki – każdy w osobnej linii: opis | adres',x.links,'area',null,1)}</div>${prev}`}
   else{const row=(l,v)=>v?`<dt>${l}</dt><dd>${esc(v)}</dd>`:'';const u=url(x.url),li=ideaLinks(x.links);
-    body=`<p class="mut" style="margin:4px 0">${[x.cat,x.status,x.year].filter(Boolean).map(esc).join(' · ')}</p><dl>${row('Proponował',x.by)}${row('Trasa',[x.from,x.to].filter(Boolean).join(' → '))}${row('Dystans',x.km?x.km+' km':'')}${row('Powrót / dojazd',x.back)}</dl>${x.note?`<h3>Uwagi</h3><div class="pre">${esc(x.note)}</div>`:''}${x.info?`<h3>Dodatkowe informacje</h3><div class="pre">${esc(x.info)}</div>`:''}${li?`<h3>Linki</h3><ul>${li}</ul>`:''}${u?`<h3>Trasa</h3><a href="${esc(u)}" target="_blank" rel="noopener">otwórz trasę w serwisie</a>`:''}${prev}${!x.note&&!x.info&&!li&&!u?'<p class="mut">Brak dodatkowych informacji. Edytor może je dopisać w trybie edycji (przycisk „Szczegóły”).</p>':''}`}
+    body=`<p class="mut" style="margin:4px 0">${[x.cat,x.status,x.year].filter(Boolean).map(esc).join(' · ')}</p><dl>${row('Proponował',x.by)}${row('Trasa',[x.from,x.to].filter(Boolean).join(' → '))}${row('Dystans',x.km?x.km+' km':'')}${row('Powrót / dojazd',x.back)}</dl>${x.note?`<h3>Uwagi</h3><div class="pre">${esc(x.note)}</div>`:''}${x.info?`<h3>Dodatkowe informacje</h3><div class="pre">${esc(x.info)}</div>`:''}${li?`<h3>Linki</h3><ul>${li}</ul>`:''}${u?`<h3>Trasa</h3><a href="${esc(u)}" target="_blank" rel="noopener">otwórz trasę w serwisie</a>`:''}${prev}${!x.note&&!x.info&&!li&&!u?'<p class="mut">Brak dodatkowych informacji. Admin albo autor pomysłu może je dopisać.</p>':''}`}
   return `<div class="ov" data-ideabg="1" role="dialog" aria-modal="true" aria-label="Szczegóły pomysłu"><div class="card">${head}${body}</div></div>`}
 
 /* ---------- widok: ekwipunek ---------- */
@@ -623,7 +681,7 @@ function viewCrew(){
   const mapSec=`<div class="row" style="margin:0 0 10px"><button class="${S.crewMap?'pri':''}" data-crewmap="1">${S.crewMap?'Ukryj mapę':'Mapa: gdzie co jest'}</button>${S.crewMap?`<span class="mut" style="font-size:14px"><span class="dot" style="background:#e4572e"></span> miejsca zbiórki · <span class="dot" style="background:#2f6f95"></span> domy ekipy</span>`:''}</div>
   ${S.crewMap?`${canEd?`<div class="row"><select data-pin="1" style="width:auto" aria-label="Ustaw na mapie"><option value="">Ustaw pozycję na mapie…</option>${pl.map(x=>`<option value="${esc(x.kind+':'+x.name)}"${S.pin===x.kind+':'+x.name?' selected':''}>${x.kind==='meet'?'Zbiórka':'Dom'}: ${esc(x.name)}${x.g?' ✔':''}</option>`).join('')}</select>${S.pin?`<span class="mut" style="font-size:14px">Kliknij na mapie miejsce dla „${esc(S.pin.split(':').slice(1).join(':'))}”.</span><button data-pinclr="1">Usuń pozycję</button>`:''}</div>`:''}
   <div id="mapSlot"></div>${miss.length?`<p class="mut" style="font-size:14px">Bez pozycji na mapie: ${miss.map(x=>esc(x.name)).join(', ')}.${canEd?' Ustaw je wyborem powyżej i kliknięciem na mapie albo wklej link Google Maps w kolumnie „Mapa (link)”.':' Pozycje ustawia edytor.'}</p>`:''}`:''}`;
-  return `<h2>Ekipa i miejsca zbiórki</h2>${mapSec}<div class="cols"><div><h3>Uczestnicy</h3><p class="mut">Pseudonimy z tej listy pojawiają się w deklaracjach, rozliczeniach i ekwipunku. „Dom” wskazuje, z którego miejsca liczy się dojazd na zbiórkę (tabela Dojazdy).</p>${ed('config/people','list',[{k:'name',l:'Pseudonim',t:'text'},{k:'home',l:'Dom (dojazd na zbiórkę)',t:'sel',o:()=>homes()},{k:'note',l:'Uwagi',t:'text'}],(S.col.config.people||{}).list)}</div>
+  return `<h2>Ekipa i miejsca zbiórki</h2>${viewCrew2()}<h2 style="margin-top:26px">Listy</h2><div class="cols"><div><h3>Uczestnicy</h3><p class="mut">Pseudonimy z tej listy pojawiają się w deklaracjach, rozliczeniach i ekwipunku. „Dom” wskazuje, z którego miejsca liczy się dojazd na zbiórkę (tabela Dojazdy).</p>${ed('config/people','list',[{k:'name',l:'Pseudonim',t:'text'},{k:'home',l:'Dom (dojazd na zbiórkę)',t:'sel',o:()=>homes()},{k:'note',l:'Uwagi',t:'text'}],(S.col.config.people||{}).list)}</div>
   <div><h3>Mapy i linki grupy</h3>${(((S.col.config.links||{}).list)||[]).filter(l=>url(l.url)).map(l=>`<div><a href="${esc(url(l.url))}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a></div>`).join('')}${W()?ed('config/links','list',[{k:'label',l:'Opis',t:'text'},{k:'url',l:'Adres (https:\/\/…)',t:'url'},{k:'note',l:'Uwagi',t:'text'}],(S.col.config.links||{}).list):''}</div>
   <div><h3>Miejsca zbiórki</h3><p class="mut">Punkty startowe wybierane w zakładce Plan wyjazdu.</p>${ed('config/meet','list',[{k:'name',l:'Miejsce',t:'text'},{k:'url',l:'Mapa (link)',t:'url'},{k:'note',l:'Uwagi',t:'text'},{k:'gm',l:'Na mapie',t:'raw',f:r=>{const g=geoOf(r);return g?`<a href="${esc(gmaps(g))}" target="_blank" rel="noopener">Google Maps</a>`:'<span class="mut">—</span>'}}],(S.col.config.meet||{}).list)}</div></div>`;
 }
@@ -649,27 +707,302 @@ function viewStory(){
   ${ts.length?yrs.map(y=>{const yt=ts.filter(t=>t.start.slice(0,4)===y),yk=yt.reduce((a,t)=>a+kmOf(t),0);return `<h3 class="sty">${y} <span class="mut" style="font-weight:400;font-size:15px">· ${yt.length} ${yt.length===1?'wyjazd':yt.length<5?'wyjazdy':'wyjazdów'}${yk?' · '+km(Math.round(yk)):''}</span></h3><div class="story">${yt.map(card).join('')}</div>`}).join(''):'<p class="mut">Nie ma jeszcze zapisanych wyjazdów, które się odbyły.</p>'}`;
 }
 
+/* ====================== v13: mapy, karty tras, bank pomysłów, ekipa, pociągi ====================== */
+const ADM=()=>!!S.admin&&connected;
+const fmt1=x=>x==null||isNaN(x)?'–':(Math.round(x*10)/10).toLocaleString('pl-PL');
+const hhmm=min=>{if(min==null||isNaN(min))return '–';min=Math.round(min);return Math.floor(min/60)+':'+String(min%60).padStart(2,'0')};
+const clockAt=(start,min)=>{const s=hm(start);if(s==null)return '';return fHM(s+Math.round(min))};
+function pdec(s){s=String(s||'');let i=0,la=0,lo=0;const o=[];while(i<s.length){for(let k=0;k<2;k++){let r=0,sh=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32&&i<s.length);const d=(r&1)?~(r>>1):(r>>1);if(k)lo+=d;else la+=d}o.push([la/1e5,lo/1e5])}return o}
+const LAYERS={'OSM':['https:\/\/tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap'],'CyclOSM (rowerowa)':['https:\/\/{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png','© OpenStreetMap, CyclOSM'],'Esri':['https:\/\/server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}','© Esri, OpenStreetMap']};
+let TL=lsGet('dw-tl')||'OSM',tErr=0,MAPS=[],AFTER=[];
+function killMaps(){MAPS.forEach(m=>{try{m.remove()}catch{}});MAPS=[];AFTER=[]}
+const later=f=>AFTER.push(f);
+function runAfter(){const fs=AFTER;AFTER=[];if(!fs.length)return;leaflet().then(()=>fs.forEach(f=>{try{f()}catch(e){console.error(e)}})).catch(()=>{})}
+function baseMap(id,opt){const el=document.getElementById(id);if(!el||el._lf)return null;el._lf=1;const m=L.map(el,opt||{});const ls={};
+  for(const k in LAYERS)ls[k]=L.tileLayer(LAYERS[k][0],{maxZoom:19,subdomains:'abc',attribution:LAYERS[k][1]});
+  const cur=ls[TL]||ls.OSM;cur.addTo(m);cur.on('tileerror',()=>{if(++tErr>3&&TL!=='Esri'){TL='Esri';tErr=0;rerender()}});
+  if(!opt||opt.zoomControl!==false){L.control.layers(ls,null,{position:'topright'}).addTo(m);m.on('baselayerchange',e=>{TL=e.name;lsSet('dw-tl',TL)})}
+  const z=()=>m.getContainer().classList.toggle('zin',m.getZoom()>=13);m.on('zoomend',z);m.whenReady(z);MAPS.push(m);return m}
+function mk(m,ll,label,kind,tip){const ic=kind==='home'?'🏠':'🚩';
+  return L.marker(ll,{icon:L.divIcon({html:`<span class="mk ${kind==='home'?'':'m'} ${kind==='off'?'off':''}"><i>${ic}</i><b>${esc(label)}</b></span>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(m).bindTooltip(esc(tip||label),{direction:'top',offset:[0,-10]})}
+const miniOpt={zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false};
+
+/* ---------- karty tras: pobierane na żądanie i trzymane w pamięci ---------- */
+const RC={};
+function getRoute(id){if(!id)return null;const c=RC[id];if(c)return c.busy||c.err||c.none?c:c;RC[id]={busy:1};
+  run('api_route',id).then(j=>{RC[id]=j?JSON.parse(j):{none:1};rerender()}).catch(e=>{RC[id]={err:String(e&&e.message||e)};rerender()});return RC[id]}
+const okCard=c=>c&&!c.busy&&!c.err&&!c.none;
+function saveRoute(id,patch){if(!W())return Promise.resolve();RC[id]={...(RC[id]||{}),...patch};rerender();S.pend++;
+  return run('api_save','routes/'+id,JSON.stringify(patch),S.code).catch(fail).finally(()=>{S.pend--})}
+const SEL={};
+const selOf=id=>SEL[id]=SEL[id]||{};
+const SPEEDS=[16,18,20,22,24,26];let VSP=20;
+function rParts(c,s){const vs=c.vars||[];if(!vs.length)return [];
+  if(c.opts&&c.opts.length){const o=c.opts[s.opt||0]||c.opts[0];return (o.parts||[]).filter(i=>vs[i])}
+  if(c.loop||vs.some(v=>v.dir==='powrót')){const t=s.tam!=null?s.tam:vs.findIndex(v=>v.dir!=='powrót'),p=s.pow!=null?s.pow:vs.findIndex(v=>v.dir==='powrót');return [t,p].filter(i=>i>=0)}
+  return [Math.min(s.v||0,vs.length-1)]}
+function rSum(c,parts){let km=0,up=0,down=0,ok=true,pr=[],mn=1e9,mx=-1e9,sOk=true;const SC={},RCo={};
+  parts.forEach(i=>{const v=c.vars[i];km+=num(v.km)||0;if(v.up==null)ok=false;up+=v.up||0;down+=v.down||0;const p=v.prof||[];pr=pr.concat(p);
+    if(p.length){mn=Math.min(mn,v.min!=null?v.min:Math.min(...p));mx=Math.max(mx,v.max!=null?v.max:Math.max(...p))}
+    if(v.surf){(v.surf.S||[]).forEach(([n,k])=>SC[n]=(SC[n]||0)+k);(v.surf.R||[]).forEach(([n,k])=>RCo[n]=(RCo[n]||0)+k)}else sOk=false});
+  let surf=null;if(sOk&&Object.keys(SC).length){const asf=Math.round((SC['Asfalt']||0)/(km||1)*100);surf={S:Object.entries(SC).sort((a,b)=>b[1]-a[1]),R:Object.entries(RCo).sort((a,b)=>b[1]-a[1]),asf,bike:bikeFromAsf(asf)}}
+  if(c.bike&&surf)surf.bike=c.bike;
+  return {km,up:ok?up:null,down:ok?down:null,prof:pr,min:pr.length?mn:null,max:pr.length?mx:null,surf}}
+const bikeFromAsf=a=>a==null?'':a>=90?'Szosa':a>=60?'MTB / Gravel':'MTB';
+const bkClass=b=>b?('bk-'+(b==='Szosa'?'Szosa':b==='MTB'?'MTB':'Gravel')):'';
+function niceStep(r,n){const raw=Math.max(r,1)/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function profSvg(t){const pr=t.prof;if(!pr||pr.length<2||!t.km)return '<p class="mut">Brak profilu wysokości.</p>';
+  const Wd=640,H=180,l=46,b=22,tp=8;let mn=Math.floor(t.min/50)*50,mx=Math.max(mn+100,Math.ceil(t.max/50)*50);if(mn>0&&mn<60)mn=0;
+  const ys=niceStep(mx-mn,4),xs=niceStep(t.km,5);const X=k=>l+k/t.km*(Wd-l-6),Y=e=>H-b-(e-mn)/(mx-mn)*(H-b-tp);
+  let g='';for(let e=Math.ceil(mn/ys)*ys;e<=mx;e+=ys)g+=`<line x1="${l}" x2="${Wd-6}" y1="${Y(e)}" y2="${Y(e)}" stroke="#d9d9d9"/><text x="${l-6}" y="${Y(e)+4}" font-size="11" fill="#888" text-anchor="end">${e} m</text>`;
+  for(let k=0;k<=t.km+0.01;k+=xs)g+=`<line x1="${X(k)}" x2="${X(k)}" y1="${tp}" y2="${H-b}" stroke="#d9d9d9" stroke-dasharray="3 3"/><text x="${X(k)}" y="${H-6}" font-size="11" fill="#888" text-anchor="middle">${k===0?'0':Math.round(k)+' km'}</text>`;
+  const d='M'+pr.map((e,i)=>X(i/(pr.length-1)*t.km).toFixed(1)+','+Y(e).toFixed(1)).join(' L');
+  return `<svg class="prof" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Profil wysokości">${g}<path d="${d} L${X(t.km)},${H-b} L${l},${H-b}Z" fill="#dcedc8" opacity=".8"/><path d="${d}" fill="none" stroke="#7cb342" stroke-width="2"/></svg>
+  <div class="pstats"><div><b>${t.up??'–'} m</b><span>Pod górę</span></div><div><b>${t.down??'–'} m</b><span>W dół</span></div><div><b>${t.max!=null?Math.round(t.max)+' m':'–'}</b><span>Najwyżej</span></div><div><b>${t.min!=null?Math.round(t.min)+' m':'–'}</b><span>Najniżej</span></div></div>`}
+const SCOL={'Asfalt':'#8a929e','Kostka / bruk':'#8b7d6b','Utwardzona':'#c9c9c9','Nieutwardzona':'#b39b73','Nieznana':'#222'};
+const RCOL={'Ulica / droga lokalna':'#a3aab5','Droga rowerowa':'#5aa89a','Droga wojewódzka':'#e9c46a','Droga krajowa':'#e76f51','Droga gruntowa / leśna':'#b39b73','Ścieżka':'#cbd5e1','Inne':'#222'};
+function surfHtml(s,cid){if(!s)return '<p class="mut">Brak danych o nawierzchni.'+(W()&&cid?' Kliknij „Uzupełnij nawierzchnię i wysokości” w edycji karty.':'')+'</p>';const tot=s.S.reduce((a,x)=>a+x[1],0)||1;
+  const blk=(title,arr,col)=>`<h3>${title}</h3><div class="sbar">${arr.map(([n,k])=>`<div style="width:${k/tot*100}%;background:${col[n]||'#999'}" title="${esc(n)}"></div>`).join('')}</div><div class="sleg">${arr.map(([n,k])=>`<i style="background:${col[n]||'#999'}"></i><span>${esc(n)}</span><span>${k<0.1?'&lt; 100 m':fmt1(k)+' km'}</span>`).join('')}</div>`;
+  const bsel=W()&&cid?`<select data-rbike="${esc(cid)}" style="width:auto;min-height:32px" aria-label="Typ roweru"><option value="">typ wg asfaltu</option>${['Szosa','MTB / Gravel','MTB'].map(b=>`<option${RC[cid]&&RC[cid].bike===b?' selected':''}>${b}</option>`).join('')}</select>`:'';
+  return `<div class="row" style="margin-top:6px"><span class="bk ${bkClass(s.bike)}">${esc(s.bike)}</span><span class="pill">asfalt ${s.asf}%</span>${bsel}</div>${blk('Typy dróg',s.R,RCOL)}${blk('Nawierzchnie',s.S,SCOL)}<p class="mut" style="font-size:13px">Źródło: OpenStreetMap (dopasowanie przebiegu do dróg). Typ roweru: szosa ≥ 90% asfaltu, MTB / Gravel 60–90%, MTB poniżej 60%.</p>`}
+
+/* ---------- ekipa: domy, zbiórki, odległości ---------- */
+const plist=()=>((S.col.config.people||{}).list||[]).filter(p=>p.name);
+const homeGeoMap=()=>{const o={};homeGeo().forEach(h=>{const g=geoOf(h);if(h.name&&g)o[h.name]=g});return o};
+const meetGeoMap=()=>{const o={};meets().forEach(m=>{const g=geoOf(m);if(m.name&&g)o[m.name]=g});return o};
+const homeWho=h=>plist().filter(p=>p.home===h).map(p=>p.name).join(', ');
+const EK=()=>{const c=getRoute('_ekipa');return okCard(c)?c:{lines:[],pairs:[]}};
+const eLine=(h,m)=>(EK().lines||[]).find(l=>l.home===h&&l.meet===m);
+const ePair=(a,b)=>(EK().pairs||[]).find(p=>(p.a===a&&p.b===b)||(p.a===b&&p.b===a));
+function hdist(h,m){const d=((S.col.config.dist||{}).list||[]).find(x=>x.home===h&&x.meet===m&&num(x.km)!=null);if(d){const k=num(d.km);return {km:k,min:num(d.min)!=null?num(d.min):k/20*60,src:'tab'}}const l=eLine(h,m);return l?{km:l.km,min:l.km/20*60,src:'OSM'}:null}
+const allHomes=()=>[...new Set([...Object.keys(homeGeoMap()),...homes()])];
+
+/* ---------- karta trasy ---------- */
+function vRoute(c,cid,emb){
+  if(!c||c.busy)return '<p class="mut">Wczytuję kartę trasy…</p>';
+  if(c.err)return `<p class="mut">Nie udało się wczytać karty trasy (${esc(c.err)}).</p>`;
+  if(c.none)return '<p class="mut">Ta karta trasy nie istnieje (mogła zostać usunięta).</p>';
+  const s=selOf(cid),vs=c.vars||[],parts=rParts(c,s),tot=rSum(c,parts),v=VSP;
+  const cm=c.meets||[];const meet=s.meet||cm[0]||'';const stops=num(c.stops)||0;const start=s.start!=null?s.start:(c.start||'');const ride=tot.km/v*60;
+  const th=`<th class="r">km</th><th class="r">↑ m</th><th class="r">asfalt</th><th class="r">czas ${v}</th>`;
+  const vrow=(x,i,key)=>`<tr class="clk${parts.includes(i)?' selr':''}" data-rp="${esc(cid)}|${key}|${i}"><td><span class="vdot" style="background:${esc(x.col||'#e4572e')}"></span>${esc(x.name)}</td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td class="r">${x.surf?x.surf.asf+'%':'–'}</td><td class="r">${hhmm(x.km/v*60)}</td></tr>`;
+  let vt='';
+  if(c.opts&&c.opts.length)vt=`<table><tr><th>Wersja (kliknij)</th>${th}</tr>${c.opts.map((o,k)=>{const t=rSum(c,(o.parts||[]).filter(i=>vs[i]));return `<tr class="clk${(s.opt||0)===k?' selr':''}" data-rp="${esc(cid)}|opt|${k}"><td><span class="vdot" style="background:${esc((vs[(o.parts||[0])[0]]||{}).col||'#e4572e')}"></span>${esc(o.name)}</td><td class="r">${fmt1(t.km)}</td><td class="r">${t.up??'–'}</td><td class="r">${t.surf?t.surf.asf+'%':'–'}</td><td class="r">${hhmm(t.km/v*60)}</td></tr>`}).join('')}</table>`;
+  else if(c.loop||vs.some(x=>x.dir==='powrót'))vt=`<table><tr><th>Tam (kliknij)</th>${th}</tr>${vs.map((x,i)=>x.dir!=='powrót'?vrow(x,i,'tam'):'').join('')}<tr><th>Powrót (kliknij)</th><th></th><th></th><th></th><th></th></tr>${vs.map((x,i)=>x.dir==='powrót'?vrow(x,i,'pow'):'').join('')}</table>`;
+  else vt=`<table><tr><th>Wariant (kliknij)</th>${th}</tr>${vs.map((x,i)=>vrow(x,i,'v')).join('')}</table>`;
+  const tt=`<table><tr><th>V śr.</th>${SPEEDS.map(x=>`<th class="r">${x} km/h</th>`).join('')}</tr><tr><td>jazda</td>${SPEEDS.map(x=>`<td class="r${x===v?' selc':''}"><b>${hhmm(tot.km/x*60)}</b></td>`).join('')}</tr>${stops?`<tr><td>+ postoje ${stops} min</td>${SPEEDS.map(x=>`<td class="r">${hhmm(tot.km/x*60+stops)}</td>`).join('')}</tr>`:''}</table>`;
+  let hh='';const HG=homeGeoMap(),MG=meetGeoMap();
+  if(meet){const backPt=c.homeBack||'';const hs=allHomes();
+    hh=`<h3 style="margin-top:0">Od domu do domu – zbiórka: ${cm.length>1?`<select data-rmeet="${esc(cid)}" style="width:auto">${cm.map(m=>`<option${m===meet?' selected':''}>${esc(m)}</option>`).join('')}</select>`:esc(meet)}</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Dom (kto)</th><th class="r">dojazd km</th><th class="r">zwykły 20</th><th class="r">szosa 26</th>${start?'<th class="r">wyjazd z domu</th>':''}${backPt?`<th class="r">powrót z: ${esc(backPt)} km</th>`:''}<th class="r">razem km</th></tr></thead><tbody>
+    ${hs.map(h=>{const d=hdist(h,meet),b=backPt?hdist(h,backPt):null;return `<tr><td><b>${esc(h)}</b><div class="mut" style="font-size:13px">${esc(homeWho(h))||'–'}</div></td><td class="r">${d?fmt1(d.km)+(d.src==='OSM'?'*':''):'brak'}</td><td class="r">${d?hhmm(d.min):'–'}</td><td class="r">${d?hhmm(d.km/26*60):'–'}</td>${start?`<td class="r"><b>${d?clockAt(start,-d.min):'–'}</b></td>`:''}${backPt?`<td class="r">${b?fmt1(b.km):'–'}</td>`:''}<td class="r"><b>${d?fmt1(d.km+tot.km+(b?b.km:0)):'–'}</b></td></tr>`}).join('')}</tbody></table></div>
+    <p class="mut" style="font-size:13px">Kilometry i czas „zwykły” z tabeli Dojazdy (ok. 20 km/h); * brak w tabeli – trasa rowerowa OpenStreetMap. Szosa: 26 km/h.</p>
+    ${c.docHome?`<p class="mut" style="font-size:13px">Z rozpiski (dom–dom): ${c.docHome.map(x=>esc(x[0])+' '+esc(x[1])).join(' · ')}</p>`:''}`}
+  const mid='rm_'+cid.replace(/[^\w]/g,'_');
+  later(()=>{const m=baseMap(mid);if(!m)return;let bb=null;
+    vs.forEach((x,i)=>{const on=parts.includes(i);const pl=L.polyline(pdec(x.poly),{color:x.col||'#e4572e',weight:on?5:3,opacity:on?.95:.35}).addTo(m).bindTooltip(esc(x.name)+' – '+fmt1(x.km)+' km');pl.on('click',()=>pickPart(cid,i));if(on)bb=bb?bb.extend(pl.getBounds()):pl.getBounds()});
+    if(meet){allHomes().forEach(h=>{const l=eLine(h,meet);if(l)L.polyline(pdec(l.poly),{color:'#334155',weight:2,dashArray:'4 4',opacity:.7}).addTo(m);if(HG[h])mk(m,HG[h],h,'home',h+(homeWho(h)?' – '+homeWho(h):''))});if(MG[meet])mk(m,MG[meet],meet,'meet')}
+    (c.pois||[]).forEach(p=>L.circleMarker([p.lat,p.lng],{radius:5,color:'#fff',weight:1.5,fillColor:'#0f766e',fillOpacity:1}).addTo(m).bindPopup('<b>'+esc(p.n)+'</b>'+(p.t?'<br><i>'+esc(p.t)+'</i>':'')+(p.d?'<br>'+esc(p.d):'')));
+    if(bb)m.fitBounds(bb,{padding:[20,20]});else m.setView([52.4,16.9],9)});
+  const pl=(a,tt2)=>a&&a.length?`<div class="pnl"><h3 style="margin-top:0">${tt2}</h3><ul class="plan2">${a.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('')}</ul></div>`:'';
+  const plans=c.plan&&c.plan.length?`<div class="two" style="margin-top:14px">${pl(c.plan,'Plan dnia'+(c.plan2?' – wersja 1':''))}${pl(c.plan2,'Plan dnia – wersja 2')}</div>`:'';
+  const src=parts.length&&vs[parts[0]]?vs[parts[0]].elevSrc:'';
+  return `${c.warn?`<div class="nb">${esc(c.warn)}</div>`:''}
+  <div class="two"><div class="pnl"><div id="${mid}" class="bigmap"></div>
+   <p class="mut" style="font-size:13px;margin:6px 0 0">Kliknij wariant na mapie lub w tabeli. Zielone kropki: punkty z map. Przy oddaleniu domy i zbiórki to same ikonki, nazwy pojawiają się po przybliżeniu.</p>
+   <h3>Wysokość</h3>${profSvg(tot)}${src?`<p class="mut" style="font-size:13px;margin:4px 0 0">Źródło: ${esc(src)}</p>`:''}${surfHtml(tot.surf,cid)}</div>
+  <div class="pnl"><div class="kv"><div>Dystans</div><div><b>${fmt1(tot.km)} km</b></div><div>Przewyższenie</div><div>${tot.up!=null?'↑ '+tot.up+' m · ↓ '+tot.down+' m':'–'}</div>
+    <div>Czas jazdy</div><div><b>${hhmm(ride)}</b> przy ${v} km/h${stops?` · z postojami (${stops} min): <b>${hhmm(ride+stops)}</b>`:''}</div>
+    <div>Start ze zbiórki</div><div><input type="time" data-rstart="${esc(cid)}" value="${esc(start)}" style="width:auto;min-height:32px"> ${start?`→ meta ok. <b>${clockAt(start,ride+stops)}</b>`:'<span class="mut">wpisz godzinę</span>'}</div>
+    ${c.back?`<div>Powrót</div><div>${esc(c.back)}</div>`:''}</div>
+   <h3>Prędkość średnia</h3><div class="speed">${SPEEDS.map(x=>`<button class="fchip${x===v?' on':''}" data-vsp="${x}">${x}${x===20?' (zwykły)':x===26?' (szosa)':''}</button>`).join('')}</div>
+   <h3>Warianty</h3><div class="scroll">${vt||'<p class="mut">Brak wariantów.</p>'}</div>
+   <h3>Czasy przy różnych prędkościach</h3><div class="scroll">${tt}</div>
+   ${c.desc?`<h3>Opis</h3><div class="pre">${esc(c.desc)}</div>`:''}
+   ${(c.links||[]).length?`<h3>Źródła</h3><div class="links">${c.links.map(([t2,u])=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(t2||u)} ↗</a>`:'').join('')}</div>`:''}
+  </div></div>${plans}
+  <div class="pnl" style="margin-top:14px">${hh||'<h3 style="margin-top:0">Od domu do domu</h3><p class="mut">Brak miejsca zbiórki na karcie.'+(W()?' Wybierz je w edycji karty.':'')+'</p>'}</div>
+  ${W()?routeEditor(c,cid):''}`}
+function pickPart(cid,i){const c=RC[cid];if(!okCard(c))return;const s=selOf(cid);
+  if(c.opts&&c.opts.length){const k=c.opts.findIndex(o=>(o.parts||[]).includes(i));if(k>=0)s.opt=k}
+  else if(c.loop||c.vars.some(v=>v.dir==='powrót')){if(c.vars[i].dir==='powrót')s.pow=i;else s.tam=i}else s.v=i;render()}
+/* edycja karty trasy (admin) */
+function routeEditor(c,cid){const op=S.rEd===cid;
+  if(!op)return `<div class="row" style="margin-top:12px"><button data-red="${esc(cid)}">✎ Edytuj kartę trasy</button></div>`;
+  const f=(k,l,v,t)=>`<div${t==='area'?' class="wide"':''}><label>${l}</label>${t==='area'?`<textarea rows="4" data-rf="${esc(cid)}|${k}">${esc(v)}</textarea>`:`<input type="text" data-rf="${esc(cid)}|${k}" value="${esc(v)}">`}</div>`;
+  const ml=meets().map(m=>m.name);
+  return `<div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Edycja karty trasy</h3><span class="sp"></span><button data-red="">Zamknij edycję</button></div>
+  <div class="form" style="margin-top:8px">${f('title','Nazwa',c.title)}${f('sub','Podtytuł',c.sub)}${f('start','Start ze zbiórki (gg:mm)',c.start)}${f('stops','Postoje razem (min)',c.stops)}${f('back','Powrót',c.back)}
+   <div><label>Powrót do domu z (zbiórka/stacja)</label><select data-rf="${esc(cid)}|homeBack"><option value=""></option>${ml.map(m=>`<option${m===c.homeBack?' selected':''}>${esc(m)}</option>`).join('')}</select></div>
+   <div class="wide"><label>Miejsca zbiórki (zaznacz)</label><div class="row">${ml.map(m=>`<label style="display:flex;gap:4px;align-items:center;color:inherit"><input type="checkbox" style="width:20px;min-height:20px" data-rmeets="${esc(cid)}|${esc(m)}"${(c.meets||[]).includes(m)?' checked':''}>${esc(m)}</label>`).join('')}</div></div>
+   ${f('warn','Ostrzeżenie (żółta ramka)',c.warn,'area')}${f('desc','Opis',c.desc,'area')}
+   ${f('planTxt','Plan dnia – każdy punkt w osobnej linii: godzina | opis',(c.plan||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}
+   ${f('plan2Txt','Plan dnia – wersja 2 (opcjonalnie)',(c.plan2||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}
+   ${f('linksTxt','Linki – każdy w osobnej linii: opis | adres',(c.links||[]).map(p=>p[0]+' | '+p[1]).join('\n'),'area')}</div>
+  <h3>Warianty</h3><div class="scroll"><table class="ed"><thead><tr><th>Nazwa</th><th>Kierunek</th><th class="r">km</th><th class="r">↑ m</th><th>Nawierzchnia</th><th></th></tr></thead><tbody>
+  ${(c.vars||[]).map((x,i)=>`<tr><td><input type="text" data-rv="${esc(cid)}|${i}|name" value="${esc(x.name)}"></td><td><select data-rv="${esc(cid)}|${i}|dir" style="width:auto"><option value=""></option>${['tam','powrót'].map(o=>`<option${x.dir===o?' selected':''}>${o}</option>`).join('')}</select></td><td class="r">${fmt1(x.km)}</td><td class="r">${x.up??'–'}</td><td>${x.surf?x.surf.asf+'% asfaltu':'<span class="mut">brak</span>'}</td><td><button class="x" data-rvdel="${esc(cid)}|${i}" aria-label="Usuń wariant">×</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><input type="url" id="rimp" placeholder="link: Ride with GPS, komoot albo MapHub" style="flex:1;min-width:240px"><button data-rimp="${esc(cid)}">+ Dodaj warianty z linku</button><button data-renr="${esc(cid)}">Uzupełnij nawierzchnię i wysokości</button></div>
+  <p class="mut" style="font-size:13px" id="rmsg">Nawierzchnię liczy OpenStreetMap, wysokości model terenu EU-DEM. Długa trasa: do minuty na wariant.</p></div>`}
+async function enrichRoute(cid){const c=RC[cid];if(!okCard(c))return;const vs=clone(c.vars||[]);let n=0;
+  for(let i=0;i<vs.length;i++){const x=vs[i];if(x.surf&&x.up!=null&&(x.prof||[]).length)continue;const msg=$('#rmsg');if(msg)msg.textContent='Liczę wariant '+(i+1)+' z '+vs.length+'…';
+    try{vs[i]={...x,...JSON.parse(await run('api_routeEnrich',S.code,JSON.stringify(x),0))};n++}catch(e){note('Wariant „'+x.name+'”: '+(e.message||e),'re')}}
+  if(n){await saveRoute(cid,{vars:vs});syncIdea(cid)}const msg=$('#rmsg');if(msg)msg.textContent=n?'Gotowe: uzupełniono '+n+' wariant(y).':'Nic do uzupełnienia.'}
+/* skrót karty w banku pomysłów (mini mapa, km, przewyższenie, asfalt) */
+function syncIdea(cid){const c=RC[cid];if(!okCard(c)||!/^r_/.test(cid))return;const iid=Object.keys(S.col.ideas).find(k=>S.col.ideas[k].route===cid);if(!iid)return;
+  const parts=rParts(c,{}),t=rSum(c,parts),v0=c.vars[parts[0]];if(!v0)return;
+  const pts=pdec(v0.poly),step=Math.max(1,Math.floor(pts.length/150)),mini=pts.filter((p,i)=>i%step===0||i===pts.length-1);
+  save('ideas/'+iid,{rkm:Math.round(t.km*10)/10,up:t.up,asf:t.surf?t.surf.asf:null,bike:t.surf?t.surf.bike:(c.bike||''),mini:penc(mini)})}
+function penc(pts){let o='',pl=0,pg=0;const e=v=>{v=v<0?~(v<<1):v<<1;let s='';while(v>=32){s+=String.fromCharCode((32|(v&31))+63);v>>=5}return s+String.fromCharCode(v+63)};
+  pts.forEach(p=>{const a=Math.round(p[0]*1e5),b=Math.round(p[1]*1e5);o+=e(a-pl)+e(b-pg);pl=a;pg=b});return o}
+const txtPairs=s=>String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');return i>=0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:['',l]});
+const txtLinks=s=>String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf('|');return i>=0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,l]});
+
+/* ---------- bank pomysłów: kafelki i lista ---------- */
+const IF={mode:lsGet('dw-im')||'tiles',cat:'',st:'',bike:'',asf:0,arch:false,trash:false,q:'',sort:['name',1]};
+const iInfo=i=>{const k=num(i.rkm)??num(i.km);return {km:k,up:num(i.up),asf:num(i.asf),bike:i.bike||'',time:k?k/20*60:null}};
+function ideaList(){const F=IF;return Object.entries(S.col.ideas).map(([id,x])=>({id,...x,inf:iInfo(x)})).filter(i=>{const st=i.stan||'';
+  if(F.trash)return st==='trash';if(st==='trash')return false;if(st==='arch'&&!F.arch)return false;
+  if(F.cat&&i.cat!==F.cat)return false;if(F.st==='przejechane'&&i.status!=='Przejechane')return false;if(F.st==='nieprzejechane'&&i.status==='Przejechane')return false;
+  if(F.bike&&i.inf.bike!==F.bike)return false;if(F.asf>0&&(i.inf.asf==null||i.inf.asf<F.asf))return false;
+  if(F.q&&!JSON.stringify([i.name,i.from,i.to,i.note,i.info,i.by]).toLowerCase().includes(F.q.toLowerCase()))return false;return true})}
+const stCls=s=>String(s||'').split(' ')[0];
+function viewIdeas(){const F=IF,list=ideaList(),[sk,sd]=F.sort;
+  const val={name:i=>i.name||'',cat:i=>i.cat||'',status:i=>i.status||'',km:i=>i.inf.km||0,up:i=>i.inf.up||0,time:i=>i.inf.time||0,asf:i=>i.inf.asf??-1,bike:i=>i.inf.bike||''};
+  if(F.mode==='list')list.sort((a,b)=>{const x=val[sk](a),y=val[sk](b);return (typeof x==='string'?x.localeCompare(y,'pl'):x-y)*sd});
+  else list.sort((a,b)=>(!!b.route-!!a.route)||(!!b.mini-!!a.mini)||(a.name||'').localeCompare(b.name||'','pl'));
+  const nTrash=Object.values(S.col.ideas).filter(x=>x.stan==='trash').length;
+  if(F.mode==='tiles')later(()=>list.forEach(i=>{if(!i.mini)return;const m=baseMap('mm_'+i.id,miniOpt);if(!m)return;const pl=L.polyline(pdec(i.mini),{color:'#c2410c',weight:4}).addTo(m);m.fitBounds(pl.getBounds(),{padding:[12,12]})}));
+  const acts=i=>!ADM()?'':F.trash?`<button data-ia="restore" data-id="${esc(i.id)}">↩ przywróć</button><button data-ia="kill" data-id="${esc(i.id)}" style="color:#b91c1c">usuń na zawsze</button>`
+    :`<button data-ia="${i.stan==='arch'?'unarch':'arch'}" data-id="${esc(i.id)}" title="archiwum">${i.stan==='arch'?'↩ z archiwum':'🗄 archiwum'}</button><button data-ia="trash" data-id="${esc(i.id)}" title="do czyśćca" aria-label="Do czyśćca">🗑</button>`;
+  const chips=(k,arr)=>arr.map(([v,l])=>`<button class="fchip${F[k]===v?' on':''}" data-if2="${k}|${esc(v)}">${esc(l)}</button>`).join('');
+  const tile=i=>{const f=i.inf;return `<div class="icard${i.stan==='arch'?' arch':''}" data-iopen="${esc(i.id)}" tabindex="0">
+    <div class="mini">${i.mini?`<div id="mm_${esc(i.id)}" style="position:absolute;inset:0"></div>`:`<div class="none">brak przebiegu trasy${ADM()?'<br>(wklej link w szczegółach)':''}</div>`}<span class="tag">${esc(i.cat||'')}</span>${i.route?'<span class="star">karta trasy</span>':''}<div class="acts">${acts(i)}</div></div>
+    <div class="cb"><div class="t">${esc(i.name||'(bez nazwy)')}${i.stan==='arch'?' <span class="pill">archiwum</span>':''}</div>
+    <div class="s">${esc([i.from,i.to].filter(Boolean).join(' → '))}${i.back?' · powrót: '+esc(i.back):''}</div>
+    <div class="row" style="gap:4px"><span class="pill ${esc(stCls(i.status))}">${esc(i.status||'')}</span>${f.bike?`<span class="bk ${bkClass(f.bike)}">${esc(f.bike)}</span>`:''}${f.asf!=null?`<span class="pill">asfalt ${f.asf}%</span>`:''}</div>
+    <div class="stats"><span>📏 <b>${f.km?fmt1(f.km):'–'}</b> km</span><span>⛰ <b>${f.up!=null?f.up:'–'}</b> m</span><span>⏱ <b>${f.time?hhmm(f.time):'–'}</b> h</span></div></div></div>`};
+  const h=(k,t,n)=>`<th class="sort${n?' r':''}" data-isort="${k}">${t}${sk===k?(sd>0?' ▲':' ▼'):''}</th>`;
+  const tbl=`<div class="scroll"><table class="stack"><thead><tr>${h('name','Nazwa')}${h('cat','Kategoria')}${h('status','Stan')}${h('km','km',1)}${h('up','↑ m',1)}${h('time','czas 20 km/h',1)}${h('asf','asfalt',1)}${h('bike','rower')}<th></th></tr></thead><tbody>
+    ${list.map(i=>`<tr class="clk" data-iopen="${esc(i.id)}"><td><b>${esc(i.name||'(bez nazwy)')}</b>${i.route?' 🗺':''}<div class="mut" style="font-size:13px">${esc([i.from,i.to].filter(Boolean).join(' → '))}</div></td><td>${esc(i.cat||'')}</td><td><span class="pill ${esc(stCls(i.status))}">${esc(i.status||'')}</span>${i.stan==='arch'?' <span class="pill">archiwum</span>':''}</td><td class="r">${fmt1(i.inf.km)}</td><td class="r">${i.inf.up??'–'}</td><td class="r">${hhmm(i.inf.time)}</td><td class="r">${i.inf.asf!=null?i.inf.asf+'%':'–'}</td><td>${i.inf.bike?`<span class="bk ${bkClass(i.inf.bike)}">${esc(i.inf.bike)}</span>`:'–'}</td><td class="acts2">${acts(i)}</td></tr>`).join('')||'<tr><td colspan="9" class="mut">Brak pomysłów dla tego filtra.</td></tr>'}</tbody></table></div>`;
+  return `<div class="row"><h2 style="margin:0">${F.trash?'Czyściec':'Bank pomysłów'}</h2><span class="sp"></span>${ADM()?`<button class="pri" data-newroute="1">+ Dodaj trasę z linku</button><button data-newidea="1">+ Pomysł bez trasy</button><button data-itrash="${F.trash?0:1}">${F.trash?'← wróć do banku':'🗑 Czyściec ('+nTrash+')'}</button>`:CAN('ideas/')?'<button class="pri" data-newidea="1">+ Zaproponuj pomysł</button>':''}</div>
+  ${F.trash?'<p class="mut">Usunięte pomysły czekają tu, aż przywrócisz je albo usuniesz na zawsze. Czyściec opróżniasz ręcznie.</p>':'<p class="mut">Kliknij kafelek: pełna karta trasy (mapa, warianty, profil, nawierzchnie, dojazdy) albo szczegóły pomysłu. Czas liczony przy 20 km/h.</p>'}
+  ${S.newRoute&&ADM()?`<div class="card" style="margin-bottom:12px"><b>Nowa trasa z linku</b><div class="row" style="margin-top:6px"><input type="url" id="nrl" placeholder="link: Ride with GPS, komoot (publiczna lub z share_token) albo MapHub" style="flex:1;min-width:240px"><select id="nrc" style="width:auto">${IDEA_CAT.map(c=>`<option>${c}</option>`).join('')}</select><button class="pri" data-nrgo="1">Pobierz trasę</button><button data-newroute="0">Anuluj</button></div><p class="mut" id="nrmsg" style="font-size:13px">Pobieram przebieg, potem liczę nawierzchnię i wysokości (do minuty).</p></div>`:''}
+  <div class="bar2"><span class="lab">Widok</span><button class="fchip${F.mode==='tiles'?' on':''}" data-imode="tiles">▦ kafelki</button><button class="fchip${F.mode==='list'?' on':''}" data-imode="list">☰ lista</button><input data-iq="1" type="search" placeholder="Szukaj…" value="${esc(F.q)}" style="width:200px;min-height:34px" aria-label="Szukaj"></div>
+  <div class="bar2"><span class="lab">Kategoria</span>${chips('cat',[['','wszystkie'],...IDEA_CAT.map(c=>[c,c])])}</div>
+  <div class="bar2"><span class="lab">Stan</span>${chips('st',[['','wszystkie'],['przejechane','przejechane'],['nieprzejechane','nieprzejechane']])}<label class="mut" style="font-size:14px;display:flex;gap:4px;align-items:center"><input type="checkbox" data-iarch="1" style="width:20px;min-height:20px"${F.arch?' checked':''}> pokaż archiwum</label></div>
+  <div class="bar2"><span class="lab">Rower</span>${chips('bike',[['','wszystkie'],['Szosa','Szosa'],['MTB / Gravel','MTB / Gravel'],['MTB','MTB (czyste)']])}<span class="mut" style="font-size:14px">asfalt min. <b>${F.asf}%</b></span><input type="range" data-iasf="1" min="0" max="100" step="10" value="${F.asf}" style="width:140px;min-height:0;padding:0;border:0" aria-label="Minimalny procent asfaltu"></div>
+  <p class="mut" style="font-size:13px;margin:0 0 10px">Znaleziono: ${list.length}</p>
+  ${F.mode==='tiles'?`<div class="ig">${list.map(tile).join('')||'<p class="mut">Brak pomysłów dla tego filtra.</p>'}</div>`:tbl}${ideaModal()}`}
+function viewRouteOfIdea(iid){const x=S.col.ideas[iid];if(!x)return '<p>Nie ma takiego pomysłu.</p><p><a href="#" data-go="pomysly">← Bank pomysłów</a></p>';
+  const c=getRoute(x.route);
+  return `<p><a href="#" data-go="pomysly">← Bank pomysłów</a></p><div class="row"><h2 style="margin:0">${esc(okCard(c)&&c.title||x.name||'')}</h2><span class="sp"></span><button data-idea="${esc(iid)}">Szczegóły pomysłu</button>${W()?`<button data-plan="${esc(iid)}">Do kalendarza</button>`:''}</div>
+  <p class="mut" style="margin:4px 0 12px">${esc([okCard(c)?c.sub:'',x.status].filter(Boolean).join(' · '))}</p>${vRoute(c,x.route,false)}${ideaModal()}`}
+async function newRouteFromLink(){const u=($('#nrl')||{}).value||'',cat=($('#nrc')||{}).value||'1 dzień',msg=$('#nrmsg');if(!url(u)){msg.textContent='Wklej pełny link (https:\/\/…).';return}
+  msg.textContent='Pobieram trasę…';try{const c=JSON.parse(await run('api_importRoute',S.code,u));if(!(c.vars||[]).length)throw new Error('w linku nie ma przebiegu trasy');
+    const iid=newId('ideas'),cid='r_'+iid;c.owner=iid;RC[cid]=c;
+    msg.textContent='Liczę nawierzchnię i wysokości…';for(let i=0;i<c.vars.length&&i<6;i++){try{c.vars[i]={...c.vars[i],...JSON.parse(await run('api_routeEnrich',S.code,JSON.stringify(c.vars[i]),0))}}catch(e){}}
+    S.pend++;await run('api_save','routes/'+cid,JSON.stringify(c),S.code).finally(()=>{S.pend--});
+    save('ideas/'+iid,{name:c.title||'Nowa trasa',cat,status:'Pomysł',by:S.me||'',year:S.year,url:u,route:cid});syncIdea(cid);S.newRoute=false;go('r-'+iid)}
+  catch(e){msg.textContent='Nie udało się: '+(e.message||e)}}
+
+/* ---------- ekipa i zbiórki: mapa + tabele ---------- */
+const CREW={meet:'',v:'mtb',pair:null};
+function viewCrew2(){const HG=homeGeoMap(),MG=meetGeoMap(),hs=allHomes(),ms=meets().map(m=>m.name).filter(Boolean);
+  const allM=[...new Set(ms.concat(((S.col.config.dist||{}).list||[]).map(d=>d.meet).filter(Boolean)))];
+  if(!CREW.meet||!allM.includes(CREW.meet))CREW.meet=allM.find(n=>MG[n])||allM[0]||'';
+  const meet=CREW.meet,sp=CREW.v==='mtb'?20:26,COLS=['#e4572e','#2e86ab','#7fb800','#9b5de5','#f18f01','#00a6a6','#c81d77','#545454'];getRoute('_ekipa');
+  later(()=>{const m=baseMap('crewmap');if(!m)return;const pts=[];
+    hs.forEach((h,k)=>{const l=eLine(h,meet),d=hdist(h,meet);if(l)L.polyline(pdec(l.poly),{color:COLS[k%8],weight:4,opacity:.85}).addTo(m).bindTooltip(esc(h)+' → '+esc(meet)+': '+fmt1(d&&d.km)+' km, '+hhmm(d&&d.km/sp*60));
+      if(HG[h]){mk(m,HG[h],homeWho(h)||h,'home',h+(homeWho(h)?' – '+homeWho(h):''));pts.push(HG[h])}});
+    ms.forEach(n=>{if(!MG[n])return;mk(m,MG[n],n,n===meet?'meet':'off').on('click',()=>{CREW.meet=n;render()});pts.push(MG[n])});
+    if(CREW.pair){const p=ePair(...CREW.pair);if(p)L.polyline(pdec(p.poly),{color:'#111',weight:4,dashArray:'6 5'}).addTo(m)}
+    if(W()&&S.pin)m.on('click',e=>setGeo(S.pin,[e.latlng.lat,e.latlng.lng]));
+    if(pts.length)m.fitBounds(L.latLngBounds(pts),{padding:[30,30]});else m.setView([52.38,16.9],11)});
+  const ab=n=>String(n).replace('Wartostrada przy R.Starołeka','Wartostrada').replace('Decathlon Komorniki','Decathlon').replace('Rogalinek-Sklep','Rogalinek');
+  const noHome=plist().filter(p=>!p.home).map(p=>p.name);
+  const pinSel=W()?`<div class="row" style="margin-top:8px"><select data-pin="1" style="width:auto" aria-label="Ustaw na mapie"><option value="">Ustaw pozycję na mapie…</option>${[...ms.map(n=>['meet',n]),...hs.map(h=>['home',h])].map(([k,n])=>`<option value="${esc(k+':'+n)}"${S.pin===k+':'+n?' selected':''}>${k==='meet'?'Zbiórka':'Dom'}: ${esc(n)}${(k==='meet'?MG[n]:HG[n])?' ✔':''}</option>`).join('')}</select>${S.pin?`<span class="mut" style="font-size:14px">Kliknij na mapie miejsce dla „${esc(S.pin.split(':').slice(1).join(':'))}”.</span><button data-pinclr="1">Usuń pozycję</button>`:''}</div>`:'';
+  return `<div class="bar2"><span class="lab">Zbiórka</span>${allM.map(n=>`<button class="fchip${n===meet?' on':''}" data-cmeet="${esc(n)}">${esc(n)}${MG[n]?'':' (brak na mapie)'}</button>`).join('')}</div>
+  <div class="bar2"><span class="lab">Rower</span><button class="fchip${CREW.v==='mtb'?' on':''}" data-cv="mtb">zwykły (20 km/h)</button><button class="fchip${CREW.v==='road'?' on':''}" data-cv="road">szosa (26 km/h)</button></div>
+  <div class="two"><div class="pnl"><div id="crewmap" class="bigmap"></div><p class="mut" style="font-size:13px;margin:6px 0 0">Przy oddaleniu same ikonki 🏠 i 🚩, nazwy po przybliżeniu albo po najechaniu. Kliknij flagę, żeby wybrać zbiórkę.</p>${pinSel}</div>
+  <div class="pnl"><h3 style="margin-top:0">Dojazd do: ${esc(meet)}</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Dom</th><th>Kto</th><th class="r">km</th><th class="r">${CREW.v==='mtb'?'zwykły':'szosa'}</th></tr></thead><tbody>
+   ${hs.map(h=>{const d=hdist(h,meet);return `<tr><td>${esc(h)}</td><td>${esc(homeWho(h))||'–'}</td><td class="r">${d?fmt1(d.km)+(d.src==='OSM'?'*':''):'–'}</td><td class="r">${d?hhmm(CREW.v==='mtb'?d.min:d.km/26*60):'–'}</td></tr>`}).join('')}</tbody></table></div>
+   ${noHome.length?`<p class="mut" style="font-size:13px">Bez domu: ${esc(noHome.join(', '))}</p>`:''}
+   <h3>Wszystkie zbiórki – km z każdego domu</h3><div class="scroll"><table><tr><th>Dom</th>${allM.map(n=>`<th class="r" style="font-size:12px">${esc(ab(n))}</th>`).join('')}</tr>
+   ${hs.map(h=>`<tr><td>${esc(h)}</td>${allM.map(n=>{const d=hdist(h,n);return `<td class="r">${d?fmt1(d.km)+(d.src==='OSM'?'*':''):'–'}</td>`}).join('')}</tr>`).join('')}</table></div>
+   <p class="mut" style="font-size:13px">Kilometry z tabeli Dojazdy; * brak w tabeli – trasa rowerowa OpenStreetMap.</p></div></div>
+  <div class="pnl" style="margin-top:14px"><h3 style="margin-top:0">Odległości między domami (km / czas ${CREW.v==='mtb'?'zwykły':'szosa'}) – kliknij, by zobaczyć na mapie</h3>
+   <div class="scroll"><table class="mtx"><tr><th></th>${hs.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>
+   ${hs.map(a=>`<tr><th>${esc(a)}</th>${hs.map(b=>{if(a===b)return '<td class="d">–</td>';const p=ePair(a,b);return `<td data-cpair="${esc(a)}|${esc(b)}"${CREW.pair&&CREW.pair.includes(a)&&CREW.pair.includes(b)?' class="selc"':''}>${p?fmt1(p.km)+'<div class="mut" style="font-size:12px">'+hhmm(p.km/sp*60)+'</div>':'–'}</td>`}).join('')}</tr>`).join('')}</table></div>
+   <p class="mut" style="font-size:13px">Dom–dom: trasa rowerowa OpenStreetMap.</p></div>`}
+
+/* ---------- wyjazd: etapy, opis i trasa, pociągi, import planu ---------- */
+const STAGE_TABS={eq:'eq',pkt:'poi',koszt:'cost',rozl:'rozl'};
+const ready=t=>t.status==='potwierdzony'||t.status==='odbyty';
+const stageOn=(t,k)=>ready(t)&&!!((t.stages||{})[k]);
+function tOpis(t,p,id){const facts=[['Zbiórka',t.meet?t.meet+(t.startTime?', '+t.startTime:''):''],['Dystans',t.km?t.km+(/km/.test(t.km)?'':' km'):''],['Rower',/^(r1|rk)$/.test(t.type||'')||t.bike?bikeOf(t):''],['Organizator',t.org]].filter(x=>x[1]);
+  const idea=t.idea&&S.col.ideas[t.idea];const withR=Object.entries(S.col.ideas).filter(([k,x])=>x.route&&x.stan!=='trash').sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||'','pl'));
+  const adm=W()?`<div class="row" style="margin:8px 0">${t.route?(idea&&idea.route?`<button data-rrefresh="${esc(id)}">⟳ Odśwież z banku pomysłów</button>`:''):''}<select data-rpick="${esc(id)}" style="width:auto;max-width:360px" aria-label="Trasa z banku"><option value="">${t.route?'Zamień trasę na inną z banku…':'Wybierz trasę z banku pomysłów…'}</option>${withR.map(([k,x])=>`<option value="${esc(k)}">${esc(x.name||k)}</option>`).join('')}</select></div><p class="mut" style="font-size:13px">Wyjazd ma własną kopię karty trasy. Zmiany w banku nie nadpisują wyjazdu, dopóki nie klikniesz „Odśwież z banku”.</p>`:'';
+  const top=`<div class="card"><div class="row" style="gap:6px 20px">${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')||'<span class="mut">Podstawowe dane ustawia admin w zakładce Plan.</span>'}</div>${t.desc?`<p class="pre" style="margin-bottom:0">${esc(t.desc)}</p>`:''}</div>${adm}`;
+  if(!t.route)return top+(W()?'':'<p class="mut">Ten wyjazd nie ma jeszcze karty trasy.</p>');
+  return top+vRoute(getRoute(t.route),t.route,true)}
+async function copyRouteTo(tid,iid){const x=S.col.ideas[iid];if(!x||!x.route)return;const dst='w_'+tid;try{await run('api_routeCopy',S.code,x.route,dst,'trips/'+tid);delete RC[dst];save('trips/'+tid,{route:dst,idea:iid});note('Skopiowano kartę trasy „'+(x.name||'')+'” do wyjazdu.','rc');setTimeout(()=>note('','rc'),5000)}catch(e){fail(e)}}
+/* pociągi */
+const BK={from:'',to:'',date:'',time:'',busy:false,res:null,err:''};
+function tKolej(t,p,id){const tr=t.trains||[];
+  const legH=l=>`<div class="leg"><b>${esc(l.dep||'')}${l.arr?'–'+esc(l.arr):''}</b><div><span class="train">${esc(l.nr||'')}</span>${esc(l.from||'')} → ${esc(l.to||'')}<div class="mut" style="font-size:13px">${esc(l.date||'')}${l.note?' · '+esc(l.note):''}</div></div></div>`;
+  const list=tr.length?tr.map((g,i)=>`<div class="card" style="margin-bottom:10px"><div class="row">${W()?`<select data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="dir" data-t="sel" style="width:auto;min-height:32px">${['tam','powrót','na miejscu','opcja'].map(o=>`<option${(g.dir||'tam')===o?' selected':''}>${o}</option>`).join('')}</select>`:`<b>${esc(g.dir||'tam')}</b>`}<span class="sp"></span>${url(g.link)?`<a href="${esc(url(g.link))}" target="_blank" rel="noopener">otwórz w Bilkom ↗</a>`:''}${W()?`<button class="x" data-trdel="${i}" aria-label="Usuń połączenie">×</button>`:''}</div>${(g.legs||[]).map(legH).join('')}${W()?`<input type="text" data-p="${esc(p)}" data-f="trains" data-i="${i}" data-k="note" data-t="text" value="${esc(g.note||'')}" placeholder="uwagi (bilety, rowery, kto kupuje)" style="margin-top:6px">`:g.note?`<p class="mut" style="margin:4px 0 0">${esc(g.note)}</p>`:''}</div>`).join(''):'<p class="mut">Brak dodanych połączeń.</p>';
+  if(!BK.date)BK.date=t.start||'';
+  const res=BK.res?(BK.res.list||[]).map((c,k)=>`<div class="card" style="margin-top:8px"><div class="row"><b>${esc(c.dep)} → ${esc(c.arr)}</b><span class="mut">${esc(c.date)} · przesiadki: ${c.ch}</span><span class="sp"></span>${W()?`<button data-tradd="${k}">+ dodaj do wyjazdu</button>`:''}</div>${c.legs.map(legH).join('')}</div>`).join('')||'<p class="mut">Brak połączeń w tym czasie.</p>':'';
+  return `<div class="cols"><div><h3 style="margin-top:0">Połączenia wyjazdu</h3>${W()?`<div class="row" style="margin-bottom:8px"><input type="url" id="bkl" placeholder="wklej link z Bilkom (koszyk z pociągami)" style="flex:1;min-width:220px"><button class="pri" data-bklink="1">Dodaj</button></div><p class="mut" style="font-size:13px">Po wklejeniu linku apka sama pobiera z rozkładu godziny odjazdu i przyjazdu oraz numery pociągów.</p>`:''}${list}</div>
+  <div><h3 style="margin-top:0">Szukaj najbliższych połączeń</h3><div class="form"><div><label>Skąd</label><input type="text" id="bkf" value="${esc(BK.from)}" placeholder="np. Poznań Główny"></div><div><label>Dokąd</label><input type="text" id="bkt" value="${esc(BK.to)}" placeholder="np. Wolsztyn"></div><div><label>Dzień</label><input type="date" id="bkd" value="${esc(BK.date)}"></div><div><label>Od godziny</label><input type="time" id="bkh" value="${esc(BK.time||'08:00')}"></div></div>
+   <div class="row" style="margin-top:8px"><button class="pri" data-bksearch="1"${BK.busy?' disabled':''}>${BK.busy?'Szukam…':'Szukaj w rozkładzie'}</button>${BK.res&&url(BK.res.url)?`<a href="${esc(BK.res.url)}" target="_blank" rel="noopener">wyniki w Bilkom ↗</a>`:''}</div>
+   ${BK.err?`<p class="mut">${esc(BK.err)}</p>`:''}${res}<p class="mut" style="font-size:13px">Rozkład z Bilkom (PKP). Ceny i miejsca na rowery sprawdzisz w Bilkom.</p></div></div>`}
+/* zdjęcia: galeria nad listą plików; dokumenty Google z podglądem */
+function gPrev(u){u=url(u);if(!u)return '';let m=u.match(/docs\.google\.com[/](document|spreadsheets|presentation)[/]d[/]([\w-]+)/);if(m)return 'https:\/\/docs.google.com/'+m[1]+'/d/'+m[2]+'/preview';
+  m=u.match(/drive\.google\.com[/]file[/]d[/]([\w-]+)/)||u.match(/drive\.google\.com[/]open\?id=([\w-]+)/);if(m)return 'https:\/\/drive.google.com/file/d/'+m[1]+'/preview';return ''}
+function tMedia(t,p,id){const ph=(t.docs||[]).filter(isPhoto),gd=t.gdocs||[];
+  const gal=ph.length?`<h3 style="margin-top:0">Zdjęcia</h3><div class="gal">${ph.map(d=>`<figure data-lb="${esc(d.id)}"><img src="${thumb(d.id)}" alt="${esc(d.name)}" loading="lazy"><figcaption>${esc(d.note||d.name)}</figcaption></figure>`).join('')}</div>`:'';
+  const g=`<h3>Dokumenty Google i opis podróży</h3>${gd.length?gd.map((d,i)=>`<div class="doc"><div class="ic">📄</div><div style="flex:1;min-width:0"><b>${esc(d.name||'dokument')}</b><div class="mut" style="font-size:13px;overflow-wrap:anywhere">${esc(d.note||'')}</div></div>${gPrev(d.url)?`<button data-gprev="${i}">${S.gprev===i?'Zamknij':'Podgląd'}</button>`:''}<a href="${esc(url(d.url))}" target="_blank" rel="noopener">otwórz</a>${W()?`<button class="x" data-gdel="${i}" aria-label="Usuń link">×</button>`:''}</div>${S.gprev===i&&gPrev(d.url)?`<iframe class="emb" src="${esc(gPrev(d.url))}" title="Podgląd: ${esc(d.name)}"></iframe>`:''}`).join(''):'<p class="mut">Brak linków do dokumentów.</p>'}
+   ${W()?`<div class="row" style="margin-top:8px"><input type="text" id="gdn" placeholder="nazwa (np. Opis wyjazdu)" style="width:220px"><input type="url" id="gdu" placeholder="link do Dokumentu / Arkusza / pliku na Dysku Google" style="flex:1;min-width:220px"><button data-gadd="1">+ Dodaj link</button></div><p class="mut" style="font-size:13px">Podgląd działa, gdy dokument jest udostępniony „każdy, kto ma link”.</p>`:''}`;
+  return gal+g+tMapa(t,p,id)}
+/* import planu z Excela / Arkusza Google → rozpiska */
+function loadXlsx(){if(window.XLSX)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https:\/\/cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('nie udało się pobrać czytnika Excela'));document.head.appendChild(s)})}
+function rowsToSched(rows,t){const out=[];let curD=t.start||'';
+  const isT=s=>/^\d{1,2}[:.]\d{2}$/.test(s),toT=s=>{const m=s.match(/^(\d{1,2})[:.](\d{2})/);return String(+m[1]).padStart(2,'0')+':'+m[2]};
+  const toD=s=>{let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return s;m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return ''};
+  let first=true;rows.forEach(r=>{const c=(r||[]).map(x=>String(x==null?'':x).trim()).filter(Boolean);if(!c.length)return;if(first){first=false;if(!c.some(x=>toD(x)||/\d{1,2}[:.]\d{2}/.test(x)))return}let from='',to='',txt=[];
+    c.forEach(x=>{const d=toD(x);if(d){curD=d;return}const tr=x.match(/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})$/);if(tr&&!from){from=toT(tr[1]);to=toT(tr[2]);return}if(isT(x)){if(!from)from=toT(x);else if(!to)to=toT(x);else txt.push(x);return}txt.push(x)});
+    if(!txt.length&&!from)return;out.push({date:curD,from,to,what:txt[0]||'',note:txt.slice(1).join(' · ')})});return out}
+function sheetCells(ws){const rg=XLSX.utils.decode_range(ws['!ref']||'A1:A1'),rows=[];for(let R=rg.s.r;R<=rg.e.r;R++){const row=[];for(let C=rg.s.c;C<=rg.e.c;C++){const c=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!c){row.push('');continue}
+  if(c.t==='n'&&c.z&&XLSX.SSF.is_date(c.z)){const d=XLSX.SSF.parse_date_code(c.v);const tm=String(d.H).padStart(2,'0')+':'+String(d.M).padStart(2,'0');row.push(c.v<1?tm:(d.y+'-'+String(d.m).padStart(2,'0')+'-'+String(d.d).padStart(2,'0')+(d.H||d.M?' '+tm:'')))}
+  else row.push(c.w!=null?c.w:String(c.v))}rows.push(row.flatMap(x=>/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x)?x.split(' '):[x]))}return rows}
+async function importPlan(id,rows,src){const t=S.col.trips[id];const sc=rowsToSched(rows,t);if(!sc.length){note('W '+src+' nie znalazłem wierszy z godziną lub opisem.','ip');return}
+  const cur=t.schedule||[];const rep=cur.length?await ask('Znalazłem '+sc.length+' wierszy w '+src+'. Zastąpić nimi obecną rozpiskę ('+cur.length+' wierszy)? „Anuluj” = dopisz na końcu.'):true;
+  save('trips/'+id,{schedule:rep?sc:[...clone(cur),...sc]});note('Wczytano '+sc.length+' wierszy rozpiski z '+src+'. Sprawdź daty i godziny.','ip');setTimeout(()=>note('','ip'),8000)}
+const planTools=id=>W()?`<div class="card" style="margin-top:14px"><b>Import rozpiski</b> <span class="mut">(kolumny: dzień, godzina od, godzina do, co, uwagi – w dowolnej kolejności, apka sama rozpozna daty i godziny)</span><div class="row" style="margin-top:6px"><label class="btnl">⬆ Z pliku Excel / CSV<input type="file" data-xls="${esc(id)}" accept=".xlsx,.xls,.csv,.ods" hidden></label><input type="url" id="gsl" placeholder="link do Arkusza Google" style="flex:1;min-width:220px"><button data-gsimp="${esc(id)}">Z Arkusza Google</button></div></div>`:'';
+
 /* ---------- render ---------- */
 let pending=false;
 function busy(){const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'}
 function rerender(){if(busy()){pending=true;return}render()}
 function render(){
-  const v=S.view;const sx=scrollX,sy=scrollY;
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('w-')&&a.dataset.v==='kalendarz')));
-  const ms=$('#me');const ps=people();ms.innerHTML='<option value="">– wybierz –</option>'+ps.map(n=>`<option${n===S.me?' selected':''}>${esc(n)}</option>`).join('');
-  $('#app').innerHTML=v.startsWith('w-')?viewTrip(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():viewCal();
-  scrollTo(sx,sy);
+  const v=S.view;const sx=scrollX,sy=scrollY;killMaps();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('w-')&&a.dataset.v==='kalendarz')||(v.startsWith('r-')&&a.dataset.v==='pomysly')));
+  whoBadge();
+  $('#app').innerHTML=(v.startsWith('w-')?viewTrip(v.slice(2)):v.startsWith('r-')?viewRouteOfIdea(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():viewCal())
+    +(S.lb?`<div class="lbox" data-lbx="1" role="dialog" aria-label="Zdjęcie"><img src="${thumb(S.lb).replace('sz=w600','sz=w2000')}" alt=""></div>`:'');
+  scrollTo(sx,sy);runAfter();
   const na=document.querySelector('#nav a.on');if(na&&na.parentNode.scrollWidth>na.parentNode.clientWidth)na.parentNode.scrollLeft=na.offsetLeft-12;
   mountMap();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render()}},0));
-function go(nv){if(nv!==S.view&&nv.startsWith('w-')){S.tab='plan';S.emb=''}S.ideaOpen='';S.view=nv;render();scrollTo(0,0)}
+function go(nv){if(nv!==S.view&&nv.startsWith('w-')){S.tab='opis';S.emb=''}S.ideaOpen='';S.rEd='';S.lb='';S.view=nv;render();scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go],#nav a');if(!a)return;e.preventDefault();go(a.dataset.go||a.dataset.v)});
 
 /* ---------- zdarzenia ---------- */
-$('#me').addEventListener('change',e=>{S.me=e.target.value;lsSet('dw-me',S.me);render()});
 const app=$('#app');
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ideaOpen&&S.view==='pomysly'){S.ideaOpen='';render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.ideaOpen||S.lb)){S.ideaOpen='';S.lb='';render()}});
 app.addEventListener('change',e=>{
   const el=e.target,d=el.dataset;
   if(d.hide){S.hide[d.hide]=!el.checked;render();return}
@@ -705,6 +1038,7 @@ app.addEventListener('click',async e=>{
   if(d.pinclr){if(S.pin)setGeo(S.pin,'');return}
   if(d.gearopen){S.gearList=d.gearopen;lsSet('dw-gl',d.gearopen);S.tab='eq';render();scrollTo(0,0);return}
   if(!connected)return;
+  if(d.newidea&&!W()&&CAN('ideas/')){const id=newId('ideas');save('ideas/'+id,{name:'Nowy pomysł',cat:'1 dzień',status:'Pomysł',by:S.me,year:S.year,from:'Poznań'});S.ideaOpen=id;render();return}
   if(d.rsvp){if(!S.me)return;const id=d.rsvp,cur=votes(id)[S.me];const nv=cur===d.v?null:d.v;const v={...votes(id),[S.me]:nv};save('rsvp/'+id,{v},{v:{[S.me]:nv}});return}
   if(d.upload){if(!W())return;b.disabled=true;await upload(d.upload);return}
   if(d.varsfrom&&W()){const id=S.view.slice(2),t=S.col.trips[id]||{};save('trips/'+id,{vars:(t.routes||[]).filter(r=>r.name||r.km).map(r=>({dir:'tam',name:r.name||'',meet:t.meet||'',desc:r.note||'',km:r.km??'',stops:r.stops??'',url:r.url||''}))});return}
@@ -717,13 +1051,72 @@ app.addEventListener('click',async e=>{
   if(d.sort){const id=S.view.slice(2),t=S.col.trips[id],arr=clone(t[d.sort]||[]);arr.sort(d.sort==='schedule'?(a,b)=>((a.date||'')+(a.from||'')).localeCompare((b.date||'')+(b.from||'')):(a,b)=>(a.day||'').localeCompare(b.day||'')||(num(a.km)??1e9)-(num(b.km)??1e9));save('trips/'+id,{[d.sort]:arr});return}
   if(d.deltrip){if(!(await ask('Usunąć cały wyjazd „'+(S.col.trips[d.deltrip].title||'')+'” razem z planem i rozliczeniem? Tego nie da się cofnąć.')))return;del('trips/'+d.deltrip);del('rsvp/'+d.deltrip);go('kalendarz');return}
   if(d.copy){const t=clone(S.col.trips[d.copy]);const id=newId('trips');t.title=(t.title||'')+' (kopia)';t.status='pomysł';t.expenses=[];t.crew=[];save('trips/'+id,t);go('w-'+id);return}
-  if(d.newidea){const id=newId('ideas');save('ideas/'+id,{name:'Nowy pomysł',cat:'1 dzień',status:'Pomysł',by:S.me||'',year:S.year,from:'Poznań'});S.ideaF={cat:'',st:'',q:''};render();return}
+  if(d.newidea){const id=newId('ideas');save('ideas/'+id,{name:'Nowy pomysł',cat:'1 dzień',status:'Pomysł',by:S.me||'',year:S.year,from:'Poznań'});S.ideaOpen=id;render();return}
   if(d.delidea){if(!(await ask('Usunąć pomysł „'+(S.col.ideas[d.delidea].name||'')+'”?')))return;del('ideas/'+d.delidea);return}
-  if(d.plan){const x=S.col.ideas[d.plan];const ty={'1 dzień':'r1','Kilkudniowa':'rk','Góry':'gory','Pieszo':'piesza','Wyzwanie':'r1'}[x.cat]||'city';const id=newId('trips');save('trips/'+id,{title:x.name||'',type:ty,status:'pomysł',km:x.km||'',desc:[x.from&&x.to?x.from+' → '+x.to:'',x.back?'Powrót: '+x.back:'',x.note||''].filter(Boolean).join('\n'),links:url(x.url)?[{label:'Trasa z Banku pomysłów',url:x.url}]:[],idea:d.plan});if(x.status==='Pomysł')save('ideas/'+d.plan,{status:'Zaplanowane'});go('w-'+id);return}
+  if(d.plan){const x=S.col.ideas[d.plan];const ty={'1 dzień':'r1','Kilkudniowa':'rk','Góry':'gory','Pieszo':'piesza','Wyzwanie':'r1'}[x.cat]||'r1';const id=newId('trips');save('trips/'+id,{title:x.name||'',type:ty,status:'pomysł',km:x.km||'',desc:[x.from&&x.to?x.from+' → '+x.to:'',x.back?'Powrót: '+x.back:'',x.note||''].filter(Boolean).join('\n'),links:url(x.url)?[{label:'Trasa z Banku pomysłów',url:x.url}]:[],idea:d.plan});if(x.status==='Pomysł')save('ideas/'+d.plan,{status:'Zaplanowane'});if(x.route)copyRouteTo(id,d.plan);go('w-'+id);return}
   if(d.dupgear){const g=clone(S.col.gear[d.dupgear]);const id=newId('gear');g.name=(g.name||'lista')+' (kopia)';g.owner=S.me||g.owner;save('gear/'+id,g);S.gearList=id;lsSet('dw-gl',id);render();return}
   if(d.uncheck){const g=S.col.gear[d.uncheck];save('gear/'+d.uncheck,{items:clone(g.items||[]).map(x=>({...x,ok:false}))});return}
   if(d.delgear){if(!(await ask('Usunąć listę „'+(S.col.gear[d.delgear].name||'')+'”?')))return;del('gear/'+d.delgear);S.gearList='';render();return}
 });
+
+/* ---------- zdarzenia v13 ---------- */
+function setIdea(id,patch){save('ideas/'+id,patch)}
+app.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-iopen],[data-ia],[data-if2],[data-imode],[data-isort],[data-itrash],[data-newroute],[data-nrgo],[data-rp],[data-vsp],[data-red],[data-rvdel],[data-rimp],[data-renr],[data-cmeet],[data-cv],[data-cpair],[data-rrefresh],[data-bklink],[data-bksearch],[data-tradd],[data-trdel],[data-gadd],[data-gdel],[data-gprev],[data-lb],[data-lbx],[data-gsimp]');if(!t)return;const d=t.dataset;
+  if(d.iopen!==undefined){if(e.target.closest('.acts,.acts2'))return;const x=S.col.ideas[d.iopen];if(!x)return;if(x.route)go('r-'+d.iopen);else{S.ideaOpen=d.iopen;render()}return}
+  if(d.ia){e.stopPropagation();if(!ADM())return;const id=d.id,x=S.col.ideas[id];if(!x)return;
+    if(d.ia==='arch')setIdea(id,{stan:'arch'});else if(d.ia==='unarch'||d.ia==='restore')setIdea(id,{stan:''});else if(d.ia==='trash')setIdea(id,{stan:'trash'});
+    else if(d.ia==='kill'){if(!(await ask('Usunąć „'+(x.name||'')+'” na zawsze, razem z kartą trasy? Tego nie da się cofnąć.')))return;if(x.route&&/^r_/.test(x.route))del('routes/'+x.route);del('ideas/'+id)}return}
+  if(d.if2){const [k,v]=d.if2.split('|');IF[k]=IF[k]===v&&v?'':v;render();return}
+  if(d.imode){IF.mode=d.imode;lsSet('dw-im',d.imode);render();return}
+  if(d.isort){IF.sort=IF.sort[0]===d.isort?[d.isort,-IF.sort[1]]:[d.isort,1];render();return}
+  if(d.itrash){IF.trash=d.itrash==='1';render();return}
+  if(d.newroute){S.newRoute=d.newroute==='1';render();return}
+  if(d.nrgo){t.disabled=true;await newRouteFromLink();t.disabled=false;return}
+  if(d.rp){const [cid,k,i]=d.rp.split('|');const s=selOf(cid);if(k==='opt')s.opt=+i;else if(k==='tam')s.tam=+i;else if(k==='pow')s.pow=+i;else s.v=+i;render();return}
+  if(d.vsp){VSP=+d.vsp;render();return}
+  if(d.red!==undefined){S.rEd=d.red;render();return}
+  if(d.cmeet){CREW.meet=d.cmeet;render();return}
+  if(d.cv){CREW.v=d.cv;render();return}
+  if(d.cpair){CREW.pair=d.cpair.split('|');render();return}
+  if(d.lb){S.lb=d.lb;render();return}
+  if(d.lbx){S.lb='';render();return}
+  if(d.gprev){S.gprev=S.gprev===+d.gprev?null:+d.gprev;render();return}
+  if(d.bksearch){BK.from=$('#bkf').value.trim();BK.to=$('#bkt').value.trim();BK.date=$('#bkd').value;BK.time=$('#bkh').value||'08:00';if(!BK.from||!BK.to||!BK.date){BK.err='Wpisz stację początkową, końcową i dzień.';render();return}
+    BK.busy=true;BK.err='';BK.res=null;render();try{BK.res=JSON.parse(await run('api_bilkomSearch',BK.from,BK.to,BK.date,BK.time))}catch(err){BK.err='Nie udało się: '+(err.message||err)}BK.busy=false;render();return}
+  const id=S.view.slice(2),tr=S.col.trips[id];
+  if(!W())return;
+  if(d.rvdel){const [cid,i]=d.rvdel.split('|');const c=RC[cid];if(!okCard(c))return;if(!(await ask('Usunąć wariant „'+c.vars[+i].name+'”?')))return;const vs=clone(c.vars);vs.splice(+i,1);saveRoute(cid,{vars:vs,opts:null});selOf(cid).v=0;return}
+  if(d.rimp){const cid=d.rimp,u=$('#rimp').value.trim(),msg=$('#rmsg');if(!url(u)){msg.textContent='Wklej pełny link.';return}t.disabled=true;msg.textContent='Pobieram…';
+    try{const n=JSON.parse(await run('api_importRoute',S.code,u));const c=RC[cid];const vs=[...clone(c.vars||[]),...(n.vars||[]).map((x,k)=>({...x,col:['#e4572e','#2e86ab','#7fb800','#9b5de5','#f18f01','#00a6a6','#c81d77','#545454','#ffb400'][((c.vars||[]).length+k)%9]}))];
+      await saveRoute(cid,{vars:vs,pois:[...(c.pois||[]),...(n.pois||[])],links:[...(c.links||[]),...(n.links||[])]});msg.textContent='Dodano '+(n.vars||[]).length+' wariant(y). Liczę nawierzchnię…';await enrichRoute(cid)}catch(err){msg.textContent='Nie udało się: '+(err.message||err)}t.disabled=false;return}
+  if(d.renr){t.disabled=true;await enrichRoute(d.renr);t.disabled=false;return}
+  if(d.rrefresh){const x=S.col.ideas[tr.idea];if(!x||!x.route)return;if(!(await ask('Zastąpić kartę trasy wyjazdu aktualną kartą z banku pomysłów?')))return;copyRouteTo(id,tr.idea);return}
+  if(d.bklink){const u=$('#bkl').value.trim();if(!url(u))return;t.disabled=true;t.textContent='Pobieram…';
+    try{const legs=JSON.parse(await run('api_bilkomLink',u));save('trips/'+id,{trains:[...clone(tr.trains||[]),{dir:'tam',link:u,legs}]})}catch(err){note('Bilkom: '+(err.message||err),'bk');setTimeout(()=>note('','bk'),8000)}t.disabled=false;t.textContent='Dodaj';return}
+  if(d.tradd){const c=BK.res&&BK.res.list[+d.tradd];if(!c)return;save('trips/'+id,{trains:[...clone(tr.trains||[]),{dir:'tam',link:BK.res.url||'',legs:c.legs}]});return}
+  if(d.trdel){const a=clone(tr.trains||[]);if(!(await ask('Usunąć to połączenie?')))return;a.splice(+d.trdel,1);save('trips/'+id,{trains:a});return}
+  if(d.gadd){const n=$('#gdn').value.trim(),u=$('#gdu').value.trim();if(!url(u))return;save('trips/'+id,{gdocs:[...clone(tr.gdocs||[]),{name:n||'Dokument',url:u}]});return}
+  if(d.gdel){const a=clone(tr.gdocs||[]);a.splice(+d.gdel,1);save('trips/'+id,{gdocs:a});S.gprev=null;return}
+  if(d.gsimp){const u=$('#gsl').value.trim();if(!url(u))return;t.disabled=true;try{importPlan(d.gsimp,await run('api_sheetRows',S.code,u),'Arkuszu Google')}catch(err){note('Arkusz: '+(err.message||err),'ip')}t.disabled=false;return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.iopen!==undefined)e.target.click()});
+app.addEventListener('change',async e=>{const el=e.target,d=el.dataset;
+  if(d.iarch){IF.arch=el.checked;render();return}
+  if(d.iasf){IF.asf=+el.value;render();return}
+  if(d.rmeet){selOf(d.rmeet).meet=el.value;render();return}
+  if(d.rstart){selOf(d.rstart).start=el.value;render();return}
+  if(d.xls){const f=el.files[0];if(!f)return;try{await loadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellNF:true});importPlan(d.xls,sheetCells(wb.Sheets[wb.SheetNames[0]]),'pliku „'+f.name+'”')}catch(err){note('Excel: '+(err.message||err),'ip')}el.value='';return}
+  if(!W())return;
+  if(d.rbike){saveRoute(d.rbike,{bike:el.value});syncIdea(d.rbike);return}
+  if(d.rf){const i=d.rf.indexOf('|'),cid=d.rf.slice(0,i),k=d.rf.slice(i+1);const v=el.value;
+    const patch=k==='planTxt'?{plan:txtPairs(v)}:k==='plan2Txt'?{plan2:txtPairs(v)}:k==='linksTxt'?{links:txtLinks(v)}:k==='stops'?{stops:num(v)}:{[k]:v};saveRoute(cid,patch);return}
+  if(d.rmeets){const [cid,m]=d.rmeets.split('|');const c=RC[cid];let a=[...(c.meets||[])];if(el.checked){if(!a.includes(m))a.push(m)}else a=a.filter(x=>x!==m);saveRoute(cid,{meets:a});return}
+  if(d.rv){const [cid,i,k]=d.rv.split('|');const c=RC[cid];const vs=clone(c.vars);vs[+i][k]=el.value;saveRoute(cid,{vars:vs});return}
+  if(d.rpick){const v=el.value;if(!v)return;const tid=d.rpick;if(S.col.trips[tid].route&&!(await ask('Zastąpić obecną kartę trasy wyjazdu?'))){el.value='';return}copyRouteTo(tid,v);return}
+  if(d.stage){const id=S.view.slice(2),t=S.col.trips[id];save('trips/'+id,{stages:{...(t.stages||{}),[d.stage]:el.checked}});return}
+});
+app.addEventListener('input',e=>{if(e.target.dataset.iq){IF.q=e.target.value;clearTimeout(S._qt2);S._qt2=setTimeout(()=>{render();const q=app.querySelector('[data-iq]');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},350)}});
 
 /* ---------- eksport .ics ---------- */
 async function ics(which){
@@ -737,16 +1130,8 @@ async function ics(which){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}catch(err){note('Plik nie został zapisany: '+err.message,'i')}
 }
 
-/* ---------- tryb edycji ---------- */
-function editBtn(){const b=$('#edit');b.textContent=S.editor?'Edytor: '+(S.editorName||'tak')+' · wyloguj':'Tryb edycji';}
-$('#edit').addEventListener('click',async()=>{
-  if(S.editor){S.editor=false;S.admin=false;S.code='';lsSet('dw-code','');editBtn();note('','e');render();return}
-  const d=$('#dlgC');d.style.display='flex';const inp=$('#code');inp.value='';inp.focus();$('#codeErr').textContent='';
-});
-$('#codeN').addEventListener('click',()=>{$('#dlgC').style.display='none'});
-$('#codeF').addEventListener('submit',async e=>{e.preventDefault();const c=$('#code').value.trim();if(!c)return;$('#codeErr').textContent='Sprawdzam…';
-  try{const r=await run('api_check',c);if(r&&r.ok){S.editor=true;S.code=c;S.editorName=r.name||'';S.admin=!!r.admin;lsSet('dw-code',c);if(r.me&&!S.me){S.me=r.me;lsSet('dw-me',r.me)}$('#dlgC').style.display='none';editBtn();render()}else $('#codeErr').textContent='Nieprawidłowy kod.'}catch(err){$('#codeErr').textContent='Błąd: '+err.message}});
-
+/* ---------- kto jest zalogowany (tylko z osobistego linku) ---------- */
+function whoBadge(){const b=$('#who');if(!b)return;b.innerHTML=S.editor?`${esc(S.me||S.editorName||'')}${S.admin?' <span class="adm">ADMIN</span>':''}`:'<span class="mut2">podgląd</span>'}
 /* ---------- osobiste linki, apka, powiadomienia ---------- */
 function linkK(){
   if(!GAS){const u=new URLSearchParams(location.search),k=u.get('k');if(k){u.delete('k');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}return Promise.resolve(k||'')}
@@ -800,8 +1185,8 @@ async function load(first){
 (async()=>{
   render();
   const k=await linkK();if(k){S.code=k;lsSet('dw-code',k)}
-  if(S.code){try{const r=await run('api_check',S.code);if(r&&r.ok){S.editor=true;S.editorName=r.name||'';S.admin=!!r.admin;if(r.me&&(k||!S.me)){S.me=r.me;lsSet('dw-me',r.me)}if(k)note('Witaj, '+(r.me||r.name)+'! Ten link otwiera Twój dostęp z prawem edycji. Nie przekazuj go dalej.','k')}else{S.code='';lsSet('dw-code','');if(k)note('Ten osobisty link jest nieaktualny. Poproś Gubana o nowy.','k')}}catch{S.editor=!GAS&&!!S.code}}
-  editBtn();
+  if(S.code){try{const r=await run('api_check',S.code);if(r&&r.ok){S.editor=true;S.editorName=r.name||'';S.admin=!!r.admin;S.me=r.me||r.name||'';if(k)note('Witaj, '+(r.me||r.name)+'! Ten link otwiera Twój dostęp z prawem edycji. Nie przekazuj go dalej.','k')}else{S.code='';lsSet('dw-code','');if(k)note('Ten osobisty link jest nieaktualny. Poproś Gubana o nowy.','k')}}catch{S.editor=false}}
+  whoBadge();
   await load(true);
   setInterval(()=>load(),60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
