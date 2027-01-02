@@ -469,7 +469,7 @@ function tPlan(t,p){
    ${fld(p,'startTime','Godzina rozpoczęcia',t.startTime,'time')}${fld(p,'endTime','Godzina zakończenia (orientacyjnie)',t.endTime,'time')}
    ${fld(p,'place','Miejsce (lokal, adres)',t.place,'text',null,1)}${fld(p,'placeUrl','Link do mapy lub strony miejsca',t.placeUrl,'text',null,1)}
    ${fld(p,'dw','Spotkanie Dzikich Wieprzy',t.dw||'tak','sel',[['tak','Tak'],['nie','Nie – inne wydarzenie']])}${fld(p,'org','Organizator',t.org,'sel',['',...people()])}
-   ${fld(p,'desc','Opis (porządek spotkania, sprawy do omówienia)',t.desc,'area',null,1)}
+   ${fld(p,'desc','Opis (lokal, rezerwacja, uwagi)',t.desc,'area',null,1)}
    <p class="mut wide" style="font-size:13px;margin:0">Dla spotkania ukryłem pola rowerowe (zbiórka, rower, dystans) i zakładki trasy. Wpisane w nich dane zostają i wrócą po zmianie typu.</p></div></div>
    <div><h3 style="margin-top:0">Plan spotkania</h3><div class="sched">${read||'<p class="mut">Plan jest pusty. Dodaj punkty poniżej.</p>'}</div></div></div>
    <details${sch.length?'':' open'} style="margin-top:16px"><summary><b>Edytuj plan godzinowy</b></summary>
