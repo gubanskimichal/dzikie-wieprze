@@ -171,6 +171,9 @@ tr.base td{font-weight:700;background:var(--soft)}
 .bigmap{height:440px;border-radius:10px;z-index:0}@media(max-width:600px){.bigmap{height:320px}}
 .bar2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .fsels{gap:8px}.fsel{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}.fsel select{width:auto;min-height:34px;font-size:14px;max-width:190px}
+.dayc .dayg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+button.vote{min-height:30px;padding:2px 10px;font-size:13px}button.vote.on{background:#fde68a;color:#3b2a20;border-color:#d97706}
+.sos table{margin-bottom:6px}@media print{button,.tabs,.stg{display:none!important}}
 .rdy{display:inline-flex;gap:6px;font-size:12px;flex-wrap:wrap}.rdy .ok{color:#15803d}.rdy .no{color:var(--mut)}.bar2 .lab{font-size:13px;color:var(--mut);min-width:78px}
 button.fchip{border-radius:99px;padding:4px 12px;min-height:34px;font-size:14px}button.fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
@@ -436,7 +439,7 @@ function avToggle(s){const who=S.avWho||S.me;if(!who||!S.code)return;const c=avS
 function avBulk(k){const who=S.avWho||S.me;if(!who||!S.code)return;avDays(S.year,S.month).forEach(s=>{const dow=(D(s).getUTCDay()+6)%7;if(k==='no')avSet(who,s,'no');else if(k==='we'){if(dow>4)avSet(who,s,'no')}else avSet(who,s,'')});render();avSave(who)}
 
 /* ---------- widok: wyjazd ---------- */
-const TABS=[['opis','Opis i trasa'],['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['kolej','Pociągi'],['mapa','Zdjęcia i dokumenty'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki']];
+const TABS=[['opis','Opis i trasa'],['plan','Plan'],['war','Warianty'],['trasy','Trasy i czas'],['kolej','Pociągi'],['mapa','Zdjęcia i dokumenty'],['log','Logistyka'],['eq','Ekwipunek'],['pkt','Punkty na trasie'],['koszt','Kosztorys'],['rozl','Rozliczenie'],['linki','Linki i notatki'],['sos','🆘 Karta awaryjna']];
 function viewTrip(id){
   const t=S.col.trips[id];if(!t)return '<p>Nie znaleziono wyjazdu. Mógł zostać usunięty.</p><p><a href="#" data-go="kalendarz">← Wróć do kalendarza</a></p>';
   const p='trips/'+id,v=votes(id),c=counts(id);
@@ -451,7 +454,7 @@ function viewTrip(id){
   <div class="who">${who||'<span class="mut">Dodaj ekipę w zakładce „Ekipa i zbiórki”.</span>'}</div>${avConf(t)}
   <div class="row"><button data-ics="${esc(id)}">Pobierz .ics</button>${W()?`<button data-copy="${esc(id)}">Kopiuj jako nowy wyjazd</button><button data-deltrip="${esc(id)}">Usuń wyjazd</button>`:''}</div>
   ${stg}<div class="tabs" role="tablist">${tabs.map(x=>`<button data-tab="${x.k}" class="${S.tab===x.k?'on':''}${x.on?'':' lock'}" role="tab">${x.on?'':'🔒 '}${x.l}</button>`).join('')}</div>
-  ${({opis:tOpis,plan:tPlan,war:tVars,trasy:tRoutes,kolej:tKolej,mapa:tMedia,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks}[S.tab]||tOpis)(t,p,id)}`;
+  ${({opis:tOpis,plan:tPlan,war:tVars,trasy:tRoutes,kolej:tKolej,mapa:tMedia,log:tLog,eq:tEq,pkt:tPoi,koszt:tCost,rozl:tSettle,linki:tLinks,sos:tSos}[S.tab]||tOpis)(t,p,id)}`;
 }
 function tPlan(t,p){
   const sch=(t.schedule||[]);const g={};sch.forEach(r=>{(g[r.date||'']=g[r.date||'']||[]).push(r)});
@@ -977,6 +980,114 @@ const readyBadges=r=>`<span class="rdy">${[['trasa','trasa'],['opis','opis'],['p
 const regTxt=E=>E.cw||E.woj.length||E.kraje.length?[E.woj.length?E.woj.join(', '):E.kraje.join(', '),E.cw?CWL[E.cw]:''].filter(Boolean).join(' · '):'brak danych';
 const ICOL={cw:{NW:'#2563eb',NE:'#16a34a',SW:'#c2410c',SE:'#9333ea'},st:{Przejechane:'#16a34a',Zaplanowane:'#2563eb','Zaplanowana trasa':'#2563eb',Pomysł:'#c2410c','Do potwierdzenia':'#ca8a04'},dyst:{[DYST[0]]:'#16a34a',[DYST[1]]:'#2563eb',[DYST[2]]:'#c2410c',[DYST[3]]:'#9333ea'}};
 const iColor=i=>{const k=IF.col,v=k==='cw'?i.ext.cw:k==='st'?i.status:i.ext.dyst;return (ICOL[k]||{})[v]||'#6b7280'};
+/* ---------- v18: dzień wyjazdu (słońce, pogoda, wiatr, sklepy), karta awaryjna, głosowanie, statystyki ---------- */
+const TZ='Europe/Warsaw';
+function sunTimes(day,lat,lng){const rad=Math.PI/180,dms=864e5,J1970=2440588,J2000=2451545,e=rad*23.4397,J0=0.0009;
+  const d=new Date(day+'T12:00:00Z')/dms-0.5+J1970-J2000,lw=rad*-lng,phi=rad*lat,n=Math.round(d-J0-lw/(2*Math.PI)),ds=J0+lw/(2*Math.PI)+n;
+  const M=rad*(357.5291+0.98560028*ds),C=rad*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M)),Lx=M+C+rad*102.9372+Math.PI,dec=Math.asin(Math.sin(e)*Math.sin(Lx));
+  const tr=(a)=>J2000+a+0.0053*Math.sin(M)-0.0069*Math.sin(2*Lx),noon=tr(ds);
+  const set=h=>{const w=Math.acos((Math.sin(h*rad)-Math.sin(phi)*Math.sin(dec))/(Math.cos(phi)*Math.cos(dec)));return tr(J0+(w+lw)/(2*Math.PI)+n)};
+  const js=j=>new Date((j+0.5-J1970)*dms),S0=set(-0.833),C6=set(-6);
+  return {rise:js(noon-(S0-noon)),set:js(S0),dusk:js(C6)}}
+const tLoc=dt=>dt&&!isNaN(dt)?dt.toLocaleTimeString('pl-PL',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}):'–';
+const minLoc=dt=>{const [h,m]=tLoc(dt).split(':').map(Number);return h*60+m};
+const dowOf=s=>D(s).getUTCDay();
+function tradingSundays(y){const last=m=>{const d=new Date(Date.UTC(y,m+1,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return iso(d)};
+  const e=easter(y),pe=addD(e,-7),x=new Date(Date.UTC(y,11,24));const s1=new Date(x);s1.setUTCDate(24-(x.getUTCDay()||7));
+  return [last(0),pe,last(3),last(5),last(7),addD(iso(s1),-14),addD(iso(s1),-7),iso(s1)]}
+/* punkty trasy wyjazdu i godzina mety (jak w harmonogramie karty) */
+function tripRide(t){const cid=t.route,c=cid&&getRoute(cid);if(!okCard(c))return null;const s=selOf(cid),parts=rParts(c,s),vs=c.vars||[],tot=rSum(c,parts),v=VSP;
+  let pts=[];parts.forEach(i=>{if(vs[i]&&vs[i].poly)pts=pts.concat(pdec(vs[i].poly))});
+  const br=rBrk(c,parts),stops=br.length?br.reduce((a,b)=>a+(num(b.min)||0),0):(num(c.stops)||0),ride=tot.km/v*60,buf=bufOf(c,ride);
+  const start=(s.start!=null?s.start:(c.start||''))||t.startTime||'';return {c,cid,pts,km:tot.km,start,ride,stops,buf,v}}
+const WX={};
+const CMP=['z północy','z północnego wschodu','ze wschodu','z południowego wschodu','z południa','z południowego zachodu','z zachodu','z północnego zachodu'];
+const cmp=deg=>CMP[Math.round(((deg%360)+360)%360/45)%8];
+const brg=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[1]-a[1])*r)*Math.cos(b[0]*r),x=Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r);return (Math.atan2(y,x)/r+360)%360};
+function windSplit(pts,from){if(pts.length<2)return null;const cum=cumKm(pts),tot=cum[cum.length-1];if(!tot)return null;const o=[[0,0,0],[0,0,0]];let prev=pts[0],pk=0;
+  for(let k=1;k<=Math.ceil(tot);k++){const p=atKm(pts,cum,Math.min(k,tot));if(!p)continue;const d=Math.min(k,tot)-pk;if(d<=0)continue;const c=Math.cos((brg(prev,p)-from)*Math.PI/180),h=(pk+d/2)<tot/2?0:1;o[h][c>0.4?0:c<-0.4?2:1]+=d;prev=p;pk=Math.min(k,tot)}
+  const pc=(a)=>{const s=a[0]+a[1]+a[2]||1;return a.map(x=>Math.round(x/s*100))};return {a:pc(o[0]),b:pc(o[1]),all:pc([o[0][0]+o[1][0],o[0][1]+o[1][1],o[0][2]+o[1][2]])}}
+function loadWx(key,lat,lng,day){if(WX[key])return;WX[key]={busy:1};
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)+'&longitude='+lng.toFixed(3)+'&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Europe%2FWarsaw&wind_speed_unit=kmh&start_date='+day+'&end_date='+day;
+  fetch(u).then(r=>r.json()).then(j=>{WX[key]=j&&j.hourly?{h:j.hourly}:{err:(j&&j.reason)||'brak danych'};rerender()}).catch(e=>{WX[key]={err:String(e.message||e)};rerender()})}
+function shopGaps(t,R){const out=[];const cum=R&&R.pts.length>1?cumKm(R.pts):null;
+  (t.pois||[]).forEach(p=>{if(p.kind==='sklep'&&num(p.km)!=null&&(!p.day||p.day===t.start))out.push({km:num(p.km),n:p.name||'sklep',h:p.hours||''})});
+  if(cum)((R.c.pois)||[]).forEach(p=>{if(!/sklep|shop|market/i.test((p.t||'')+' '+(p.n||'')))return;let bi=0,bd=1e9;R.pts.forEach((q,i)=>{const d=hvK(q,[p.lat,p.lng]);if(d<bd){bd=d;bi=i}});if(bd<=1.5)out.push({km:cum[bi],n:p.n||'sklep',h:p.h||p.d||''})});
+  out.sort((a,b)=>a.km-b.km);return out}
+const sunOpen=h=>{h=String(h||'').toLowerCase();if(/(nd|niedz)[^;,]*?(zamkn|nieczyn|nie pracuje)/.test(h))return false;if(/(nd|niedz)[^;,]*\d{1,2}[:.]?\d{0,2}\s*[-–]\s*\d/.test(h))return true;return null};
+function gapsOf(list,total){const g=[];let prev=0,pn='start';list.forEach(s=>{if(s.km-prev>0)g.push({a:prev,b:s.km,an:pn,bn:s.n});prev=s.km;pn=s.n});if(total!=null&&total-prev>0)g.push({a:prev,b:total,an:pn,bn:'meta'});return g.filter(x=>x.b-x.a>=30)}
+function tripDay(t,id){if(!t.start)return '';const R=tripRide(t),p0=R&&R.pts[0],today=iso(new Date()),dd=Math.round((D(t.start)-D(today))/864e5);
+  const rows=[];const multi=t.end&&t.end!==t.start;
+  // słońce
+  if(p0){const s=sunTimes(t.start,p0[0],p0[1]);let warn='';
+    const st=hm(R.start);if(st!=null){const fin=st+R.ride+R.stops+R.buf,ss=minLoc(s.set),du=minLoc(s.dusk);
+      warn=fin>du?`<div class="nb" style="margin:6px 0 0">⚠ Meta z buforem ok. <b>${fHM(fin)}</b>, a zmierzch cywilny o <b>${tLoc(s.dusk)}</b>. Zabierz światła albo wystartuj wcześniej.</div>`:fin>ss?`<div class="nb" style="margin:6px 0 0">⚠ Meta z buforem ok. <b>${fHM(fin)}</b> wypada po zachodzie słońca (${tLoc(s.set)}). Zabierz światła.</div>`:`<div class="mut" style="font-size:14px">Meta z buforem ok. ${fHM(fin)} – przed zachodem słońca ✓</div>`}
+    else warn='<div class="mut" style="font-size:14px">Brak godziny startu – nie porównam mety z zachodem słońca.</div>';
+    rows.push(`<div><h3 style="margin:0 0 4px">🌅 Słońce${multi?' (pierwszy dzień)':''}</h3>Wschód <b>${tLoc(s.rise)}</b> · zachód <b>${tLoc(s.set)}</b> · zmierzch cywilny ${tLoc(s.dusk)}${warn}</div>`)}
+  else rows.push('<div><h3 style="margin:0 0 4px">🌅 Słońce</h3><span class="mut">brak danych (wyjazd nie ma trasy z mapą)</span></div>');
+  // pogoda
+  let wx='';if(!p0)wx='<span class="mut">brak danych (brak trasy z mapą)</span>';else if(dd<0)wx='<span class="mut">Wyjazd już minął.</span>';else if(dd>15)wx=`<span class="mut">Prognoza pojawi się na 16 dni przed wyjazdem (za ${dd-15} dni).</span>`;
+  else{const key=t.start+'|'+p0[0].toFixed(3)+','+p0[1].toFixed(3);loadWx(key,p0[0],p0[1],t.start);const w=WX[key];
+    if(!w||w.busy)wx='<span class="mut">Pobieram prognozę…</span>';else if(w.err)wx='<span class="mut">Prognoza niedostępna ('+esc(w.err)+').</span>';
+    else{const st=hm(R.start),a=st!=null?Math.floor(st/60):8,b=st!=null?Math.min(23,Math.ceil((st+R.ride+R.stops+R.buf)/60)):18,H=w.h,ix=[];(H.time||[]).forEach((x,i)=>{const hh=+x.slice(11,13);if(hh>=a&&hh<=b)ix.push(i)});
+      const v=k=>ix.map(i=>H[k][i]).filter(x=>x!=null);if(!ix.length||!v('temperature_2m').length)wx='<span class="mut">brak danych w prognozie</span>';else{
+      const T=v('temperature_2m'),P=v('precipitation_probability'),PR=v('precipitation'),WS=v('wind_speed_10m'),WG=v('wind_gusts_10m'),WD=v('wind_direction_10m');
+      const sx=WD.reduce((s,d)=>s+Math.sin(d*Math.PI/180),0),cx=WD.reduce((s,d)=>s+Math.cos(d*Math.PI/180),0),wd=(Math.atan2(sx,cx)*180/Math.PI+360)%360,ws=WS.reduce((s,x)=>s+x,0)/WS.length;
+      const sp=windSplit(R.pts,wd);let tip='';
+      if(sp&&ws>=8){const loop=R.pts.length>1&&hvK(R.pts[0],R.pts[R.pts.length-1])<5;
+        tip=loop?(sp.a[0]>=sp.b[0]?`Dobry kierunek: pod wiatr jedziecie głównie w pierwszej połowie (${sp.a[0]}% tej połowy), z wiatrem wracacie.`:`Rozważ jazdę pętli w odwrotnym kierunku: teraz pod wiatr wypada głównie w drugiej połowie (${sp.b[0]}% tej połowy), na zmęczonych nogach.`)
+          :`Wiatr w twarz na ok. ${sp.all[0]}% trasy, w plecy na ok. ${sp.all[2]}%, reszta z boku.`}
+      wx=`Temperatura <b>${Math.round(Math.min(...T))}–${Math.round(Math.max(...T))}°C</b> · deszcz: szansa do <b>${P.length?Math.max(...P):'–'}%</b>${PR.length?', suma '+PR.reduce((s,x)=>s+x,0).toFixed(1)+' mm':''} · wiatr <b>${Math.round(ws)} km/h ${cmp(wd)}</b>${WG.length?', porywy do '+Math.round(Math.max(...WG))+' km/h':''}
+        <div class="mut" style="font-size:13px">Godziny ${a}:00–${b}:00 przy starcie trasy. Prognoza Open-Meteo, zmienia się do dnia wyjazdu.</div>${tip?`<div style="margin-top:4px">🧭 ${esc(tip)}</div>`:''}`}}}
+  rows.push(`<div><h3 style="margin:0 0 4px">🌦 Pogoda</h3>${wx}</div>`);
+  // sklepy
+  const sun=dowOf(t.start)===0,trade=sun&&tradingSundays(+t.start.slice(0,4)).includes(t.start);let sh='';
+  const sl=shopGaps(t,R),total=R?R.km:null,SS=t.idea&&SHOPS_SUM[t.idea];
+  if(SS){const kk=!sun?'sob':trade?'ndh':'nd',lab={sob:'sobota i dni powszednie',nd:'niedziela niehandlowa',ndh:'niedziela handlowa'}[kk];
+    sh+=SS.map(x=>{const g=x[kk]||[];return `<div style="font-size:14px;margin-top:4px">${SS.length>1?'<b>'+esc(x.nazwa)+' ('+esc(x.k)+')</b>: ':''}${x.n} sklepów, piekarni i stacji przy trasie (${fmt1(x.km)} km). ${g.length?'⚠ Odcinki ponad 30 km bez sklepu na pewno otwartego ('+lab+'): '+g.map(a=>`km ${fmt1(a[0])}–${fmt1(a[1])}`).join('; '):'Brak odcinków ponad 30 km bez otwartego sklepu ('+lab+').'}${kk!=='sob'&&x.unk?` Godziny do sprawdzenia: ${x.unk}.`:''}</div>`}).join('')+'<div class="mut" style="font-size:12px">Dane OpenStreetMap z 1.01.2027, km po śladzie z opisu trasy. W niedzielę niehandlową duże sieci liczone jako zamknięte.</div>'}
+  if(sun)sh=(trade?'<div>To <b>niedziela handlowa</b>: sieci sklepów otwarte.</div>':'<div><b>Niedziela niehandlowa</b>: duże sklepy zamknięte. Otwarte bywają stacje paliw, piekarnie i małe sklepy, w których stoi właściciel.</div>')+sh;
+  if(SS){}else if(!sl.length)sh+='<div class="mut" style="font-size:14px">Brak danych o sklepach na trasie (punkty rodzaju „sklep” z km w zakładce „Punkty na trasie”).</div>';
+  else{const g=gapsOf(sl,total);sh+=`<div style="font-size:14px">Sklepy na trasie: ${sl.length}. ${g.length?'Odcinki ponad 30 km bez sklepu: '+g.map(x=>`km ${fmt1(x.a)}–${fmt1(x.b)} (${esc(x.an)} → ${esc(x.bn)})`).join('; '):'Brak odcinków ponad 30 km bez sklepu.'}</div>`;
+    if(sun&&!trade){const op=sl.filter(s=>sunOpen(s.h)===true),unk=sl.filter(s=>sunOpen(s.h)===null),g2=gapsOf(op,total);
+      sh+=`<div style="font-size:14px">Otwarte w niedzielę (wg godzin): ${op.length}${unk.length?`, bez informacji: ${unk.length} (${unk.map(s=>esc(s.n)).join(', ')})`:''}. ${g2.length?'⚠ Bez sklepu otwartego w niedzielę: '+g2.map(x=>`km ${fmt1(x.a)}–${fmt1(x.b)}`).join('; '):''}</div>`}}
+  if(sun||sl.length||SS)rows.push(`<div><h3 style="margin:0 0 4px">🛒 Sklepy</h3>${sh}</div>`);
+  return `<div class="card dayc"><div class="row" style="justify-content:space-between"><b>Dzień wyjazdu: ${esc(range(t))}</b><button data-tab="sos">🆘 Karta awaryjna</button></div><div class="dayg">${rows.join('')}</div></div>`}
+/* karta awaryjna */
+/* sklepy przy trasach jednodniowych: podsumowanie z OpenStreetMap (stan 1.01.2027), odcinki ≥30 km bez sklepu: sob – sobota, nd – niedziela niehandlowa, ndh – niedziela handlowa */
+const SHOPS_SUM={"i01":[{"k":"01","nazwa":"Bydgoszcz","km":155.1,"n":104,"sob":[[48.0,99.8],[99.8,150.7]],"nd":[[48.0,150.7]],"ndh":[[48.0,99.8],[99.8,150.7]],"ndOk":26,"unk":59}],"i02":[{"k":"02","nazwa":"Toruń","km":163.0,"n":125,"sob":[[51.7,85.4]],"nd":[[51.7,90.6]],"ndh":[[51.7,90.6]],"ndOk":27,"unk":69}],"i03":[{"k":"03","nazwa":"Kołobrzeg","km":264.1,"n":269,"sob":[[126.5,157.8]],"nd":[[126.5,157.8],[190.9,234.4]],"ndh":[[126.5,157.8]],"ndOk":58,"unk":108}],"i04":[{"k":"04","nazwa":"Gdańsk","km":282.5,"n":242,"sob":[],"nd":[[107.5,169.2],[223.3,254.8]],"ndh":[[108.5,155.7]],"ndOk":58,"unk":121}],"i05":[{"k":"05","nazwa":"Nepomucen","km":118.5,"n":40,"sob":[[36.1,76.4]],"nd":[[34.3,106.6]],"ndh":[[36.1,76.4]],"ndOk":8,"unk":15}],"i06":[{"k":"06","nazwa":"Łódź","km":211.8,"n":145,"sob":[[39.0,120.4],[145.4,178.8]],"nd":[[38.3,120.4],[143.4,188.0]],"ndh":[[38.7,120.4],[145.4,178.8]],"ndOk":23,"unk":84}],"i07":[{"k":"07","nazwa":"Czarnków - Piła","km":111.5,"n":183,"sob":[],"nd":[],"ndh":[],"ndOk":46,"unk":83}],"i08":[{"k":"08","nazwa":"Koło","km":127.4,"n":134,"sob":[],"nd":[[9.4,40.5]],"ndh":[[9.4,40.5]],"ndOk":21,"unk":59}],"i09":[{"k":"09","nazwa":"Wągrowiec","km":120.3,"n":72,"sob":[],"nd":[],"ndh":[[11.0,43.8]],"ndOk":30,"unk":22}],"i10":[{"k":"10","nazwa":"Inowrocław","km":154.8,"n":111,"sob":[[35.1,74.2]],"nd":[[35.1,76.7]],"ndh":[[35.1,74.2]],"ndOk":20,"unk":55}],"i11":[{"k":"11","nazwa":"Zielona Góra","km":126.4,"n":138,"sob":[],"nd":[[56.2,93.5]],"ndh":[],"ndOk":33,"unk":62}],"i12":[{"k":"12","nazwa":"Międzyrzecz","km":107.4,"n":118,"sob":[],"nd":[],"ndh":[],"ndOk":31,"unk":58}],"i13":[{"k":"13","nazwa":"Międzyrzecz via Mierzyn","km":131.5,"n":87,"sob":[[85.9,130.8]],"nd":[[21.0,69.9],[85.9,130.8]],"ndh":[[16.9,69.8],[85.2,130.8]],"ndOk":21,"unk":43}],"i14":[{"k":"14","nazwa":"Drawsko Pomorskie - Szczecinek","km":103.3,"n":69,"sob":[],"nd":[[15.2,57.2]],"ndh":[[15.2,57.2]],"ndOk":14,"unk":30}],"i15":[{"k":"15","nazwa":"Gniezno","km":54.8,"n":68,"sob":[],"nd":[],"ndh":[],"ndOk":18,"unk":40}],"i16":[{"k":"16","nazwa":"Ostrów Wielkopolski","km":112.1,"n":48,"sob":[[4.2,44.6],[47.6,89.2]],"nd":[[0.0,44.6],[44.9,106.3]],"ndh":[[0.0,44.6],[47.6,89.2]],"ndOk":7,"unk":23}],"i17":[{"k":"17","nazwa":"Koniec Świata","km":183.4,"n":71,"sob":[[22.8,88.1],[114.6,181.0]],"nd":[[22.8,88.1],[112.1,182.5]],"ndh":[[22.8,88.1],[114.6,182.5]],"ndOk":13,"unk":37}],"i18":[{"k":"18","nazwa":"Zduńska Wola","km":180.4,"n":100,"sob":[[39.0,70.7],[134.1,167.5]],"nd":[[38.3,70.7],[95.7,134.1],[134.1,176.5]],"ndh":[[38.7,70.7],[95.7,134.1],[134.1,175.3]],"ndOk":12,"unk":63}],"i19":[{"k":"19","nazwa":"Ujście Warty","km":224.2,"n":211,"sob":[[119.6,152.9],[154.4,187.4]],"nd":[[119.6,187.6]],"ndh":[[118.9,153.6],[154.4,187.4]],"ndOk":68,"unk":80}],"i20":[{"k":"20","nazwa":"Kolej na rower (full)","km":158.0,"n":81,"sob":[],"nd":[],"ndh":[[53.3,91.8]],"ndOk":13,"unk":42},{"k":"20L","nazwa":"Kolej na rower (light)","km":53.6,"n":22,"sob":[],"nd":[],"ndh":[],"ndOk":2,"unk":10}],"i21":[{"k":"21","nazwa":"Browar Wąsowo","km":57.0,"n":33,"sob":[],"nd":[],"ndh":[],"ndOk":9,"unk":14}],"i22":[{"k":"22","nazwa":"Browar Łąkomin","km":198.7,"n":127,"sob":[[81.2,138.7],[154.4,198.7]],"nd":[[6.1,39.9],[81.2,149.8],[151.4,198.7]],"ndh":[[81.2,138.7],[151.4,198.7]],"ndOk":29,"unk":63}],"i23":[{"k":"23","nazwa":"Browar pod Zamkiem - Szczecin","km":252.6,"n":232,"sob":[[147.0,178.9]],"nd":[[6.1,39.9],[147.0,179.1]],"ndh":[[147.0,178.9]],"ndOk":67,"unk":104}],"i24":[{"k":"24","nazwa":"Browar Witnica","km":169.9,"n":116,"sob":[[21.1,51.5],[51.5,87.8],[118.0,160.6]],"nd":[[7.2,87.8],[114.3,169.9]],"ndh":[[17.0,87.8],[118.0,160.6]],"ndOk":18,"unk":69}],"i25":[{"k":"25","nazwa":"Browar Stargard","km":211.3,"n":153,"sob":[[147.0,178.9]],"nd":[[6.1,39.9],[147.0,179.1]],"ndh":[[147.0,178.9]],"ndOk":48,"unk":65}],"i26":[{"k":"26","nazwa":"Gniezno 2.0","km":63.5,"n":47,"sob":[],"nd":[[12.4,61.0]],"ndh":[],"ndOk":6,"unk":34}],"i50":[{"k":"50","nazwa":"Puszcza Kampinoska","km":111.1,"n":59,"sob":[[22.3,74.3]],"nd":[[19.5,107.9]],"ndh":[[19.5,74.3],[74.3,107.9]],"ndOk":18,"unk":27}]};
+const SOSQ={};
+async function sosFind(id){const t=S.col.trips[id],R=t&&tripRide(t);if(!R||R.pts.length<2)return;SOSQ[id]={busy:1};render();
+  try{const cum=cumKm(R.pts),tot=cum[cum.length-1],n=Math.min(60,Math.max(2,Math.ceil(tot/4)));const smp=[];for(let k=0;k<=n;k++){const p=atKm(R.pts,cum,tot*k/n);if(p)smp.push(p[0].toFixed(4)+','+p[1].toFixed(4))}
+    const ln=smp.join(','),q=`[out:json][timeout:40];(node(around:3000,${ln})["railway"~"^(station|halt)$"];node(around:2000,${ln})["shop"="bicycle"];node(around:2000,${ln})["amenity"="bicycle_repair_station"];);out body;`;
+    const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const j=await r.json();
+    const list=(j.elements||[]).map(e=>{let bi=0,bd=1e9;R.pts.forEach((p,i)=>{const d=hvK(p,[e.lat,e.lon]);if(d<bd){bd=d;bi=i}});const tg=e.tags||{};
+      return {k:tg.railway?'dworzec':tg.shop?'serwis':'stojak',n:tg.name||(tg.railway?'stacja bez nazwy':tg.shop?'sklep rowerowy':'stacja naprawy roweru'),km:Math.round(cum[bi]*10)/10,od:Math.round(bd*10)/10,lat:e.lat,lng:e.lon,tel:tg.phone||tg['contact:phone']||'',h:tg.opening_hours||''}}).sort((a,b)=>a.km-b.km);
+    const res={at:iso(new Date()),list};SOSQ[id]=res;if(W())save('trips/'+id,{sos:res});render()}catch(e){SOSQ[id]={err:String(e.message||e)};render()}}
+function tSos(t,p,id){const R=tripRide(t),crew=[...new Set([...(t.crew||[]),...Object.entries(votes(id)).filter(([k,v])=>v==='yes').map(([k])=>k)])];
+  const NR=[['112','numer alarmowy (wszystko)'],['999','pogotowie ratunkowe'],['997','policja'],['998','straż pożarna'],['985','ratownictwo w górach i nad wodą (GOPR, TOPR, WOPR)'],['601 100 300','GOPR i TOPR (telefon komórkowy)']];
+  const ll=q=>q?`<a href="https://www.google.com/maps?q=${q[0].toFixed(5)},${q[1].toFixed(5)}" target="_blank" rel="noopener">${q[0].toFixed(5)}, ${q[1].toFixed(5)}</a>`:'brak danych';
+  const sq=SOSQ[id]||t.sos;const sl=sq&&sq.list;
+  const tbl=(k,l)=>{const a=(sl||[]).filter(x=>x.k===k);return `<h3>${l}</h3>${a.length?`<table><tr><th class="r">km trasy</th><th>nazwa</th><th class="r">od trasy</th><th>telefon / godziny</th></tr>${a.map(x=>`<tr><td class="r">${fmt1(x.km)}</td><td><a href="https://www.google.com/maps?q=${x.lat},${x.lng}" target="_blank" rel="noopener">${esc(x.n)}</a></td><td class="r">${fmt1(x.od)} km</td><td style="font-size:13px">${esc([x.tel,x.h].filter(Boolean).join(' · '))||'brak danych'}</td></tr>`).join('')}</table>`:`<p class="mut">${sl?'Nic nie znaleziono w pobliżu trasy.':'brak danych'}</p>`}`};
+  const dec=(t.pois||[]).filter(x=>x.kind==='punkt decyzji'||x.kind==='dworzec');
+  return `<div class="sos"><div class="row"><button onclick="window.print()">🖨 Drukuj</button></div>
+  <h3>Numery alarmowe</h3><table>${NR.map(([a,b])=>`<tr><td><a href="tel:${a.replace(/\s/g,'')}"><b>${a}</b></a></td><td>${b}</td></tr>`).join('')}</table>
+  <h3>Ekipa</h3><p>${crew.length?crew.map(esc).join(', '):'brak danych'}</p><p class="mut" style="font-size:14px">Telefony ekipy: brak danych (apka ich nie przechowuje).</p>
+  <h3>Start i meta</h3><div class="kv"><div>Start</div><div>${ll(R&&R.pts[0])}</div><div>Meta</div><div>${ll(R&&R.pts[R.pts.length-1])}</div><div>Dystans</div><div>${R?fmt1(R.km)+' km':'brak danych'}</div>${t.org?`<div>Organizator</div><div>${esc(t.org)}</div>`:''}</div>
+  <div class="row" style="margin-top:10px"><button data-sosfind="${esc(id)}"${R&&R.pts.length>1?'':' disabled'}>${sq&&sq.busy?'Szukam…':sl?'⟳ Odśwież dworce i serwisy':'🔎 Znajdź dworce i serwisy przy trasie'}</button><span class="mut" style="font-size:13px">Dane z OpenStreetMap${sl&&sq.at?', pobrane '+esc(sq.at):''}. Wysyłam tylko przebieg trasy.</span></div>${sq&&sq.err?`<p class="mut">Błąd wyszukiwania: ${esc(sq.err)}</p>`:''}
+  ${tbl('dworzec','🚉 Dworce i przystanki kolejowe (do 3 km) – tu można skrócić trasę pociągiem')}${tbl('serwis','🔧 Serwisy i sklepy rowerowe (do 2 km)')}${tbl('stojak','🛠 Stacje samoobsługowej naprawy roweru (do 2 km)')}
+  <h3>Miejsca skrócenia trasy z cuesheetu</h3>${dec.length?`<ul>${dec.map(x=>`<li>km ${esc(x.km||'?')}: ${esc(x.name||x.kind)}${x.note?' – '+esc(x.note):''}</li>`).join('')}</ul>`:'<p class="mut">brak danych (punkty rodzaju „punkt decyzji” lub „dworzec” w zakładce „Punkty na trasie”)</p>'}</div>`}
+/* głosowanie na pomysły */
+const ivotes=id=>Object.entries(votes('iv_'+id)).filter(([k,v])=>v==='yes').map(([k])=>k);
+const voteBtn=i=>{const w=ivotes(i.id),me=S.me&&w.includes(S.me);return `<button class="vote${me?' on':''}" data-ivote="${esc(i.id)}" title="${esc(w.length?'Chcą: '+w.join(', '):'Nikt jeszcze nie zagłosował')}"${S.me?'':' disabled'}>⭐ ${me?'chcę':'chcę?'} ${w.length}</button>`};
+/* statystyki sezonu */
+function statsHtml(){const y=String(S.year),today=iso(new Date());const P={};let nT=0;
+  trips().filter(t=>t.start&&t.start.slice(0,4)===y&&t.dw!=='nie'&&!/odwoł|nie odbył/.test(t.status||'')&&(t.status==='odbyty'||(t.end||t.start)<today)).forEach(t=>{nT++;
+    const idea=t.idea&&S.col.ideas[t.idea],inf=idea?iInfo(idea):{};const km=num(t.km)!=null?num(t.km):inf.km!=null?inf.km:null,up=inf.up!=null?inf.up:null;
+    const who=[...new Set([...(t.crew||[]),...Object.entries(votes(t.id)).filter(([k,v])=>v==='yes').map(([k])=>k)])];
+    who.forEach(n=>{const o=P[n]=P[n]||{n:0,km:0,up:0,kmM:0,upM:0};o.n++;if(km!=null)o.km+=km;else o.kmM++;if(up!=null)o.up+=up;else o.upM++})});
+  const rows=Object.entries(P).sort((a,b)=>b[1].km-a[1].km||b[1].n-a[1].n);
+  return `<h2 style="margin-top:26px">Statystyki sezonu ${esc(y)}</h2><p class="mut" style="font-size:14px">Liczone z wyjazdów, które już się odbyły (bez odwołanych i spoza Dzikich Wieprzy). Uczestnik to osoba z ekipy wyjazdu albo z deklaracją „jadę”. Wyjazdów w sezonie: ${nT}.</p>
+  ${rows.length?`<div class="scroll"><table><tr><th>Osoba</th><th class="r">wyjazdy</th><th class="r">km</th><th class="r">↑ m</th></tr>${rows.map(([n,o])=>`<tr><td>${esc(n)}</td><td class="r">${o.n}</td><td class="r">${fmt1(o.km)}${o.kmM?` <span class="mut" style="font-size:12px">(+${o.kmM} bez danych)</span>`:''}</td><td class="r">${Math.round(o.up)}${o.upM?` <span class="mut" style="font-size:12px">(+${o.upM} bez danych)</span>`:''}</td></tr>`).join('')}</table></div>`:'<p class="mut">brak danych – w tym sezonie nie ma jeszcze odbytych wyjazdów z ekipą.</p>'}`}
 const iInfo=i=>{const k=num(i.rkm)??num(i.km);return {km:k,up:num(i.up),asf:num(i.asf),bike:i.bike||'',time:k?k/20*60:null}};
 function ideaList(){const F=IF;return Object.entries(S.col.ideas).map(([id,x])=>{const inf=iInfo(x);return {id,...x,inf,ext:iExt(id,x,inf)}}).filter(i=>{const st=i.stan||'',E=i.ext;
   if(F.trash)return st==='trash';if(st==='trash')return false;if(st==='arch'&&!F.arch)return false;
@@ -989,7 +1100,7 @@ const stCls=s=>String(s||'').split(' ')[0];
 function viewIdeas(){const F=IF,list=ideaList(),[sk,sd]=F.sort;
   const val={name:i=>i.name||'',cat:i=>i.cat||'',status:i=>i.status||'',km:i=>i.inf.km||0,up:i=>i.inf.up||0,time:i=>i.inf.time||0,asf:i=>i.inf.asf??-1,bike:i=>i.inf.bike||''};
   if(F.mode==='list')list.sort((a,b)=>{const x=val[sk](a),y=val[sk](b);return (typeof x==='string'?x.localeCompare(y,'pl'):x-y)*sd});
-  else list.sort((a,b)=>(!!b.route-!!a.route)||(!!b.mini-!!a.mini)||(a.name||'').localeCompare(b.name||'','pl'));
+  else list.sort((a,b)=>(ivotes(b.id).length-ivotes(a.id).length)||(!!b.route-!!a.route)||(!!b.mini-!!a.mini)||(a.name||'').localeCompare(b.name||'','pl'));
   const nTrash=Object.values(S.col.ideas).filter(x=>x.stan==='trash').length;
   if(F.mode==='map')later(()=>{const m=baseMap('imap');if(!m)return;let bb=null;list.forEach(i=>{if(!i.mini)return;const pl=L.polyline(pdec(i.mini),{color:iColor(i),weight:4,opacity:.9}).addTo(m).bindPopup(`<b>${esc(i.name||'')}</b><br>${i.inf.km?fmt1(i.inf.km)+' km':''}${i.inf.up!=null?' · ↑'+i.inf.up+' m':''}<br>${esc(regTxt(i.ext))}<br><button data-iopen="${esc(i.id)}" style="margin-top:6px">otwórz</button>`).bindTooltip(esc(i.name||''));bb=bb?bb.extend(pl.getBounds()):pl.getBounds()});if(bb)m.fitBounds(bb,{padding:[20,20]});else m.setView(PZN,6)});
   if(F.mode==='tiles')later(()=>list.forEach(i=>{if(!i.mini)return;const m=baseMap('mm_'+i.id,miniOpt);if(!m)return;const pl=L.polyline(pdec(i.mini),{color:'#c2410c',weight:4}).addTo(m);m.fitBounds(pl.getBounds(),{padding:[12,12]})}));
@@ -1004,10 +1115,10 @@ function viewIdeas(){const F=IF,list=ideaList(),[sk,sd]=F.sort;
     <div class="stats"><span>📏 <b>${f.km?fmt1(f.km):'–'}</b> km</span><span>⛰ <b>${f.up!=null?f.up:'–'}</b> m</span><span>⏱ <b>${f.time?hhmm(f.time):'–'}</b> h</span></div>
     <div class="s" style="margin-top:4px">📍 ${esc(regTxt(i.ext))}</div>
     <div class="row" style="gap:4px;margin-top:4px">${[i.ext.ksz,i.ext.teren,i.ext.doj?'🚆 '+i.ext.doj:'dojazd: brak danych'].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
-    <div style="margin-top:4px">${readyBadges(i.ext.ready)}</div></div></div>`};
+    <div class="row" style="margin-top:4px;justify-content:space-between">${readyBadges(i.ext.ready)}${voteBtn(i)}</div></div></div>`};
   const h=(k,t,n)=>`<th class="sort${n?' r':''}" data-isort="${k}">${t}${sk===k?(sd>0?' ▲':' ▼'):''}</th>`;
   const tbl=`<div class="scroll"><table class="stack"><thead><tr>${h('name','Nazwa')}${h('cat','Kategoria')}${h('status','Stan')}${h('km','km',1)}${h('up','↑ m',1)}${h('time','czas 20 km/h',1)}${h('asf','asfalt',1)}${h('bike','rower')}<th>region</th><th>gotowość</th><th></th></tr></thead><tbody>
-    ${list.map(i=>`<tr class="clk" data-iopen="${esc(i.id)}"><td><b>${esc(i.name||'(bez nazwy)')}</b>${i.route?' 🗺':''}<div class="mut" style="font-size:13px">${esc([i.from,i.to].filter(Boolean).join(' → '))}</div></td><td>${esc(i.cat||'')}</td><td><span class="pill ${esc(stCls(i.status))}">${esc(i.status||'')}</span>${i.stan==='arch'?' <span class="pill">archiwum</span>':''}</td><td class="r">${fmt1(i.inf.km)}</td><td class="r">${i.inf.up??'–'}</td><td class="r">${hhmm(i.inf.time)}</td><td class="r">${i.inf.asf!=null?i.inf.asf+'%':'–'}</td><td>${i.inf.bike?`<span class="bk ${bkClass(i.inf.bike)}">${esc(i.inf.bike)}</span>`:'–'}</td><td style="font-size:13px">${esc(regTxt(i.ext))}</td><td>${readyBadges(i.ext.ready)}</td><td class="acts2">${acts(i)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">Brak pomysłów dla tego filtra.</td></tr>'}</tbody></table></div>`;
+    ${list.map(i=>`<tr class="clk" data-iopen="${esc(i.id)}"><td><b>${esc(i.name||'(bez nazwy)')}</b>${i.route?' 🗺':''}<div class="mut" style="font-size:13px">${esc([i.from,i.to].filter(Boolean).join(' → '))}</div></td><td>${esc(i.cat||'')}</td><td><span class="pill ${esc(stCls(i.status))}">${esc(i.status||'')}</span>${i.stan==='arch'?' <span class="pill">archiwum</span>':''}</td><td class="r">${fmt1(i.inf.km)}</td><td class="r">${i.inf.up??'–'}</td><td class="r">${hhmm(i.inf.time)}</td><td class="r">${i.inf.asf!=null?i.inf.asf+'%':'–'}</td><td>${i.inf.bike?`<span class="bk ${bkClass(i.inf.bike)}">${esc(i.inf.bike)}</span>`:'–'}</td><td style="font-size:13px">${esc(regTxt(i.ext))}</td><td>${readyBadges(i.ext.ready)}<div style="margin-top:4px">${voteBtn(i)}</div></td><td class="acts2">${acts(i)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">Brak pomysłów dla tego filtra.</td></tr>'}</tbody></table></div>`;
   return `<div class="row"><h2 style="margin:0">${F.trash?'Czyściec':'Bank pomysłów'}</h2><span class="sp"></span>${ADM()?`<button class="pri" data-newroute="1">+ Dodaj trasę z linku</button><button data-newidea="1">+ Pomysł bez trasy</button><button data-itrash="${F.trash?0:1}">${F.trash?'← wróć do banku':'🗑 Czyściec ('+nTrash+')'}</button>`:CAN('ideas/')?'<button class="pri" data-newidea="1">+ Zaproponuj pomysł</button>':''}</div>
   ${F.trash?'<p class="mut">Usunięte pomysły czekają tu, aż przywrócisz je albo usuniesz na zawsze. Czyściec opróżniasz ręcznie.</p>':'<p class="mut">Kliknij kafelek: pełna karta trasy (mapa, warianty, profil, nawierzchnie, dojazdy) albo szczegóły pomysłu. Czas liczony przy 20 km/h.</p>'}
   ${S.newRoute&&ADM()?`<div class="card" style="margin-bottom:12px"><b>Nowa trasa z linku</b><div class="row" style="margin-top:6px"><input type="url" id="nrl" placeholder="link: Ride with GPS, komoot (publiczna lub z share_token) albo MapHub" style="flex:1;min-width:240px"><select id="nrc" style="width:auto">${IDEA_CAT.map(c=>`<option>${c}</option>`).join('')}</select><button class="pri" data-nrgo="1">Pobierz trasę</button><button data-newroute="0">Anuluj</button></div><p class="mut" id="nrmsg" style="font-size:13px">Pobieram przebieg, potem liczę nawierzchnię i wysokości (do minuty).</p></div>`:''}
@@ -1081,8 +1192,8 @@ function tOpis(t,p,id){const facts=[['Zbiórka',t.meet?t.meet+(t.startTime?', '+
   const idea=t.idea&&S.col.ideas[t.idea];const withR=Object.entries(S.col.ideas).filter(([k,x])=>x.route&&x.stan!=='trash').sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||'','pl'));
   const adm=W()?`<div class="row" style="margin:8px 0">${t.route?(idea&&idea.route?`<button data-rrefresh="${esc(id)}">⟳ Odśwież z banku pomysłów</button>`:''):''}<select data-rpick="${esc(id)}" style="width:auto;max-width:360px" aria-label="Trasa z banku"><option value="">${t.route?'Zamień trasę na inną z banku…':'Wybierz trasę z banku pomysłów…'}</option>${withR.map(([k,x])=>`<option value="${esc(k)}">${esc(x.name||k)}</option>`).join('')}</select></div><p class="mut" style="font-size:13px">Wyjazd ma własną kopię karty trasy. Zmiany w banku nie nadpisują wyjazdu, dopóki nie klikniesz „Odśwież z banku”.</p>`:'';
   const top=`<div class="card"><div class="row" style="gap:6px 20px">${facts.map(([a,b])=>`<div><span class="mut">${a}:</span> <b>${esc(b)}</b></div>`).join('')||'<span class="mut">Podstawowe dane ustawia admin w zakładce Plan.</span>'}</div>${t.desc?`<p class="pre" style="margin-bottom:0">${esc(t.desc)}</p>`:''}</div>${adm}`;
-  if(!t.route)return top+(W()?'':'<p class="mut">Ten wyjazd nie ma jeszcze karty trasy.</p>');
-  return top+vRoute(getRoute(t.route),t.route,true,t)}
+  if(!t.route)return top+tripDay(t,id)+(W()?'':'<p class="mut">Ten wyjazd nie ma jeszcze karty trasy.</p>');
+  return top+tripDay(t,id)+vRoute(getRoute(t.route),t.route,true,t)}
 async function copyRouteTo(tid,iid){const x=S.col.ideas[iid];if(!x||!x.route)return;const dst='w_'+tid;try{await run('api_routeCopy',S.code,x.route,dst,'trips/'+tid);delete RC[dst];save('trips/'+tid,{route:dst,idea:iid});note('Skopiowano kartę trasy „'+(x.name||'')+'” do wyjazdu.','rc');setTimeout(()=>note('','rc'),5000)}catch(e){fail(e)}}
 /* pociągi (v14): czas jazdy, szczegóły, alternatywy */
 const BK={from:'',to:'',date:'',time:'',busy:false,res:null,err:''};
@@ -1182,7 +1293,7 @@ function render(){
   const v=S.view;const sx=scrollX,sy=scrollY;killMaps();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('w-')&&a.dataset.v==='kalendarz')||(v.startsWith('r-')&&a.dataset.v==='pomysly')));
   whoBadge();
-  $('#app').innerHTML=(v.startsWith('w-')?viewTrip(v.slice(2)):v.startsWith('r-')?viewRouteOfIdea(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew():v==='story'?viewStory():v==='dost'?viewAvail():viewCal())
+  $('#app').innerHTML=(v.startsWith('w-')?viewTrip(v.slice(2)):v.startsWith('r-')?viewRouteOfIdea(v.slice(2)):v==='pomysly'?viewIdeas():v==='ekipa'?viewCrew()+statsHtml():v==='story'?viewStory():v==='dost'?viewAvail():viewCal())
     +(S.lb?`<div class="lbox" data-lbx="1" role="dialog" aria-label="Zdjęcie"><img src="${thumb(S.lb).replace('sz=w600','sz=w2000')}" alt=""></div>`:'');
   scrollTo(sx,sy);runAfter();
   const na=document.querySelector('#nav a.on');if(na&&na.parentNode.scrollWidth>na.parentNode.clientWidth)na.parentNode.scrollLeft=na.offsetLeft-12;
@@ -1265,8 +1376,10 @@ app.addEventListener('click',async e=>{
 /* ---------- zdarzenia v13 ---------- */
 function setIdea(id,patch){save('ideas/'+id,patch)}
 app.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-iopen],[data-ia],[data-if2],[data-ifclear],[data-imode],[data-isort],[data-itrash],[data-newroute],[data-nrgo],[data-rp],[data-vsp],[data-red],[data-rvdel],[data-rimp],[data-renr],[data-cmeet],[data-cv],[data-cpair],[data-rrefresh],[data-bklink],[data-bksearch],[data-tradd],[data-trdel],[data-trinfo],[data-trrep],[data-rmm],[data-rvis],[data-small],[data-smt],[data-gadd],[data-gdel],[data-gprev],[data-lb],[data-lbx],[data-gsimp]');if(!t)return;const d=t.dataset;
-  if(d.iopen!==undefined){if(e.target.closest('.acts,.acts2'))return;const x=S.col.ideas[d.iopen];if(!x)return;if(x.route)go('r-'+d.iopen);else{S.ideaOpen=d.iopen;render()}return}
+  const t=e.target.closest('[data-ivote],[data-sosfind],[data-iopen],[data-ia],[data-if2],[data-ifclear],[data-imode],[data-isort],[data-itrash],[data-newroute],[data-nrgo],[data-rp],[data-vsp],[data-red],[data-rvdel],[data-rimp],[data-renr],[data-cmeet],[data-cv],[data-cpair],[data-rrefresh],[data-bklink],[data-bksearch],[data-tradd],[data-trdel],[data-trinfo],[data-trrep],[data-rmm],[data-rvis],[data-small],[data-smt],[data-gadd],[data-gdel],[data-gprev],[data-lb],[data-lbx],[data-gsimp]');if(!t)return;const d=t.dataset;
+  if(d.ivote){e.stopPropagation();if(!S.me)return;const k='iv_'+d.ivote,cur=votes(k)[S.me];const nv=cur==='yes'?null:'yes';save('rsvp/'+k,{v:{...votes(k),[S.me]:nv}},{v:{[S.me]:nv}});return}
+  if(d.sosfind){sosFind(d.sosfind);return}
+  if(d.iopen!==undefined){if(e.target.closest('.acts,.acts2,.vote'))return;const x=S.col.ideas[d.iopen];if(!x)return;if(x.route)go('r-'+d.iopen);else{S.ideaOpen=d.iopen;render()}return}
   if(d.ia){e.stopPropagation();if(!ADM())return;const id=d.id,x=S.col.ideas[id];if(!x)return;
     if(d.ia==='arch')setIdea(id,{stan:'arch'});else if(d.ia==='unarch'||d.ia==='restore')setIdea(id,{stan:''});else if(d.ia==='trash')setIdea(id,{stan:'trash'});
     else if(d.ia==='kill'){if(!(await ask('Usunąć „'+(x.name||'')+'” na zawsze, razem z kartą trasy? Tego nie da się cofnąć.')))return;if(x.route&&/^r_/.test(x.route))del('routes/'+x.route);del('ideas/'+id)}return}
